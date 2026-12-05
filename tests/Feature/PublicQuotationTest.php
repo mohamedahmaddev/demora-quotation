@@ -74,6 +74,24 @@ class PublicQuotationTest extends TestCase
         $slides = $this->get('/q/'.$quotation->public_token.'/powerpoint');
         $slides->assertOk();
         $this->assertStringStartsWith('PK', (string) $slides->getContent());
+
+        // The exports must carry the actual lines, not just the letterhead.
+        $name = (string) $quotation->items->first()->product_name;
+        $this->assertStringContainsString($name, $this->partOf((string) $word->getContent(), 'word/document.xml'));
+        $this->assertStringContainsString($name, $this->partOf((string) $slides->getContent(), 'ppt/slides/slide1.xml'));
+    }
+
+    private function partOf(string $binary, string $entry): string
+    {
+        $temp = tempnam(sys_get_temp_dir(), 'demora-export');
+        file_put_contents($temp, $binary);
+        $zip = new \ZipArchive();
+        $zip->open($temp);
+        $content = (string) $zip->getFromName($entry);
+        $zip->close();
+        @unlink($temp);
+
+        return $content;
     }
 
     public function test_a_wrong_or_short_token_is_not_found(): void

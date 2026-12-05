@@ -113,19 +113,18 @@ class QuotationExportService
         $slide = $deck->getActiveSlide();
         $this->slideHeader($slide, $data, __('عرض سعر / QUOTATION'));
 
-        // Line-per-item instead of a table shape: PHPPresentation splits table width
-        // evenly across columns, which clips Arabic product names.
-        $body = $slide->createRichTextShape()->setWidth(880)->setHeight(340)->setOffsetX(40)->setOffsetY(118);
-        $body->getActiveParagraph()->getAlignment()->setHorizontal(SlideAlignment::HORIZONTAL_RIGHT);
+        // One paragraph per line: PHPPresentation drops the text of a paragraph that
+        // holds several runs, so every line gets its own paragraph.
+        $line = function ($shape, string $text, int $size, bool $bold = false, string $color = '3A2C1C'): void {
+            $this->line($shape, $text, $size, $bold, $color);
+        };
 
-        $head = $body->createTextRun(__('الصنف  |  الكمية  |  سعر الوحدة  |  الإجمالي')."\n");
-        $head->getFont()->setSize(11)->setBold(true)->setColor(new SlideColor(self::BROWN));
+        $body = $slide->createRichTextShape()->setWidth(880)->setHeight(340)->setOffsetX(40)->setOffsetY(118);
+        $line($body, __('الصنف  |  الكمية  |  سعر الوحدة  |  الإجمالي'), 11, true, self::BROWN);
 
         foreach ($data['items']->values() as $index => $item) {
             $name = trim((string) $item->product_name);
-            $line = ($index + 1).'. '.$name.'  |  '.$item->quantity.'  |  '.$data['money']($item->unit_price).'  |  '.$data['money']($item->line_total);
-            $run = $body->createTextRun($line."\n");
-            $run->getFont()->setSize(12)->setBold(false)->setColor(new SlideColor('3A2C1C'));
+            $line($body, ($index + 1).'. '.$name.'  |  '.$item->quantity.'  |  '.$data['money']($item->unit_price).'  |  '.$data['money']($item->line_total), 12);
         }
 
         $this->slideFooter($slide, $data);
@@ -134,18 +133,15 @@ class QuotationExportService
         $second = $deck->createSlide();
         $this->slideHeader($second, $data, __('الإجمالي والشروط'));
 
-        $totals = $second->createRichTextShape()->setWidth(420)->setHeight(200)->setOffsetX(490)->setOffsetY(130);
-        $totals->getActiveParagraph()->getAlignment()->setHorizontal(SlideAlignment::HORIZONTAL_RIGHT);
+        $totals = $second->createRichTextShape()->setWidth(420)->setHeight(240)->setOffsetX(490)->setOffsetY(130);
         foreach ($data['totals'] as $label => $value) {
-            $run = $totals->createTextRun($label.' : '.$data['money']($value)."\n");
-            $run->getFont()->setSize(13)->setBold($label === __('الإجمالي النهائي'))->setColor(new SlideColor('4A3220'));
+            $line($totals, $label.' : '.$data['money']($value), 13, $label === __('الإجمالي النهائي'), '4A3220');
         }
 
         $terms = $second->createRichTextShape()->setWidth(420)->setHeight(300)->setOffsetX(50)->setOffsetY(130);
-        $terms->getActiveParagraph()->getAlignment()->setHorizontal(SlideAlignment::HORIZONTAL_RIGHT);
-        $terms->createTextRun(__('الشروط والأحكام')."\n")->getFont()->setSize(14)->setBold(true)->setColor(new SlideColor('4A3220'));
+        $line($terms, __('الشروط والأحكام'), 14, true, '4A3220');
         foreach ($data['terms'] as $term) {
-            $terms->createTextRun('• '.$term."\n")->getFont()->setSize(11)->setColor(new SlideColor('3A2C1C'));
+            $line($terms, '• '.$term, 11);
         }
 
         $this->slideFooter($second, $data);
@@ -300,6 +296,14 @@ class QuotationExportService
         }
     }
 
+    /** One right-aligned paragraph: PHPPresentation drops text from a multi-run paragraph. */
+    private function line($shape, string $text, int $size, bool $bold = false, string $color = '3A2C1C'): void
+    {
+        $paragraph = $shape->createParagraph();
+        $paragraph->getAlignment()->setHorizontal(SlideAlignment::HORIZONTAL_RIGHT);
+        $paragraph->createTextRun($text)->getFont()->setSize($size)->setBold($bold)->setColor(new SlideColor($color));
+    }
+
     private function slideHeader($slide, array $data, string $title): void
     {
         $band = $slide->createRichTextShape()->setWidth(960)->setHeight(40)->setOffsetX(0)->setOffsetY(0);
@@ -309,10 +313,8 @@ class QuotationExportService
 
         $head = $slide->createRichTextShape()->setWidth(960)->setHeight(60)->setOffsetX(0)->setOffsetY(44);
         $head->getActiveParagraph()->getAlignment()->setHorizontal(SlideAlignment::HORIZONTAL_RIGHT);
-        $head->createTextRun(($data['settings']['company_name_ar'] ?? '').' — '.($data['settings']['company_name'] ?? '')."\n")
-            ->getFont()->setSize(14)->setBold(true)->setColor(new SlideColor('4A3220'));
-        $head->createTextRun($data['number'].'  |  '.$data['issue'].'  |  '.$data['company'])
-            ->getFont()->setSize(11)->setColor(new SlideColor('8A7A66'));
+        $this->line($head, trim(($data['settings']['company_name_ar'] ?? '').' — '.($data['settings']['company_name'] ?? '')), 14, true, '4A3220');
+        $this->line($head, $data['number'].'  |  '.$data['issue'].'  |  '.$data['company'], 11, false, '8A7A66');
     }
 
     private function slideFooter($slide, array $data): void
