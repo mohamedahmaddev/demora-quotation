@@ -84,9 +84,9 @@
                     <td class="px-5 py-3.5 text-slate-400 font-semibold">{{ $i + 1 }}</td>
                     <td class="px-5 py-3.5">
                         @if($item->displayImagePath())
-                            <img src="{{ asset('storage/'.$item->displayImagePath()) }}" class="w-12 h-12 rounded-lg object-cover border border-slate-100">
+                            <img src="{{ asset('storage/'.$item->displayImagePath()) }}" onerror="var h=this.parentElement;h.innerHTML='<div class=&quot;w-14 h-14 rounded-lg bg-slate-50 border border-slate-100 flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/70&quot;><span class=&quot;material-symbols-outlined text-base leading-none&quot;>chair</span><span class=&quot;text-[8px] leading-none&quot;>{{ __('No photo') }}</span></div>';" class="w-12 h-12 rounded-lg object-cover border border-slate-100">
                         @else
-                            <div class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center"><span class="material-symbols-outlined text-slate-300">image</span></div>
+                            <div class="w-14 h-14 rounded-lg bg-slate-50 border border-slate-100 flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/70"><span class="material-symbols-outlined text-base leading-none">chair</span><span class="text-[8px] leading-none">{{ __("No photo") }}</span></div>
                         @endif
                     </td>
                     <td class="px-5 py-3.5">
@@ -105,7 +105,7 @@
         <div class="px-5 py-4 border-t border-slate-100 flex flex-col items-end gap-1 text-sm">
             <div class="flex justify-between w-72"><span class="text-slate-500">{{ __("Subtotal") }}</span><span class="font-semibold">{{ number_format((float) $quotation->subtotal, 2) }}</span></div>
             <div class="flex justify-between w-72"><span class="text-slate-500">{{ __("Discount") }}</span><span class="font-semibold">{{ number_format((float) $quotation->discount, 2) }}</span></div>
-            <div class="flex justify-between w-72"><span class="text-slate-500">VAT ({{ (float) $quotation->vat_rate }}%)</span><span class="font-semibold">{{ number_format((float) $quotation->vat_amount, 2) }}</span></div>
+            <div class="flex justify-between w-72"><span class="text-slate-500">{{ __("VAT") }} ({{ (float) $quotation->vat_rate }}%)</span><span class="font-semibold">{{ number_format((float) $quotation->vat_amount, 2) }}</span></div>
             <div class="flex justify-between w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold">{{ __('Grand Total') }} ({{ $quotation->currency === 'EGP' ? 'ج.م' : $quotation->currency }})</span><span class="font-bold text-primary">{{ number_format((float) $quotation->total, 2) }}</span></div>
         </div>
     </div>

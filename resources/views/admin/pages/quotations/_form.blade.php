@@ -436,7 +436,7 @@ function renderProducts() {
                     : `<span class="flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/60"><span class="material-symbols-outlined text-xl">chair</span><span class="text-[9px]">{{ __("No photo") }}</span></span>`}
             </span>
             <span style="display:block;padding:6px 8px 8px">
-                <span style="display:block;font-size:11px;line-height:1.35;color:#334155;max-height:2.7em;overflow:hidden">${p.name}</span>
+                <span style="display:block;font-size:11.5px;line-height:1.35;color:#111827;font-weight:600;max-height:2.7em;overflow:hidden">${p.name}</span>
                 <span style="display:block;font-size:11px;font-weight:700;color:#6d4c2f;margin-top:2px" dir="ltr">${fmt(p.price)}</span>
             </span>
         </button>`).join('');
