@@ -124,15 +124,14 @@ class AnalyticsController extends Controller
             ->keyBy('status');
 
         $trendStart = $to->copy()->startOfMonth()->subMonths(5);
+        // Grouped in PHP so the same code runs on Postgres in production and sqlite in tests.
         $trend = DB::table('quotations')
             ->where('status', 'accepted')
             ->whereDate('issue_date', '>=', $trendStart->toDateString())
             ->whereDate('issue_date', '<=', $to->toDateString())
-            ->selectRaw("to_char(issue_date, 'YYYY-MM') as ym, coalesce(sum(total), 0) as amount, count(*) as n")
-            ->groupByRaw("to_char(issue_date, 'YYYY-MM')")
-            ->orderBy('ym')
-            ->get()
-            ->keyBy('ym');
+            ->get(['issue_date', 'total'])
+            ->groupBy(fn ($row) => Carbon::parse($row->issue_date)->format('Y-m'))
+            ->map(fn ($rows) => ['amount' => (float) $rows->sum('total'), 'n' => $rows->count()]);
 
         $months = collect(range(0, 5))->map(function (int $i) use ($trendStart, $trend) {
             $month = $trendStart->copy()->addMonths($i);
@@ -140,8 +139,8 @@ class AnalyticsController extends Controller
 
             return [
                 'label' => $month->translatedFormat('M Y'),
-                'amount' => (float) ($row->amount ?? 0),
-                'count' => (int) ($row->n ?? 0),
+                'amount' => (float) ($row['amount'] ?? 0),
+                'count' => (int) ($row['n'] ?? 0),
             ];
         });
 
