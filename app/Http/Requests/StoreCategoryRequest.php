@@ -27,7 +27,7 @@ class StoreCategoryRequest extends FormRequest
             'description' => ['nullable', 'string'],
             'status' => ['sometimes', 'boolean'],
             'image' => [
-                'required',
+                'nullable',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:2048',

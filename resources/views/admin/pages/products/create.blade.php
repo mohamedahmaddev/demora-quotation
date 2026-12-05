@@ -62,17 +62,12 @@
                                 <div>
                                     <label
                                         class="block font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Category</label>
-                                    <input id="category" name="category" maxlength="100" value="{{ old('category', 'Office Desks') }}" placeholder="e.g. Seating"
-                                        class="w-full p-3 border border-outline-variant rounded text-body-md font-body-md input-focus-glow bg-white">
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
-                                <div>
-                                    <label
-                                        class="block font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Retail Price ({{ old('currency', 'EGP') }})</label>
-                                    <input id="price" name="price" required min="0" step="0.01"
-                                        class="w-full p-3 border border-outline-variant rounded text-body-md font-body-md input-focus-glow"
-                                        type="number" value="{{ old('price', '48500.00') }}" />
+<select id="category_id" name="category_id" class="w-full bg-surface-container-low border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option value="">Uncategorized</option>
+                                        @foreach ($categories as $category)
+                                            <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->name }}</option>
+                                        @endforeach
+                                    </select>
                                     @error('price')<p class="mt-1 text-xs text-error">{{ $message }}</p>@enderror
                                 </div>
                                 <div>

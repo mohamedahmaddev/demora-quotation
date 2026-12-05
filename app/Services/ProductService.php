@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
@@ -21,7 +22,11 @@ class ProductService
                         ->orWhere('category', 'like', "%{$search}%");
                 });
             })
-            ->when($filters['category'] ?? null, fn ($query, string $category) => $query->where('category', $category))
+            ->when($filters['category'] ?? null, function ($query, string $category) {
+                return is_numeric($category)
+                    ? $query->where('category_id', (int) $category)
+                    : $query->where('category', $category);
+            })
             ->when($filters['status'] ?? null, function ($query, string $status) {
                 match ($status) {
                     'in_stock' => $query->where('stock_quantity', '>', 5),
@@ -35,15 +40,9 @@ class ProductService
             ->withQueryString();
     }
 
-    public function categories(): array
+    public function categories(): \Illuminate\Database\Eloquent\Collection
     {
-        return Product::query()
-            ->whereNotNull('category')
-            ->where('category', '!=', '')
-            ->distinct()
-            ->orderBy('category')
-            ->pluck('category')
-            ->all();
+        return Category::query()->orderBy('name')->get();
     }
 
     public function create(array $data): Product

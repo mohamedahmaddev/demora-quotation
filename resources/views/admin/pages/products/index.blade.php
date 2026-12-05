@@ -24,7 +24,7 @@
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">All Categories</option>
                     @foreach ($categories as $category)
-                        <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
+                        <option value="{{ $category->id }}" @selected((string) request('category') === (string) $category->id)>{{ $category->name }}</option>
                     @endforeach
                 </select>
                 <label class="sr-only" for="product-status">Stock status</label>

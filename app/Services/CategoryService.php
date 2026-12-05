@@ -38,13 +38,15 @@ class CategoryService
     {
         return DB::transaction(function () use ($data) {
 
-            $image = $data['image'];
+            $image = $data['image'] ?? null;
 
             unset($data['image']);
 
             $data['slug'] = $this->generateUniqueSlug($data['name']);
 
-            $data['image'] = $image->store('categories', 'public');
+            if ($image instanceof \Illuminate\Http\UploadedFile) {
+                $data['image'] = $image->store('categories', 'public');
+            }
 
             return Category::create($data);
         });

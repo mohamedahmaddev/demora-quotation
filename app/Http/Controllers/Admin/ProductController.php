@@ -25,7 +25,9 @@ class ProductController extends Controller
 
     public function create(): View
     {
-        return view('admin.pages.products.create');
+        return view('admin.pages.products.create', [
+            'categories' => $this->products->categories(),
+        ]);
     }
 
     public function store(StoreProductRequest $request): RedirectResponse
@@ -46,7 +48,10 @@ class ProductController extends Controller
     {
         $product->load('images');
 
-        return view('admin.pages.products.edit', compact('product'));
+        return view('admin.pages.products.edit', [
+            'product' => $product,
+            'categories' => $this->products->categories(),
+        ]);
     }
 
     public function update(UpdateProductRequest $request, Product $product): RedirectResponse

@@ -18,6 +18,7 @@ class StoreProductRequest extends FormRequest
             'sku' => ['required', 'string', 'max:100', 'unique:products,sku'],
             'upc' => ['nullable', 'string', 'max:50', 'unique:products,upc'],
             'category' => ['nullable', 'string', 'max:100'],
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'supplier' => ['nullable', 'string', 'max:255'],
             'brand' => ['nullable', 'string', 'max:255'],
             'lead_time' => ['nullable', 'string', 'max:100'],

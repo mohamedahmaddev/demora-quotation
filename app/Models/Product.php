@@ -18,6 +18,7 @@ class Product extends Model
         'sku',
         'upc',
         'category',
+        'category_id',
         'supplier',
         'brand',
         'lead_time',
@@ -61,5 +62,20 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Display name of the product's category. Prefers the category_id
+     * relation and falls back to the legacy free-text "category" column.
+     */
+    public function getCategoryNameAttribute(): ?string
+    {
+        if ($this->category_id) {
+            return $this->category()->value('name');
+        }
+
+        $legacy = $this->attributes['category'] ?? null;
+
+        return $legacy !== '' ? $legacy : null;
     }
 }

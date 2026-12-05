@@ -17,7 +17,7 @@
                     <tbody class="divide-y-0">
                         <tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
                             <td class="py-3.5 px-4 font-semibold text-on-surface">{{ $product->sku }}</td>
-                            <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->category ?: 'Uncategorized' }}</td>
+                            <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->category_name ?: 'Uncategorized' }}</td>
                             <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->finish ?: 'Not specified' }}</td>
                             <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->material ?: 'Not specified' }}</td>
                             <td class="py-3.5 px-4"><span
@@ -35,7 +35,7 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                     <span class="font-label-md text-label-md uppercase text-outline">Category:</span>
-                    <span class="font-medium text-on-surface">{{ $product->category ?: 'Not categorized' }}</span>
+                    <span class="font-medium text-on-surface">{{ $product->category_name ?: 'Not categorized' }}</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <span class="font-label-md text-label-md uppercase text-outline">Supplier:</span>
@@ -138,7 +138,7 @@
                         <h3 class="font-label-md text-label-md uppercase tracking-wider text-outline">
                             Architectural &amp; Engineering Specifications</h3>
                         <span class="text-tertiary font-label-md text-label-md flex items-center gap-1 font-semibold"><span
-                                class="material-symbols-outlined text-[16px]">verified</span>{{ $product->category ?: 'Product Specifications' }}</span>
+                                class="material-symbols-outlined text-[16px]">verified</span>{{ $product->category_name ?: 'Product Specifications' }}</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left font-body-md text-body-md">
