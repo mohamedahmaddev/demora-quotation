@@ -3,7 +3,8 @@
         $n = (float) $n;
         return fmod($n, 1.0) == 0.0 ? number_format($n, 0) : number_format($n, 2);
     };
-    $logoSrc = $pdf ? public_path('images/demora-logo.png') : asset('images/demora-logo.png');
+    $customLogo = \App\Models\Setting::value('company_logo');
+    $logoSrc = $customLogo ?: ($pdf ? public_path('images/demora-logo.png') : asset('images/demora-logo.png'));
     $itemImage = function ($path) use ($pdf) {
         if (!$path) return null;
         if ($pdf) {

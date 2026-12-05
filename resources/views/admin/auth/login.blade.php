@@ -24,7 +24,7 @@
     <main class="w-full max-w-md">
         <div class="glass rounded-3xl p-6 sm:p-10">
             <div class="text-center mb-8">
-                <img src="{{ asset('images/demora-logo.png') }}" alt="DEMORA Office Furniture" class="mx-auto h-16 w-auto mb-4 object-contain" onerror="this.style.display='none'">
+                <img src="{{ \App\Models\Setting::value('company_logo') ?: asset('images/demora-logo.png') }}" alt="DEMORA Office Furniture" class="mx-auto h-16 w-auto mb-4 object-contain" onerror="this.style.display='none'">
                 <h1 class="text-2xl font-bold tracking-wide" style="color:#4a3220">DEMORA Quotations</h1>
                 <p class="mt-1 text-sm" style="color:#6b5a49">Sign in to manage products and quotations.</p>
             </div>

@@ -8,12 +8,13 @@
         ['admin.products.*', 'admin.products.index', 'chair', 'Products'],
         ['admin.categories.*', 'admin.categories.index', 'category', 'Categories'],
         ['admin.companies.*', 'admin.companies.index', 'business', 'Companies'],
-        ['admin.settings.*', 'admin.settings.terms.edit', 'gavel', 'Terms & Settings'],
+        ['admin.settings.profile.*', 'admin.settings.profile.edit', 'account_circle', 'Profile & Logo'],
+        ['admin.settings.terms.*', 'admin.settings.terms.edit', 'gavel', 'Terms & Conditions'],
     ];
 @endphp
 <aside id="sidebar" class="glass fixed left-0 top-0 h-screen w-64 z-40 flex flex-col rounded-none md:rounded-r-3xl border-l-0">
     <div class="px-6 py-6 flex items-center gap-3 border-b border-amber-900/10">
-        <img src="{{ asset('images/demora-logo.png') }}" alt="DEMORA" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+        <img src="{{ \App\Models\Setting::value('company_logo') ?: asset('images/demora-logo.png') }}" alt="DEMORA" class="h-10 w-auto max-w-[72px] object-contain" onerror="this.style.display='none'">
         <div>
             <div class="text-lg font-bold text-primary leading-tight tracking-wide">DEMORA</div>
             <div class="text-[11px] uppercase tracking-widest text-secondary font-semibold">Office Furniture</div>
@@ -31,9 +32,13 @@
         @endforeach
     </nav>
     <div class="px-4 py-4 border-t border-amber-900/10 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-sm">
-            {{ strtoupper(mb_substr(auth()->user()->name ?? 'D', 0, 1)) }}
-        </div>
+        <a href="{{ route('admin.settings.profile.edit') }}" class="w-9 h-9 rounded-full overflow-hidden bg-primary-container text-white flex items-center justify-center font-bold text-sm shrink-0">
+            @if (auth()->user()->avatar)
+                <img src="{{ auth()->user()->avatar }}" alt="" class="w-full h-full object-cover">
+            @else
+                {{ strtoupper(mb_substr(auth()->user()->name ?? 'D', 0, 1)) }}
+            @endif
+        </a>
         <div class="min-w-0 flex-1">
             <div class="text-sm font-semibold text-slate-800 truncate">{{ auth()->user()->name ?? '' }}</div>
             <div class="text-xs text-slate-500 truncate">{{ auth()->user()->email ?? '' }}</div>

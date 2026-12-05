@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\QuotationController;
 use App\Http\Controllers\Admin\SettingController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +29,11 @@ Route::middleware('auth')->as('admin.')->group(function () {
     Route::get('/quotations/{quotation}/print', [QuotationController::class, 'printView'])->name('quotations.print');
     Route::get('/quotations/{quotation}/pdf', [QuotationController::class, 'pdf'])->name('quotations.pdf');
     Route::resource('/quotations', QuotationController::class)->names('quotations');
+
+    Route::get('/settings/profile', [ProfileController::class, 'edit'])->name('settings.profile.edit');
+    Route::put('/settings/profile', [ProfileController::class, 'updateProfile'])->name('settings.profile.update');
+    Route::put('/settings/password', [ProfileController::class, 'updatePassword'])->name('settings.password.update');
+    Route::put('/settings/branding', [ProfileController::class, 'updateBranding'])->name('settings.branding.update');
 
     Route::get('/settings/terms', [SettingController::class, 'edit'])->name('settings.terms.edit');
     Route::put('/settings/terms', [SettingController::class, 'update'])->name('settings.terms.update');
