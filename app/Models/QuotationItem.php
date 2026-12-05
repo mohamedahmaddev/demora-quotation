@@ -38,4 +38,20 @@ class QuotationItem extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    /**
+     * The image to print for this line. Quotation items snapshot the product image
+     * path, so a photo replaced later would leave a broken image in an old
+     * quotation; fall back to the product's current photo when the snapshot is gone.
+     */
+    public function displayImagePath(): ?string
+    {
+        foreach ([$this->image_path, $this->product?->image_path] as $path) {
+            if ($path && is_file(storage_path('app/public/'.$path))) {
+                return $path;
+            }
+        }
+
+        return null;
+    }
 }

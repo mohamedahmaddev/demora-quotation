@@ -55,8 +55,8 @@
                 <tr>
                     <td class="px-5 py-3.5 text-slate-400 font-semibold">{{ $i + 1 }}</td>
                     <td class="px-5 py-3.5">
-                        @if($item->image_path)
-                            <img src="{{ asset('storage/'.$item->image_path) }}" class="w-12 h-12 rounded-lg object-cover border border-slate-100">
+                        @if($item->displayImagePath())
+                            <img src="{{ asset('storage/'.$item->displayImagePath()) }}" class="w-12 h-12 rounded-lg object-cover border border-slate-100">
                         @else
                             <div class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center"><span class="material-symbols-outlined text-slate-300">image</span></div>
                         @endif
