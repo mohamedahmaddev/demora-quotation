@@ -86,9 +86,9 @@
                                 <p class="text-xs text-slate-500 mt-0.5">{{ $product->name_en }}</p>
                             @endif
                             <p class="font-title-lg text-title-lg text-primary mt-1">
-                                {{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }} {{ number_format((float) $product->price, 2) }}</p>
+                                {{ number_format((float) $product->price, 2) }} {{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }}</p>
                         </div>
-                        <p class="font-label-md text-label-md text-outline mb-2">SKU: {{ $product->sku }}</p>
+                        <p class="font-label-md text-label-md text-outline mb-2">{{ __('SKU') }}: {{ $product->sku }}</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             {{ $product->category ?: __('Uncategorized') }} · {{ number_format($product->stock_quantity) }}
                             {{ __('available') }}</p>

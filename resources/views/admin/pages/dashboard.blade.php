@@ -53,7 +53,7 @@
             <a href="{{ route('admin.quotations.create') }}" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">add</span>{{ __("New Quotation") }}</a>
         </div>
 
-        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-x-auto">
             <table class="w-full text-left">
                 <thead>
                     <tr class="border-b border-outline-variant bg-surface-container-low">
@@ -67,9 +67,9 @@
                 <tbody>
                     @forelse ($recentQuotations as $quotation)
                         <tr class="border-b border-outline-variant/50 hover:bg-surface-container-low/50 transition-colors">
-                            <td class="py-3 px-4 font-mono text-sm text-on-surface">{{ $quotation->quotation_number }}</td>
+                            <td class="py-3 px-4 font-mono text-sm text-on-surface whitespace-nowrap">{{ $quotation->quotation_number }}</td>
                             <td class="py-3 px-4 text-on-surface">{{ $quotation->company?->name }}</td>
-                            <td class="py-3 px-4 text-on-surface-variant">{{ $quotation->created_at->translatedFormat('j F Y') }}</td>
+                            <td class="py-3 px-4 text-on-surface-variant whitespace-nowrap"><span class="md:hidden">{{ $quotation->created_at->translatedFormat('d/m/Y') }}</span><span class="hidden md:inline">{{ $quotation->created_at->translatedFormat('j F Y') }}</span></td>
                             <td class="py-3 px-4 text-on-surface">{{ number_format((float) $quotation->total, 2) }} ج.م</td>
                             <td class="py-3 px-4 text-right"><a href="{{ route('admin.quotations.show', $quotation) }}" class="text-primary text-sm font-semibold hover:underline">{{ __("View") }}</a></td>
                         </tr>

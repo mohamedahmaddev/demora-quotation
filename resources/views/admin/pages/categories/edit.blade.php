@@ -54,8 +54,14 @@
                 @if ($category->image)
                     <div class="mb-2"><img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}" class="w-20 h-20 rounded object-cover bg-surface-container" /></div>
                 @endif
-                <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface file:mr-3 file:rounded file:border-0 file:bg-primary-container file:px-3 file:py-1 file:text-on-primary file:text-sm" />
-                <p class="text-xs text-on-surface-variant mt-1">{{ __('Leave empty to keep the current image.') }}</p>
+                                <div class="relative">
+                    <input type="file" name="image" accept="image/jpeg,image/png,image/webp" id="image" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="var f=this.files[0];var s=this.parentNode.querySelector('.fname');s.textContent=f?f.name:s.dataset.empty;">
+                    <div class="flex items-center gap-2 w-full text-sm border border-outline-variant/60 rounded-lg px-2 py-1.5 bg-white">
+                        <span class="shrink-0 rounded-md bg-primary-container text-white px-2.5 py-1 text-xs font-semibold">{{ __('Choose File') }}</span>
+                        <span class="fname min-w-0 truncate text-xs text-on-surface-variant" data-empty="{{ __('No file chosen') }}">{{ __('No file chosen') }}</span>
+                    </div>
+                </div>
+<p class="text-xs text-on-surface-variant mt-1">{{ __('Leave empty to keep the current image.') }}</p>
             </div>
             <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" name="status" value="1" @checked(old('status', $category->status)) class="rounded border-outline-variant text-primary focus:ring-primary" />

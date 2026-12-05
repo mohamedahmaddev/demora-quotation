@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="y7TEwGDjSvfdV5SRkkrHkc1imm2yvUiXsinISc9f" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="X7Rc3HCfYKpwr6US7ANMyOrjG1YiL7vcETPvctt4" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -350,7 +350,7 @@
 
         
         <form method="POST" action="http://localhost/categories" enctype="multipart/form-data" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
-            <input type="hidden" name="_token" value="y7TEwGDjSvfdV5SRkkrHkc1imm2yvUiXsinISc9f" autocomplete="off">            <div>
+            <input type="hidden" name="_token" value="X7Rc3HCfYKpwr6US7ANMyOrjG1YiL7vcETPvctt4" autocomplete="off">            <div>
                 <label for="name" class="font-label-md text-label-md text-on-surface-variant block mb-1">الاسم<span class="text-error">*</span></label>
                 <input id="name" name="name" required maxlength="255" value="" placeholder="مثال: مكاتب" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
             </div>
@@ -389,8 +389,14 @@
             </div>
             <div>
                 <label for="image" class="font-label-md text-label-md text-on-surface-variant block mb-1">الصورة</label>
-                <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface file:mr-3 file:rounded file:border-0 file:bg-primary-container file:px-3 file:py-1 file:text-on-primary file:text-sm" />
-                <p class="text-xs text-on-surface-variant mt-1">JPG أو PNG أو WebP، بحد أقصى 2 ميجابايت. اختياري.</p>
+                                <div class="relative">
+                    <input type="file" name="image" accept="image/jpeg,image/png,image/webp" id="image" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="var f=this.files[0];var s=this.parentNode.querySelector('.fname');s.textContent=f?f.name:s.dataset.empty;">
+                    <div class="flex items-center gap-2 w-full text-sm border border-outline-variant/60 rounded-lg px-2 py-1.5 bg-white">
+                        <span class="shrink-0 rounded-md bg-primary-container text-white px-2.5 py-1 text-xs font-semibold">اختر ملفاً</span>
+                        <span class="fname min-w-0 truncate text-xs text-on-surface-variant" data-empty="لم يتم اختيار ملف">لم يتم اختيار ملف</span>
+                    </div>
+                </div>
+<p class="text-xs text-on-surface-variant mt-1">JPG أو PNG أو WebP، بحد أقصى 2 ميجابايت. اختياري.</p>
             </div>
             <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" name="status" value="1" checked class="rounded border-outline-variant text-primary focus:ring-primary" />

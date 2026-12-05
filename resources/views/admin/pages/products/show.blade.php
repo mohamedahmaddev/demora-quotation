@@ -25,7 +25,7 @@
                                         class="w-2 h-2 rounded-full {{ $product->stock_quantity > 0 ? 'bg-tertiary' : 'bg-error' }}"></span>{{ number_format($product->stock_quantity) }}
                                     {{ __('units') }}</span></td>
                             <td class="py-3.5 px-4 text-right font-medium text-on-surface">
-                                ${{ number_format((float) $product->price, 2) }}</td>
+                                {{ number_format((float) $product->price, 2) }} {{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }}</td>
                         </tr>
                     </tbody>
                 </div>
@@ -56,7 +56,7 @@
         <div class="flex items-center gap-4 bg-surface-container-low px-4 py-3 rounded-xl shrink-0">
             <div
                 class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold text-xs">
-                SJ
+                <span class="material-symbols-outlined text-base">inventory_2</span>
             </div>
             <div class="text-left">
                 <p class="font-label-md text-label-md text-outline uppercase tracking-wider">{{ __('Catalog Entry') }}</p>
@@ -234,7 +234,7 @@
                                             class="w-2 h-2 rounded-full {{ $product->stock_quantity > 0 ? 'bg-tertiary' : 'bg-error' }}"></span>{{ number_format($product->stock_quantity) }}
                                         {{ __('units') }}</span></td>
                                 <td class="py-3.5 px-4 text-right font-medium text-on-surface">
-                                    ${{ number_format((float) $product->price, 2) }}</td>
+                                    {{ number_format((float) $product->price, 2) }} {{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }}</td>
                             </tr>
                         </tbody>
                     </table>

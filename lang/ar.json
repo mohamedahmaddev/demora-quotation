@@ -448,5 +448,9 @@
     "Added": "أُضيف",
     "Photos": "صورة",
     "Primary Product Image": "الصورة الرئيسية",
-    "No primary image uploaded": "لا توجد صورة رئيسية"
+    "No primary image uploaded": "لا توجد صورة رئيسية",
+    "Admin": "لوحة التحكم",
+    "Choose File": "اختر ملفاً",
+    "No file chosen": "لم يتم اختيار ملف",
+    "files": "ملفات"
 }

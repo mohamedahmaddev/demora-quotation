@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="y7TEwGDjSvfdV5SRkkrHkc1imm2yvUiXsinISc9f" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="X7Rc3HCfYKpwr6US7ANMyOrjG1YiL7vcETPvctt4" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -351,13 +351,19 @@
         
     
     <form method="POST" action="http://localhost/settings/profile" enctype="multipart/form-data" class="glass rounded-3xl p-5 md:p-7 flex flex-col gap-5">
-        <input type="hidden" name="_token" value="y7TEwGDjSvfdV5SRkkrHkc1imm2yvUiXsinISc9f" autocomplete="off"> <input type="hidden" name="_method" value="PUT">        <h2 class="font-bold text-primary">الحساب</h2>
+        <input type="hidden" name="_token" value="X7Rc3HCfYKpwr6US7ANMyOrjG1YiL7vcETPvctt4" autocomplete="off"> <input type="hidden" name="_method" value="PUT">        <h2 class="font-bold text-primary">الحساب</h2>
         <div class="flex items-center gap-4">
             <div class="w-20 h-20 rounded-full overflow-hidden bg-primary-container text-white flex items-center justify-center text-3xl font-bold shrink-0 border-2 border-white shadow">
                 D            </div>
             <div class="min-w-0 flex-1">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">الصورة الشخصية</label>
-                <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary-container file:px-3 file:py-1.5 file:text-white file:text-sm">
+                <div class="relative">
+                    <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="var f=this.files[0];var s=this.parentNode.querySelector('.fname');s.textContent=f?f.name:s.dataset.empty;">
+                    <div class="flex items-center gap-2 w-full text-sm border border-outline-variant/60 rounded-lg px-2 py-1.5 bg-white">
+                        <span class="shrink-0 rounded-md bg-primary-container text-white px-2.5 py-1 text-xs font-semibold">اختر ملفاً</span>
+                        <span class="fname min-w-0 truncate text-xs text-on-surface-variant" data-empty="لم يتم اختيار ملف">لم يتم اختيار ملف</span>
+                    </div>
+                </div>
                 <p class="text-xs text-slate-500 mt-1">JPG أو PNG أو WebP، بحد أقصى 1 ميجابايت.</p>
                             </div>
         </div>
@@ -376,13 +382,19 @@
 
     
     <form method="POST" action="http://localhost/settings/branding" enctype="multipart/form-data" class="glass rounded-3xl p-5 md:p-7 flex flex-col gap-5">
-        <input type="hidden" name="_token" value="y7TEwGDjSvfdV5SRkkrHkc1imm2yvUiXsinISc9f" autocomplete="off"> <input type="hidden" name="_method" value="PUT">        <h2 class="font-bold text-primary">شعار الشركة</h2>
+        <input type="hidden" name="_token" value="X7Rc3HCfYKpwr6US7ANMyOrjG1YiL7vcETPvctt4" autocomplete="off"> <input type="hidden" name="_method" value="PUT">        <h2 class="font-bold text-primary">شعار الشركة</h2>
         <div class="flex items-center gap-4 flex-wrap">
             <div class="h-20 min-w-[140px] px-4 rounded-2xl bg-white/70 border border-slate-200 flex items-center justify-center">
                 <img src="http://localhost/images/demora-logo.png" alt="Logo" class="max-h-16 w-auto object-contain">
             </div>
             <div class="min-w-0 flex-1">
-                <input type="file" name="logo" accept="image/jpeg,image/png,image/webp" class="w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary-container file:px-3 file:py-1.5 file:text-white file:text-sm">
+                <div class="relative">
+                    <input type="file" name="logo" accept="image/jpeg,image/png,image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="var f=this.files[0];var s=this.parentNode.querySelector('.fname');s.textContent=f?f.name:s.dataset.empty;">
+                    <div class="flex items-center gap-2 w-full text-sm border border-outline-variant/60 rounded-lg px-2 py-1.5 bg-white">
+                        <span class="shrink-0 rounded-md bg-primary-container text-white px-2.5 py-1 text-xs font-semibold">اختر ملفاً</span>
+                        <span class="fname min-w-0 truncate text-xs text-on-surface-variant" data-empty="لم يتم اختيار ملف">لم يتم اختيار ملف</span>
+                    </div>
+                </div>
                 <p class="text-xs text-slate-500 mt-1">يظهر في القائمة الجانبية وفي صفحة الدخول وأعلى كل عرض سعر (PDF والطباعة). JPG أو PNG أو WebP بحد أقصى 1 ميجابايت.</p>
                             </div>
         </div>
@@ -391,7 +403,7 @@
 
     
     <form method="POST" action="http://localhost/settings/password" class="glass rounded-3xl p-5 md:p-7 flex flex-col gap-5">
-        <input type="hidden" name="_token" value="y7TEwGDjSvfdV5SRkkrHkc1imm2yvUiXsinISc9f" autocomplete="off"> <input type="hidden" name="_method" value="PUT">        <h2 class="font-bold text-primary">تغيير كلمة المرور</h2>
+        <input type="hidden" name="_token" value="X7Rc3HCfYKpwr6US7ANMyOrjG1YiL7vcETPvctt4" autocomplete="off"> <input type="hidden" name="_method" value="PUT">        <h2 class="font-bold text-primary">تغيير كلمة المرور</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">كلمة المرور الحالية</label><input type="password" name="current_password" required autocomplete="current-password" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl"></div>
             <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">كلمة المرور الجديدة</label><input type="password" name="password" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl"></div>

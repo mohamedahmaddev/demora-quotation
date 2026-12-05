@@ -28,7 +28,13 @@
             </div>
             <div class="min-w-0 flex-1">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">{{ __('Profile picture') }}</label>
-                <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary-container file:px-3 file:py-1.5 file:text-white file:text-sm">
+                <div class="relative">
+                    <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="var f=this.files[0];var s=this.parentNode.querySelector('.fname');s.textContent=f?f.name:s.dataset.empty;">
+                    <div class="flex items-center gap-2 w-full text-sm border border-outline-variant/60 rounded-lg px-2 py-1.5 bg-white">
+                        <span class="shrink-0 rounded-md bg-primary-container text-white px-2.5 py-1 text-xs font-semibold">{{ __('Choose File') }}</span>
+                        <span class="fname min-w-0 truncate text-xs text-on-surface-variant" data-empty="{{ __('No file chosen') }}">{{ __('No file chosen') }}</span>
+                    </div>
+                </div>
                 <p class="text-xs text-slate-500 mt-1">{{ __('JPG, PNG or WebP, up to 1 MB.') }}</p>
                 @if ($user->avatar)<label class="inline-flex items-center gap-2 text-xs text-slate-600 mt-1"><input type="checkbox" name="remove_avatar" value="1" class="rounded">{{ __('Remove picture') }}</label>@endif
             </div>
@@ -55,7 +61,13 @@
                 <img src="{{ $logo ?: asset('images/demora-logo.png') }}" alt="Logo" class="max-h-16 w-auto object-contain">
             </div>
             <div class="min-w-0 flex-1">
-                <input type="file" name="logo" accept="image/jpeg,image/png,image/webp" class="w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary-container file:px-3 file:py-1.5 file:text-white file:text-sm">
+                <div class="relative">
+                    <input type="file" name="logo" accept="image/jpeg,image/png,image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="var f=this.files[0];var s=this.parentNode.querySelector('.fname');s.textContent=f?f.name:s.dataset.empty;">
+                    <div class="flex items-center gap-2 w-full text-sm border border-outline-variant/60 rounded-lg px-2 py-1.5 bg-white">
+                        <span class="shrink-0 rounded-md bg-primary-container text-white px-2.5 py-1 text-xs font-semibold">{{ __('Choose File') }}</span>
+                        <span class="fname min-w-0 truncate text-xs text-on-surface-variant" data-empty="{{ __('No file chosen') }}">{{ __('No file chosen') }}</span>
+                    </div>
+                </div>
                 <p class="text-xs text-slate-500 mt-1">{{ __('Shown in the sidebar, on the sign-in page and at the top of every quotation (PDF and print). JPG, PNG or WebP, up to 1 MB.') }}</p>
                 @if ($logo)<label class="inline-flex items-center gap-2 text-xs text-slate-600 mt-1"><input type="checkbox" name="remove_logo" value="1" class="rounded">{{ __('Use the default DEMORA logo') }}</label>@endif
             </div>
