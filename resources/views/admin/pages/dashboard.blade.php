@@ -69,8 +69,8 @@
                         <tr class="border-b border-outline-variant/50 hover:bg-surface-container-low/50 transition-colors">
                             <td class="py-3 px-4 font-mono text-sm text-on-surface">{{ $quotation->quotation_number }}</td>
                             <td class="py-3 px-4 text-on-surface">{{ $quotation->company?->name }}</td>
-                            <td class="py-3 px-4 text-on-surface-variant">{{ $quotation->created_at->format('Y-m-d') }}</td>
-                            <td class="py-3 px-4 text-on-surface">{{ number_format((float) $quotation->total, 2) }} EGP</td>
+                            <td class="py-3 px-4 text-on-surface-variant">{{ $quotation->created_at->translatedFormat('j F Y') }}</td>
+                            <td class="py-3 px-4 text-on-surface">{{ number_format((float) $quotation->total, 2) }} ج.م</td>
                             <td class="py-3 px-4 text-right"><a href="{{ route('admin.quotations.show', $quotation) }}" class="text-primary text-sm font-semibold hover:underline">{{ __("View") }}</a></td>
                         </tr>
                     @empty

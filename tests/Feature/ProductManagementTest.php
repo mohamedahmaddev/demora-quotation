@@ -105,7 +105,7 @@ class ProductManagementTest extends TestCase
             ->assertOk()
             ->assertSee('Add New Product')
             ->assertSee('UPC / Barcode')
-            ->assertSee('Internal Cost (EGP)')
+            ->assertSee('Internal Cost ('.\App\Models\Setting::value('currency', 'ج.م').')')
             ->assertSee('product-primary-image')
             ->assertSee('product-gallery-images');
         $this->get(route('admin.products.edit', $product))

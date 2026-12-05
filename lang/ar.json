@@ -443,5 +443,10 @@
     "Once saved, this company will immediately become available in the Quotation Builder dropdown for instant proposal generation.": "بمجرد الحفظ تظهر الشركة فورًا في قائمة إنشاء عروض الأسعار.",
     "No additional contact persons registered.": "لا يوجد أشخاص تواصل إضافيون.",
     "Images": "صورة",
-    "Base Price": "سعر البيع"
+    "Base Price": "سعر البيع",
+    "Lead time not specified": "مدة التوريد غير محددة",
+    "Added": "أُضيف",
+    "Photos": "صورة",
+    "Primary Product Image": "الصورة الرئيسية",
+    "No primary image uploaded": "لا توجد صورة رئيسية"
 }

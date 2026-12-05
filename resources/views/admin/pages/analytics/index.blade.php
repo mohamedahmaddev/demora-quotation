@@ -42,10 +42,12 @@
         <label class="text-xs font-semibold" style="color:#6d4c2f">
             {{ __('From') }}
             <input type="date" name="from" value="{{ $from->format('Y-m-d') }}" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+                <span class="block mt-1 text-[11px]" style="color:#8a7a66">{{ $from->translatedFormat('j F Y') }}</span>
         </label>
         <label class="text-xs font-semibold" style="color:#6d4c2f">
             {{ __('To') }}
             <input type="date" name="to" value="{{ $to->format('Y-m-d') }}" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+                <span class="block mt-1 text-[11px]" style="color:#8a7a66">{{ $to->translatedFormat('j F Y') }}</span>
         </label>
         <label class="text-xs font-semibold" style="color:#6d4c2f">
             {{ __('Category') }}

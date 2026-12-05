@@ -23,7 +23,7 @@
             </div>
         </div>
     </td>
-    <td class="py-3.5 px-4 font-mono text-sm text-on-surface-variant" dir="ltr">{{ $row->slug }}</td>
+    <td class="hidden md:table-cell py-3.5 px-4 font-mono text-xs text-on-surface-variant whitespace-nowrap max-w-[160px] truncate" dir="ltr" title="{{ $row->slug }}">{{ $row->slug }}</td>
     <td class="py-3.5 px-4 text-on-surface">{{ $row->products_count }}</td>
     <td class="py-3.5 px-4">
         @if ($row->status)

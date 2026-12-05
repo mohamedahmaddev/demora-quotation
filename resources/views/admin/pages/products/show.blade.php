@@ -49,7 +49,7 @@
                 @endif
                 <div class="flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-tertiary-fixed-variant text-[16px]">bolt</span>
-                    <span class="font-medium text-tertiary">{{ $product->lead_time ?: 'Lead time not specified' }}</span>
+                    <span class="font-medium text-tertiary">{{ $product->lead_time ?: __('Lead time not specified') }}</span>
                 </div>
             </div>
         </div>
@@ -60,8 +60,8 @@
             </div>
             <div class="text-left">
                 <p class="font-label-md text-label-md text-outline uppercase tracking-wider">{{ __('Catalog Entry') }}</p>
-                <p class="font-body-md text-body-md text-on-surface font-medium">Added
-                    {{ $product->created_at->format('M j, Y') }}</p>
+                <p class="font-body-md text-body-md text-on-surface font-medium">{{ __('Added') }}
+                    {{ $product->created_at->translatedFormat('j F Y') }}</p>
             </div>
         </div>
     </div>
@@ -79,7 +79,7 @@
                     </div>
                     <span
                         class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">{{ $product->images->count() }}
-                        Photos</span>
+                        {{ __('Photos') }}</span>
                 </div>
                 <!-- Main Hero Image Preview -->
                 <div
@@ -95,7 +95,7 @@
                     <div
                         class="absolute bottom-4 left-4 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-lg text-on-surface font-label-md text-label-md flex items-center gap-2 shadow-sm">
                         <span class="material-symbols-outlined text-[16px] text-primary">360</span>
-                        {{ $product->image_path ? 'Primary Product Image' : 'No primary image uploaded' }}
+                        {{ $product->image_path ? __('Primary Product Image') : __('No primary image uploaded') }}
                     </div>
                     <button
                         class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-surface-container-lowest/90 backdrop-blur-md hover:bg-surface-container-lowest text-on-surface flex items-center justify-center transition-colors shadow-sm"

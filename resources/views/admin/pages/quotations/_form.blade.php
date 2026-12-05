@@ -132,7 +132,17 @@
                 <h2 class="font-semibold text-slate-800 text-sm">{{ __("Catalogue") }}</h2>
                 <span class="hidden sm:inline text-[11px] text-slate-400">{{ __("Pick a category, then tap a product to add it") }}</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-3">
+            <style>
+    /* Catalogue cards: plain CSS so the grid never depends on the utility build. */
+    #catalog-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; max-height: 18rem; overflow-y: auto; }
+    @media (min-width: 640px) { #catalog-products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { #catalog-products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    #catalog-products button { display: flex; flex-direction: column; width: 100%; min-height: 112px; border: 1px solid #eef2f6; border-radius: 12px; background: rgba(255,255,255,.85); overflow: hidden; text-align: start; }
+    #catalog-products button > span:first-child { display: flex; align-items: center; justify-content: center; height: 80px; background: #f8fafc; overflow: hidden; }
+    #catalog-products button > span:first-child img { width: 100%; height: 100%; object-fit: cover; }
+    #catalog-products button > span:last-child { display: block; padding: 6px 8px; }
+</style>
+<div class="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-3">
                 <div id="catalog-cats" class="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-y-auto md:max-h-64 pb-1 md:pb-0"></div>
                 <div id="catalog-products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 content-start max-h-72 overflow-y-auto pe-1"></div>
             </div>
@@ -414,16 +424,20 @@ function renderProducts() {
         prodBox.innerHTML = `<p class="text-xs text-slate-400 col-span-full">{{ __("No products in this category yet.") }}</p>`;
         return;
     }
+    prodBox.style.display = 'grid';
+    prodBox.style.gap = '8px';
+    const cols = window.innerWidth >= 1024 ? 4 : (window.innerWidth >= 640 ? 3 : 2);
+    prodBox.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
     prodBox.innerHTML = items.map(p => `
-        <button type="button" data-add="${p.id}" class="group text-start rounded-xl border border-slate-100 bg-white/80 hover:border-[#b8893b] hover:shadow-md transition-all overflow-hidden">
-            <span class="block h-20 bg-slate-50 overflow-hidden flex items-center justify-center">
+        <button type="button" data-add="${p.id}" class="group text-start rounded-xl border border-slate-100 bg-white/80 hover:border-[#b8893b] hover:shadow-md transition-all overflow-hidden" style="display:flex;flex-direction:column;width:100%">
+            <span class="block h-20 bg-slate-50 overflow-hidden flex items-center justify-center" style="display:flex;height:80px;align-items:center;justify-content:center;overflow:hidden">
                 ${p.image
                     ? `<img src="${p.image}" alt="" class="catalog-thumb h-full w-full object-cover group-hover:scale-105 transition-transform">`
                     : `<span class="flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/60"><span class="material-symbols-outlined text-xl">chair</span><span class="text-[9px]">{{ __("No photo") }}</span></span>`}
             </span>
-            <span class="block px-2 py-1.5">
-                <span class="block text-[11px] leading-snug text-slate-700 line-clamp-2 h-8">${p.name}</span>
-                <span class="block text-[11px] font-bold text-primary mt-0.5" dir="ltr">${fmt(p.price)}</span>
+            <span style="display:block;padding:6px 8px 8px">
+                <span style="display:block;font-size:11px;line-height:1.35;color:#334155;max-height:2.7em;overflow:hidden">${p.name}</span>
+                <span style="display:block;font-size:11px;font-weight:700;color:#6d4c2f;margin-top:2px" dir="ltr">${fmt(p.price)}</span>
             </span>
         </button>`).join('');
 

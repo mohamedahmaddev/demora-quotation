@@ -54,7 +54,15 @@ class Quotation extends Model
 
     public function publicUrl(): string
     {
-        return route('quotations.public.show', $this->public_token);
+        $url = route('quotations.public.show', $this->public_token);
+        $appUrl = rtrim((string) config('app.url'), '/');
+
+        // A share link must never point at a local host when the app knows its public address.
+        if ($appUrl !== '' && ! str_contains($appUrl, 'localhost') && str_contains($url, 'localhost')) {
+            return $appUrl.'/q/'.$this->public_token;
+        }
+
+        return $url;
     }
 
     public function isExpired(): bool
