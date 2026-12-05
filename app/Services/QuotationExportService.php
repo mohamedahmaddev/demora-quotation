@@ -80,7 +80,7 @@ class QuotationExportService
         $phpWord->setDefaultFontName('Arial');
         $phpWord->setDefaultFontSize(10);
 
-        if ($data['design'] === 'matrix') {
+        if (in_array($data['design'], ['matrix', 'premium', 'editorial', 'invoice'], true)) {
             $this->wordCover($phpWord->addSection([
                 'marginLeft' => 0, 'marginRight' => 0, 'marginTop' => 0, 'marginBottom' => 0,
                 'pageSizeW' => 11906, 'pageSizeH' => 16838,
@@ -126,7 +126,7 @@ class QuotationExportService
             $pages = collect([collect()]);
         }
 
-        $cover = $data['design'] === 'matrix';
+        $cover = in_array($data['design'], ['matrix', 'premium', 'editorial', 'invoice'], true);
         if ($cover) {
             $this->slideCover($deck->getActiveSlide(), $data);
         }
@@ -165,7 +165,11 @@ class QuotationExportService
     private function slideCover($slide, array $data): void
     {
         // Same artwork as the PDF/Word cover, rendered for a 16:9 slide (no pasted band).
-        $art = public_path('images/quotation-cover-slide.jpg');
+        $design = $data['design'] ?? 'matrix';
+        $art = public_path('images/cover-'.$design.'-slide.jpg');
+        if (! is_file($art)) {
+            $art = public_path('images/quotation-cover-slide.jpg');
+        }
         if (is_file($art)) {
             $shape = $slide->createDrawingShape();
             $shape->setPath($art)->setWidth(960)->setHeight(540)->setOffsetX(0)->setOffsetY(0);
@@ -472,6 +476,16 @@ class QuotationExportService
     private function wordCover($section, array $data): void
     {
         // The cover is one full-page image so Word, PDF and the print page look the same.
+        $design = $data['design'] ?? 'matrix';
+        if ($design !== 'matrix') {
+            $designCover = public_path('images/cover-'.$design.'.jpg');
+            if (is_file($designCover)) {
+                $section->addImage($designCover, ['width' => 595, 'height' => 842]);
+                $section->addPageBreak();
+
+                return;
+            }
+        }
         $page = public_path('images/quotation-cover-page.jpg');
         if (is_file($page)) {
             $section->addImage($page, ['width' => 595, 'height' => 842]);
