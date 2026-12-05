@@ -15,7 +15,8 @@
         <td style="background-color:{{ $ink }};padding:9mm 10mm;">
             <img src="{{ $whiteLogo }}" style="width:56mm;">
             <div style="font-size:44px;font-weight:800;color:#ffffff;line-height:1.35;margin-top:5mm;">عرض سعر</div>
-            <div style="font-size:12px;letter-spacing:8px;color:#b8893b;margin-top:4mm;">QUOTATION</div>
+            <div style="height:6mm;line-height:6mm;">&nbsp;</div>
+            <div style="font-size:12px;letter-spacing:8px;color:#b8893b;line-height:1.4;direction:ltr;">QUOTATION</div>
         </td>
     </tr>
     <tr>

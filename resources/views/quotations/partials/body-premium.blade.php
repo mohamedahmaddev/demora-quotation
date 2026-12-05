@@ -18,7 +18,8 @@
                     <td align="center" style="border-top:1px solid {{ $goldLine }};border-bottom:1px solid {{ $goldLine }};padding:20mm 6mm;">
                         <img src="{{ $creamLogo }}" style="width:74mm;" alt="DEMORA">
                         <div style="font-size:42px;font-weight:800;color:#f6ecdb;margin-top:14mm;line-height:1.4;">عرض سعر</div>
-                        <div style="font-size:13px;letter-spacing:8px;color:{{ $goldLine }};margin-top:12mm;line-height:1.2;">QUOTATION</div>
+                        <div style="height:9mm;line-height:9mm;">&nbsp;</div>
+                        <div style="font-size:13px;letter-spacing:8px;color:{{ $goldLine }};line-height:1.4;direction:ltr;">QUOTATION</div>
                         <div style="font-size:12px;color:#cbb79b;margin-top:11mm;" dir="ltr">{{ $quotation->quotation_number }} &nbsp;·&nbsp; {{ $quotation->issue_date->format('d / m / Y') }}</div>
                     </td>
                 </tr>
