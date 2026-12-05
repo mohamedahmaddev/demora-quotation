@@ -1,4 +1,4 @@
-@section('title', 'Companies Management')
+@section('title', __('Companies Management'))
 @extends('admin.layouts.app')
 
 @section('content')
@@ -15,7 +15,7 @@
                     </svg>
                     <span class="text-slate-800 font-semibold">Companies</span>
                 </nav>
-                <h2 class="text-2xl font-bold tracking-tight text-slate-900">Companies Management</h2>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900">{{ __("Companies Management") }}</h2>
                 <p class="text-sm text-slate-500 mt-0.5">Manage all registered corporate accounts and their contact information.</p>
             </div>
             <a href="{{ route('admin.companies.create') }}"
@@ -67,11 +67,11 @@
                 <table class="w-full">
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-100">
-                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Company Name</th>
-                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Contact</th>
-                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Location</th>
-                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Account Status</th>
-                            <th class="px-6 py-3 text-center text-xs font-semibold text-slate-600 uppercase tracking-wider">Actions</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">{{ __("Company Name") }}</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">{{ __("Contact") }}</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">{{ __("Location") }}</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">{{ __("Account Status") }}</th>
+                            <th class="px-6 py-3 text-center text-xs font-semibold text-slate-600 uppercase tracking-wider">{{ __("Actions") }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -153,8 +153,8 @@
                                                 d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
                                                 stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
                                         </svg>
-                                        <p class="text-slate-600 font-medium">No companies found</p>
-                                        <p class="text-sm text-slate-500">Start by creating a new company account.</p>
+                                        <p class="text-slate-600 font-medium">{{ __("No companies found") }}</p>
+                                        <p class="text-sm text-slate-500">{{ __("Start by creating a new company account.") }}</p>
                                         <a href="{{ route('admin.companies.create') }}"
                                             class="mt-2 px-4 py-2 text-sm font-medium text-white bg-blue-900 rounded-lg hover:bg-blue-950 transition">
                                             Create Company

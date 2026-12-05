@@ -1,12 +1,12 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Categories')
+@section('title', __('Categories'))
 
 @section('content')
     <div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full flex flex-col gap-8 flex-grow">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-outline-variant pb-6">
             <div>
-                <h2 class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-2 tracking-tight">Categories</h2>
+                <h2 class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-2 tracking-tight">{{ __("Categories") }}</h2>
                 <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Organize the product catalog into categories used across quotations and the storefront.</p>
             </div>
             <a href="{{ route('admin.categories.create') }}" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary">
@@ -22,11 +22,11 @@
             <table class="w-full text-left">
                 <thead>
                     <tr class="border-b border-outline-variant bg-surface-container-low">
-                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Category</th>
-                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Slug</th>
-                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Products</th>
-                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Status</th>
-                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant text-right">Actions</th>
+                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Category") }}</th>
+                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Slug") }}</th>
+                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Products") }}</th>
+                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Status") }}</th>
+                        <th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant text-right">{{ __("Actions") }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -51,18 +51,18 @@
                             <td class="py-3.5 px-4 text-on-surface">{{ $category->products_count }}</td>
                             <td class="py-3.5 px-4">
                                 @if ($category->status)
-                                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-tertiary-container"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span>Active</span>
+                                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-tertiary-container"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span>{{ __("Active") }}</span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-outline"><span class="w-2 h-2 rounded-full bg-outline"></span>Hidden</span>
+                                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-outline"><span class="w-2 h-2 rounded-full bg-outline"></span>{{ __("Hidden") }}</span>
                                 @endif
                             </td>
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center justify-end gap-2">
-                                    <a href="{{ route('admin.categories.edit', $category) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-low text-primary text-xs font-semibold hover:bg-surface-container"><span class="material-symbols-outlined text-sm">edit</span>Edit</a>
+                                    <a href="{{ route('admin.categories.edit', $category) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-low text-primary text-xs font-semibold hover:bg-surface-container"><span class="material-symbols-outlined text-sm">edit</span>{{ __("Edit") }}</a>
                                     <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('Delete {{ $category->name }}? Products keep their data but lose this category.');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-error-container/20 text-error text-xs font-semibold hover:bg-error-container/40"><span class="material-symbols-outlined text-sm">delete</span>Delete</button>
+                                        <button type="submit" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-error-container/20 text-error text-xs font-semibold hover:bg-error-container/40"><span class="material-symbols-outlined text-sm">delete</span>{{ __("Delete") }}</button>
                                     </form>
                                 </div>
                             </td>

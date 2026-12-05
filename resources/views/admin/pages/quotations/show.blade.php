@@ -43,11 +43,11 @@
             <thead>
                 <tr class="text-left text-xs text-slate-500 uppercase tracking-wide border-b border-slate-100 bg-slate-50/60">
                     <th class="px-5 py-3.5 font-semibold w-10">#</th>
-                    <th class="px-5 py-3.5 font-semibold w-16">Image</th>
-                    <th class="px-5 py-3.5 font-semibold">Product</th>
-                    <th class="px-5 py-3.5 font-semibold w-20 text-center">Qty</th>
-                    <th class="px-5 py-3.5 font-semibold w-28 text-right">Unit Price</th>
-                    <th class="px-5 py-3.5 font-semibold w-32 text-right">Line Total</th>
+                    <th class="px-5 py-3.5 font-semibold w-16">{{ __("Image") }}</th>
+                    <th class="px-5 py-3.5 font-semibold">{{ __("Product") }}</th>
+                    <th class="px-5 py-3.5 font-semibold w-20 text-center">{{ __("Qty") }}</th>
+                    <th class="px-5 py-3.5 font-semibold w-28 text-right">{{ __("Unit Price") }}</th>
+                    <th class="px-5 py-3.5 font-semibold w-32 text-right">{{ __("Line Total") }}</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -75,8 +75,8 @@
             </tbody>
         </table>
         <div class="px-5 py-4 border-t border-slate-100 flex flex-col items-end gap-1 text-sm">
-            <div class="flex justify-between w-72"><span class="text-slate-500">Subtotal</span><span class="font-semibold">{{ number_format((float) $quotation->subtotal, 2) }}</span></div>
-            <div class="flex justify-between w-72"><span class="text-slate-500">Discount</span><span class="font-semibold">{{ number_format((float) $quotation->discount, 2) }}</span></div>
+            <div class="flex justify-between w-72"><span class="text-slate-500">{{ __("Subtotal") }}</span><span class="font-semibold">{{ number_format((float) $quotation->subtotal, 2) }}</span></div>
+            <div class="flex justify-between w-72"><span class="text-slate-500">{{ __("Discount") }}</span><span class="font-semibold">{{ number_format((float) $quotation->discount, 2) }}</span></div>
             <div class="flex justify-between w-72"><span class="text-slate-500">VAT ({{ (float) $quotation->vat_rate }}%)</span><span class="font-semibold">{{ number_format((float) $quotation->vat_amount, 2) }}</span></div>
             <div class="flex justify-between w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold">Grand Total ({{ $quotation->currency }})</span><span class="font-bold text-primary">{{ number_format((float) $quotation->total, 2) }}</span></div>
         </div>

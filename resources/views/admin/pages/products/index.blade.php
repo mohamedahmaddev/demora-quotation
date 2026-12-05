@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Product Catalog')
+@section('title', __('Product Catalog'))
 
 @section('content')
     <div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full flex flex-col gap-8 flex-grow">
@@ -17,12 +17,12 @@
             <form method="GET" action="{{ route('admin.products.index') }}" class="flex flex-wrap items-center gap-3">
                 <label class="sr-only" for="product-search">Search products</label>
                 <input id="product-search" name="search" value="{{ request('search') }}" type="search"
-                    placeholder="Search name or SKU"
+                    placeholder="{{ __("Search name or SKU") }}"
                     class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                 <label class="sr-only" for="product-category">Category</label>
                 <select id="product-category" name="category"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                    <option value="">All Categories</option>
+                    <option value="">{{ __("All Categories") }}</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}" @selected((string) request('category') === (string) $category->id)>{{ $category->name }}</option>
                     @endforeach
@@ -30,18 +30,18 @@
                 <label class="sr-only" for="product-status">Stock status</label>
                 <select id="product-status" name="status"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                    <option value="">All stock levels</option>
-                    <option value="in_stock" @selected(request('status') === 'in_stock')>In Stock</option>
-                    <option value="low_stock" @selected(request('status') === 'low_stock')>Low Stock</option>
-                    <option value="out_of_stock" @selected(request('status') === 'out_of_stock')>Out of Stock</option>
+                    <option value="">{{ __("All stock levels") }}</option>
+                    <option value="in_stock" @selected(request('status') === 'in_stock')>{{ __("In Stock") }}</option>
+                    <option value="low_stock" @selected(request('status') === 'low_stock')>{{ __("Low Stock") }}</option>
+                    <option value="out_of_stock" @selected(request('status') === 'out_of_stock')>{{ __("Out of Stock") }}</option>
                 </select>
                 <button
-                    class="rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary">Filter</button>
+                    class="rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary">{{ __("Filter") }}</button>
                 @if (request()->filled('search') || request()->filled('category') || request()->filled('status'))
                     <a href="{{ route('admin.products.index') }}"
-                        class="text-sm text-on-surface-variant hover:text-primary">Clear</a>
+                        class="text-sm text-on-surface-variant hover:text-primary">{{ __("Clear") }}</a>
                 @endif
-                <a href="{{ route('admin.products.create') }}" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">add</span>Add Product</a>
+                <a href="{{ route('admin.products.create') }}" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">add</span>{{ __("Add Product") }}</a>
             </form>
         </div>
         <!-- Product Grid (Bento/Card Style) -->
@@ -84,7 +84,7 @@
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="{{ route('admin.products.show', $product) }}"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
-                                    class="material-symbols-outlined text-[16px]">visibility</span>View Product</a>
+                                    class="material-symbols-outlined text-[16px]">visibility</span>{{ __("View Product") }}</a>
                             <a href="{{ route('admin.products.edit', $product) }}"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
                                 title="Edit product"><span class="material-symbols-outlined">edit</span></a>
@@ -95,11 +95,11 @@
                 <div
                     class="col-span-full border border-dashed border-outline-variant bg-surface-container-lowest p-10 text-center">
                     <span class="material-symbols-outlined text-5xl text-outline-variant">inventory_2</span>
-                    <p class="mt-3 font-semibold text-on-surface">No products found</p>
-                    <p class="mt-1 text-sm text-on-surface-variant">Create a product or adjust your filters.</p>
+                    <p class="mt-3 font-semibold text-on-surface">{{ __("No products found") }}</p>
+                    <p class="mt-1 text-sm text-on-surface-variant">{{ __("Create a product or adjust your filters.") }}</p>
                     <a href="{{ route('admin.products.create') }}"
                         class="mt-4 inline-flex items-center gap-2 rounded bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary"><span
-                            class="material-symbols-outlined text-base">add</span>Add Product</a>
+                            class="material-symbols-outlined text-base">add</span>{{ __("Add Product") }}</a>
                 </div>
             @endforelse
         </div>
