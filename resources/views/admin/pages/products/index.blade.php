@@ -10,7 +10,7 @@
             <div>
                 <h2
                     class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-2 tracking-tight">
-                    Products</h2>
+                    {{ __('Products') }}</h2>
                 <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Browse our catalog of premium
                     corporate office furniture. Filter by category, availability, or search by SKU.</p>
             </div>

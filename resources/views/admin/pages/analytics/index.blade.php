@@ -9,9 +9,12 @@
     $card = 'background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 10px 30px -18px rgba(109,76,47,.45);backdrop-filter:blur(14px);';
     $th = 'padding:10px 12px;font-size:12px;color:#8a7a66;text-align:inherit;font-weight:600;border-bottom:1px solid rgba(109,76,47,.12);white-space:nowrap;';
     $td = 'padding:10px 12px;font-size:13px;color:#3f3128;border-bottom:1px solid rgba(109,76,47,.07);';
+    $hasSales = $current['quotes'] > 0;
+    // A percentage needs a previous period to compare against; with no baseline the
+    // badge is hidden instead of being shown as growth that does not exist.
     $badge = function ($d) {
         if ($d === null) {
-            return ['جديد', '#0f766e', 'rgba(15,118,110,.10)'];
+            return null;
         }
         if ($d >= 0) {
             return ['▲ ' . number_format($d, 1) . '%', '#15803d', 'rgba(21,128,61,.10)'];
@@ -84,15 +87,26 @@
         ];
     @endphp
 
+    @if (! $hasSales)
+        <div class="p-8 mb-6 text-center" style="{{ $card }}">
+            <div class="text-lg font-bold" style="color:#4a3220">{{ __('No accepted quotations yet') }}</div>
+            <p class="text-sm mt-2" style="color:#8a7a66">{{ __('Mark a quotation as accepted and its sales appear here.') }}</p>
+            <a href="{{ route('admin.quotations.index') }}" class="inline-block mt-4 text-sm font-semibold px-4 py-2 rounded-lg text-white" style="background:#6d4c2f">{{ __('Quotations') }}</a>
+        </div>
+    @else
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         @foreach ($kpis as [$label, $value, $change, $before])
-            @php [$text, $color, $bg] = $badge($change); @endphp
+            @php $mark = $badge($change); @endphp
             <div class="p-4" style="{{ $card }}">
                 <div class="text-xs font-semibold" style="color:#8a7a66">{{ $label }}</div>
                 <div class="text-2xl font-bold mt-2" style="color:#4a3220">{{ $value }}</div>
                 <div class="flex items-center gap-2 mt-2">
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="color:{{ $color }};background:{{ $bg }}">{{ $text }}</span>
-                    <span class="text-[11px]" style="color:#a08f7b">{{ __('vs') }} {{ $before }}</span>
+                    @if ($mark)
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="color:{{ $mark[1] }};background:{{ $mark[2] }}">{{ $mark[0] }}</span>
+                        <span class="text-[11px]" style="color:#a08f7b">{{ __('vs') }} {{ $before }}</span>
+                    @else
+                        <span class="text-[11px]" style="color:#a08f7b">{{ __('No comparison period yet') }}</span>
+                    @endif
                 </div>
             </div>
         @endforeach
@@ -264,5 +278,6 @@
             </tbody>
         </table>
     </div>
+    @endif
 </div>
 @endsection

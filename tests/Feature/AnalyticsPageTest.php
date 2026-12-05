@@ -70,9 +70,11 @@ class AnalyticsPageTest extends TestCase
 
         foreach (Product::all() as $product) {
             $this->assertNotNull($product->name_en, $product->sku.' is missing its English name');
-            $this->assertNotNull($product->image_path, $product->sku.' is missing its photo');
             $this->assertNotNull($product->category_id, $product->sku.' is missing its category');
             $this->assertGreaterThan(0, (float) $product->price);
         }
+
+        // Products only carry a photo when it is a clean shot of the item itself.
+        $this->assertGreaterThanOrEqual(7, Product::whereNotNull('image_path')->count());
     }
 }

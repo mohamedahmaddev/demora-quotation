@@ -58,7 +58,7 @@ class CatalogueSeeder extends Seeder
             'price' => 1600, 'stock' => 60, 'width' => 55, 'depth' => 55, 'height' => 85,
             'material' => 'قماش مبطن وهيكل معدني', 'finish' => 'دهان إلكتروستاتيك',
             'description' => "تنجيد قماش مقاوم للبقع\nهيكل معدني مطلي\nمقاسات: 55 × 55 × 85 سم",
-            'image' => 'visitor-chair.jpg',
+            'image' => null,
         ],
         [
             'sku' => 'DEM-DK-102', 'category' => 'desks', 'wood_type' => 'MDF',
@@ -82,7 +82,7 @@ class CatalogueSeeder extends Seeder
             'price' => 18500, 'stock' => 4, 'width' => 240, 'depth' => 120, 'height' => 75,
             'material' => 'قشرة خشب زان', 'finish' => 'ورنيش بولي يوريثان',
             'description' => "مقاسات: 240 × 120 × 75 سم\nقشرة خشب زان طبيعي\nتسع 8 إلى 10 أفراد",
-            'image' => 'boardroom-table.jpg',
+            'image' => null,
         ],
         [
             'sku' => 'DEM-RC-105', 'category' => 'reception', 'wood_type' => 'MDF',
@@ -98,7 +98,7 @@ class CatalogueSeeder extends Seeder
             'price' => 3900, 'stock' => 14, 'width' => 90, 'depth' => 45, 'height' => 180,
             'material' => 'صاج مجلفن 0.7 مم', 'finish' => 'دهان بودرة',
             'description' => "أربعة أدراج بأقفال\nمقاسات: 90 × 45 × 180 سم\nصاج مجلفن 0.7 مم بدهان بودرة",
-            'image' => 'filing-cabinet.jpg',
+            'image' => null,
         ],
     ];
 
@@ -142,6 +142,15 @@ class CatalogueSeeder extends Seeder
                 'description' => $row['description'],
                 'is_active' => true,
             ]);
+
+            // A product with no clean photo of the item itself ships without a photo
+            // rather than with a room shot that reads as the wrong product.
+            if (! $row['image']) {
+                $product->image_path = null;
+                $product->save();
+
+                continue;
+            }
 
             $path = 'products/'.$row['image'];
             // Storage on the free plan is wiped on every deploy, so the photo is written
