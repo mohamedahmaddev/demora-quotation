@@ -8,12 +8,12 @@
             onclick="document.body.classList.add('nav-open');document.getElementById('nav-backdrop').classList.remove('hidden')">
             <span class="material-symbols-outlined">menu</span>
         </button>
-        <div class="font-semibold text-primary truncate min-w-0 text-sm md:text-base">@yield('title')</div>
+        <div class="hidden md:block font-semibold text-primary truncate min-w-0 text-sm md:text-base">@yield('title')</div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
         <a href="{{ route('locale.switch', $isAr ? 'en' : 'ar') }}"
            class="text-[11px] md:text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary hover:bg-white/60 whitespace-nowrap">{{ $isAr ? 'EN' : 'عربي' }}</a>
-        <span class="text-[11px] md:text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary whitespace-nowrap" style="background:rgba(109,76,47,.10)">{{ $cur }}</span>
+        <span class="hidden md:inline-block text-[11px] md:text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary whitespace-nowrap" style="background:rgba(109,76,47,.10)">{{ $cur }}</span>
         <a href="{{ route('admin.quotations.create') }}" aria-label="{{ __('New Quotation') }}" title="{{ __('New Quotation') }}"
             class="bg-primary-container text-white text-sm font-semibold p-2 md:px-4 md:py-2 rounded-xl hover:bg-primary transition-colors shadow-sm flex items-center gap-1.5 whitespace-nowrap">
             <span class="material-symbols-outlined text-base">add</span>

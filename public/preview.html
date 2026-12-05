@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="n9BxXp5u3oSwCcGOKbunjMdO3bewUXPJFqCHnW50" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="vM59AFdeJHP5u0ed7GIaVLSq7z2VT6uyPsS1vM52" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -328,12 +328,12 @@
             onclick="document.body.classList.add('nav-open');document.getElementById('nav-backdrop').classList.remove('hidden')">
             <span class="material-symbols-outlined">menu</span>
         </button>
-        <div class="font-semibold text-primary truncate min-w-0 text-sm md:text-base">عرض سعر جديد</div>
+        <div class="hidden md:block font-semibold text-primary truncate min-w-0 text-sm md:text-base">عرض سعر جديد</div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
         <a href="http://localhost/locale/en"
            class="text-[11px] md:text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary hover:bg-white/60 whitespace-nowrap">EN</a>
-        <span class="text-[11px] md:text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary whitespace-nowrap" style="background:rgba(109,76,47,.10)">ج.م</span>
+        <span class="hidden md:inline-block text-[11px] md:text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary whitespace-nowrap" style="background:rgba(109,76,47,.10)">ج.م</span>
         <a href="http://localhost/quotations/create" aria-label="عرض سعر جديد" title="عرض سعر جديد"
             class="bg-primary-container text-white text-sm font-semibold p-2 md:px-4 md:py-2 rounded-xl hover:bg-primary transition-colors shadow-sm flex items-center gap-1.5 whitespace-nowrap">
             <span class="material-symbols-outlined text-base">add</span>
@@ -348,14 +348,14 @@
         main form .quote-band > .col-span-2 { grid-column: 1 / -1 !important; }
     }
 </style>
-<div class="px-4 md:px-10 py-5 max-w-6xl pb-32 md:pb-8">
+<div class="px-4 md:px-10 py-5 max-w-6xl pb-52 md:pb-8">
     <div class="mb-4">
         <h1 class="font-headline-md text-headline-md text-primary">عرض سعر جديد</h1>
         <p class="text-sm text-slate-500 mt-1" style="text-wrap:balance;max-width:38rem">اختَر العميل، أضف المنتجات، وحدّد الخصم. ضريبة القيمة المضافة 14% تُطبَّق تلقائياً.</p>
     </div>
 
         <form method="POST" action="http://localhost/quotations" id="quotation-form">
-        <input type="hidden" name="_token" value="n9BxXp5u3oSwCcGOKbunjMdO3bewUXPJFqCHnW50" autocomplete="off">        
+        <input type="hidden" name="_token" value="vM59AFdeJHP5u0ed7GIaVLSq7z2VT6uyPsS1vM52" autocomplete="off">        
         
         <div class="rounded-2xl p-4 mb-4" style="background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(74,50,32,.08);backdrop-filter:blur(12px)">
             <div class="quote-band grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -395,7 +395,7 @@
                                     </div>
                 <div>
                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">الصلاحية (أيام) <span class="text-red-500">*</span></label>
-                    <input type="number" name="validity_days" required min="1" max="365" value="30" class="w-full bg-white/90 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-100 focus:border-[#b8893b] outline-none">
+                    <input type="number" name="validity_days" required min="1" max="365" placeholder="30" value="30" class="w-full bg-white/90 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-100 focus:border-[#b8893b] outline-none">
                 </div>
                 <div>
                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">مدة التوريد</label>
@@ -448,7 +448,7 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-3">
                 <div id="catalog-cats" class="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-y-auto md:max-h-64 pb-1 md:pb-0"></div>
-                <div id="catalog-products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 content-start md:max-h-64 overflow-y-auto pe-1"></div>
+                <div id="catalog-products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 content-start max-h-72 overflow-y-auto pe-1"></div>
             </div>
         </div>
         
@@ -564,7 +564,7 @@ function addRow(item = {}) {
 }
 
 function wireRow(tr) {
-    tr.querySelector('.product-select').addEventListener('change', function () {
+    tr.querySelector('.product-select')?.addEventListener('change', function () {
         const p = PRODUCTS.find(x => String(x.id) === this.value);
         tr.querySelector('.product-id').value = p ? p.id : '';
         if (p) {
@@ -697,8 +697,10 @@ function productRow(item) {
 
 function renderProducts() {
     if (!prodBox) return;
+    // "All" reads the product list itself, so a product filed under a sub-category
+    // is not listed twice through its parent.
     const items = activeCat === 'all'
-        ? CATALOG.flatMap(c => c.products).concat(UNCATEGORISED)
+        ? PRODUCTS.map(p => ({ id: p.id, name: p.name, price: p.price, image: p.image }))
         : (CATALOG.find(c => String(c.id) === String(activeCat))?.products || []);
     if (!items.length) {
         prodBox.innerHTML = `<p class="text-xs text-slate-400 col-span-full">لا توجد منتجات في هذا القسم بعد.</p>`;
@@ -707,13 +709,22 @@ function renderProducts() {
     prodBox.innerHTML = items.map(p => `
         <button type="button" data-add="${p.id}" class="group text-start rounded-xl border border-slate-100 bg-white/80 hover:border-[#b8893b] hover:shadow-md transition-all overflow-hidden">
             <span class="block h-20 bg-slate-50 overflow-hidden flex items-center justify-center">
-                ${p.image ? `<img src="${p.image}" alt="" class="h-full w-full object-cover group-hover:scale-105 transition-transform">` : `<span class="material-symbols-outlined text-slate-300">image</span>`}
+                ${p.image
+                    ? `<img src="${p.image}" alt="" class="catalog-thumb h-full w-full object-cover group-hover:scale-105 transition-transform">`
+                    : `<span class="flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/60"><span class="material-symbols-outlined text-xl">chair</span><span class="text-[9px]">بدون صورة</span></span>`}
             </span>
             <span class="block px-2 py-1.5">
                 <span class="block text-[11px] leading-snug text-slate-700 line-clamp-2 h-8">${p.name}</span>
                 <span class="block text-[11px] font-bold text-primary mt-0.5" dir="ltr">${fmt(p.price)}</span>
             </span>
         </button>`).join('');
+
+    prodBox.querySelectorAll('img.catalog-thumb').forEach((img) => {
+        img.addEventListener('error', () => {
+            const holder = img.parentElement;
+            holder.innerHTML = `<span class="flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/60"><span class="material-symbols-outlined text-xl">chair</span><span class="text-[9px]">بدون صورة</span></span>`;
+        });
+    });
 }
 
 function renderCats() {

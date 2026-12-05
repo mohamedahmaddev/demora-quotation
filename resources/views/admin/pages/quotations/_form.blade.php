@@ -23,7 +23,7 @@
         main form .quote-band > .col-span-2 { grid-column: 1 / -1 !important; }
     }
 </style>
-<div class="px-4 md:px-10 py-5 max-w-6xl pb-32 md:pb-8">
+<div class="px-4 md:px-10 py-5 max-w-6xl pb-52 md:pb-8">
     <div class="mb-4">
         <h1 class="font-headline-md text-headline-md text-primary">{{ $editing ? __('Edit Quotation').' '.$quotation->quotation_number : __('New Quotation') }}</h1>
         <p class="text-sm text-slate-500 mt-1" style="text-wrap:balance;max-width:38rem">{{ __('Pick a customer, add products, set the discount. :vat is applied automatically.', ['vat' => rtrim(rtrim(number_format($vatDefault, 2), '0'), '.').'%']) }}</p>
@@ -82,7 +82,7 @@
                 </div>
                 <div>
                     <label class="{{ $labelClass }}">{{ __("Validity (days)") }} <span class="text-red-500">*</span></label>
-                    <input type="number" name="validity_days" required min="1" max="365" value="{{ old('validity_days', $editing ? $quotation->validity_days : $validityDefault) }}" class="{{ $inputClass }}">
+                    <input type="number" name="validity_days" required min="1" max="365" placeholder="{{ $validityDefault }}" value="{{ old('validity_days', $editing ? $quotation->validity_days : $validityDefault) }}" class="{{ $inputClass }}">
                 </div>
                 <div>
                     <label class="{{ $labelClass }}">{{ __("Delivery Lead Time") }}</label>
@@ -398,13 +398,22 @@ function renderProducts() {
     prodBox.innerHTML = items.map(p => `
         <button type="button" data-add="${p.id}" class="group text-start rounded-xl border border-slate-100 bg-white/80 hover:border-[#b8893b] hover:shadow-md transition-all overflow-hidden">
             <span class="block h-20 bg-slate-50 overflow-hidden flex items-center justify-center">
-                ${p.image ? `<img src="${p.image}" alt="" class="h-full w-full object-cover group-hover:scale-105 transition-transform">` : `<span class="material-symbols-outlined text-slate-300">image</span>`}
+                ${p.image
+                    ? `<img src="${p.image}" alt="" class="catalog-thumb h-full w-full object-cover group-hover:scale-105 transition-transform">`
+                    : `<span class="flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/60"><span class="material-symbols-outlined text-xl">chair</span><span class="text-[9px]">{{ __("No photo") }}</span></span>`}
             </span>
             <span class="block px-2 py-1.5">
                 <span class="block text-[11px] leading-snug text-slate-700 line-clamp-2 h-8">${p.name}</span>
                 <span class="block text-[11px] font-bold text-primary mt-0.5" dir="ltr">${fmt(p.price)}</span>
             </span>
         </button>`).join('');
+
+    prodBox.querySelectorAll('img.catalog-thumb').forEach((img) => {
+        img.addEventListener('error', () => {
+            const holder = img.parentElement;
+            holder.innerHTML = `<span class="flex flex-col items-center justify-center gap-0.5 text-[#b8893b]/60"><span class="material-symbols-outlined text-xl">chair</span><span class="text-[9px]">{{ __("No photo") }}</span></span>`;
+        });
+    });
 }
 
 function renderCats() {
