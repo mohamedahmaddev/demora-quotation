@@ -80,9 +80,13 @@
                         </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
-                        <div class="flex justify-between items-start mb-1 gap-2">
-                            <h3 class="font-title-lg text-title-lg text-on-surface truncate">{{ $product->name }}</h3>
-                            <p class="font-title-lg text-title-lg text-primary shrink-0">
+                        <div class="mb-1">
+                            <h3 class="font-title-lg text-title-lg text-on-surface leading-snug"
+                                style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ $product->name }}</h3>
+                            @if ($product->name_en)
+                                <p class="text-xs text-slate-500 mt-0.5">{{ $product->name_en }}</p>
+                            @endif
+                            <p class="font-title-lg text-title-lg text-primary mt-1">
                                 {{ $product->currency }} {{ number_format((float) $product->price, 2) }}</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: {{ $product->sku }}</p>

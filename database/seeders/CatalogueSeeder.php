@@ -144,13 +144,12 @@ class CatalogueSeeder extends Seeder
             ]);
 
             $path = 'products/'.$row['image'];
-            // Storage on the free plan is wiped on every deploy, so re-write the file
-            // whenever it is missing, not only when the product has no image yet.
-            if (! Storage::disk('public')->exists($path)) {
-                $source = database_path('seeders/catalogue-images/'.$row['image']);
-                if (is_file($source)) {
-                    Storage::disk('public')->put($path, file_get_contents($source));
-                }
+            // Storage on the free plan is wiped on every deploy, so the photo is written
+            // back on every boot; the seeded files are small and this keeps the catalogue
+            // correct even after a corrected photo ships.
+            $source = database_path('seeders/catalogue-images/'.$row['image']);
+            if (is_file($source)) {
+                Storage::disk('public')->put($path, file_get_contents($source));
             }
             $product->image_path = $path;
             $product->save();
