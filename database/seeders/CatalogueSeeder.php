@@ -100,6 +100,55 @@ class CatalogueSeeder extends Seeder
             'description' => "أربعة أدراج بأقفال\nمقاسات: 90 × 45 × 180 سم\nصاج مجلفن 0.7 مم بدهان بودرة",
             'image' => null,
         ],
+        // The six items from Mohamed's own MATRIX SPORTS CLUB quotation, with his wording.
+        [
+            'sku' => 'DEM-CH-107', 'category' => 'chairs', 'wood_type' => null,
+            'name' => 'كرسي انتظار مدير (مربعات)', 'name_en' => 'Manager Waiting Chair (Square)',
+            'price' => 1800, 'stock' => 12, 'width' => null, 'depth' => null, 'height' => null,
+            'material' => 'فوم وجلد مستورد', 'finish' => 'شاسيه معدني بأربع أرجل',
+            'description' => "القاعدة والظهر مصنوعان من الفوم\nمكسوان بالجلد المستورد\nمثبتان على شاسيه معدني مزود بأربع أرجل",
+            'image' => null,
+        ],
+        [
+            'sku' => 'DEM-RC-108', 'category' => 'reception', 'wood_type' => null,
+            'name' => 'طقم أنتريه استقبال (مربعات)', 'name_en' => 'Reception Sofa Set (Square)',
+            'price' => 15000, 'stock' => 4, 'width' => null, 'depth' => null, 'height' => null,
+            'material' => 'تنجيد عالي الكثافة', 'finish' => 'قماش تنجيد',
+            'description' => "يتكون من كنبة وكرسيين فوتيه\nالتنجيد عالي الكثافة",
+            'image' => null,
+        ],
+        [
+            'sku' => 'DEM-RC-109', 'category' => 'reception', 'wood_type' => null,
+            'name' => 'طقم أنتريه استقبال', 'name_en' => 'Reception Sofa Set',
+            'price' => 20000, 'stock' => 4, 'width' => null, 'depth' => null, 'height' => null,
+            'material' => 'جلد مستورد وفيبر', 'finish' => 'تنجيد عالي الكثافة',
+            'description' => "يتكون من كنبة بثلاثة مقاعد وكرسيين فوتيه\nكل كرسي مزود بمساند ذراع من الفيبر المريح\nمكسوة بالجلد المستورد\nمزود بتنجيد عالي الكثافة وقاعدة مريحة",
+            'image' => null,
+        ],
+        [
+            'sku' => 'DEM-DESK-110', 'category' => 'desks', 'wood_type' => 'MDF',
+            'name' => 'مكتب مدير', 'name_en' => 'Manager Desk',
+            'price' => 10000, 'stock' => 6, 'width' => 180, 'depth' => 70, 'height' => 76,
+            'material' => 'خشب MDF عالي الجودة', 'finish' => 'سطح MDF',
+            'description' => "خشب MDF عالي الجودة\nمقاس: 180 × 70 سم\nسايد جانبي بمقاس 120 × 40 سم\nالسايد يتكون من 3 أدراج بكالون مركزي لقفلها وضلفة تخزين ورف",
+            'image' => null,
+        ],
+        [
+            'sku' => 'DEM-CH-111', 'category' => 'chairs', 'wood_type' => null,
+            'name' => 'كرسي مدير', 'name_en' => 'Manager Chair',
+            'price' => 4500, 'stock' => 10, 'width' => null, 'depth' => null, 'height' => null,
+            'material' => 'شبك طبي (Mesh) ونجمة معدنية', 'finish' => 'باكام هيدروليكي وعجلات',
+            'description' => "القاعدة والظهر مصنوعان من الشبك الطبي (Mesh)\nداعم قطني ثابت ومسند رأس ثابت\nمساند ذراع متحركة\nماكينة بذراعين تميل الظهر حتى وضعية الشازلونج بزاوية 180 درجة\nباكام هيدروليكي للتحكم في الارتفاع\nنجمة معدنية مزودة بعجلات",
+            'image' => null,
+        ],
+        [
+            'sku' => 'DEM-TABLE-112', 'category' => 'meeting-tables', 'wood_type' => 'MDF',
+            'name' => 'طاولة ضيافة', 'name_en' => 'Hospitality Table',
+            'price' => 750, 'stock' => 15, 'width' => 60, 'depth' => 45, 'height' => 75,
+            'material' => 'خشب MDF عالي الجودة', 'finish' => 'سطح MDF',
+            'description' => "مقاس: 60 × 45 سم\nمصنوعة من خشب MDF عالي الجودة",
+            'image' => null,
+        ],
     ];
 
     public function run(): void

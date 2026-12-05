@@ -66,7 +66,7 @@ class AnalyticsPageTest extends TestCase
     {
         $this->seed(CatalogueSeeder::class);
 
-        $this->assertSame(10, Product::count());
+        $this->assertSame(16, Product::count());
 
         foreach (Product::all() as $product) {
             $this->assertNotNull($product->name_en, $product->sku.' is missing its English name');

@@ -30,7 +30,7 @@ class AdminAuthController extends Controller
 
             $request->session()->regenerate();
 
-            return redirect()->route('admin.dashboard')
+            return redirect()->route('admin.quotations.create')
                 ->with('success', 'Login Successfully');
         }
 
