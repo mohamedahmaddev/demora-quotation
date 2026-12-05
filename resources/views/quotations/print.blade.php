@@ -5,7 +5,7 @@
         return fmod($n, 1.0) == 0.0 ? number_format($n, 0) : number_format($n, 2);
     };
     $customLogo = \App\Models\Setting::value('company_logo');
-    $coverSrc = $pdf ? public_path('images/quotation-cover.jpg') : asset('images/quotation-cover.jpg');
+
     $logoSrc = $customLogo ?: ($pdf ? public_path('images/demora-logo.png') : asset('images/demora-logo.png'));
     $itemImage = function ($path) use ($pdf) {
         if (!$path) return null;
@@ -17,6 +17,11 @@
         return asset('storage/'.$path);
     };
     $siteSettings = \App\Http\Controllers\Admin\SettingController::all();
+    $coverStyle = in_array(($siteSettings['quotation_cover'] ?? 'frost'), ['frost', 'scrim', 'none'], true) ? $siteSettings['quotation_cover'] : 'frost';
+    $coverFile = ['frost' => 'images/quotation-cover-frost.jpg', 'scrim' => 'images/quotation-cover-scrim.jpg', 'none' => 'images/quotation-cover.jpg'][$coverStyle];
+    $coverSrc = $pdf ? public_path($coverFile) : asset($coverFile);
+    $coverText = $coverStyle === 'scrim' ? '#ffffff' : '#6d4c2f';
+    $coverSub = $coverStyle === 'scrim' ? '#f3e9d8' : '#8a7a63';
     $design = request('design') ?: \App\Http\Controllers\Admin\SettingController::design();
     if (! array_key_exists($design, \App\Http\Controllers\Admin\SettingController::DESIGNS)) { $design = 'classic'; }
     $currency = $siteSettings['currency'];
@@ -163,12 +168,12 @@
     <tr>
         <td align="center" valign="middle"
             style="height:258mm;background-image:url('{{ $coverSrc }}');background-image-resize:5;background-repeat:no-repeat;background-position:center center;">
-            <table cellpadding="0" cellspacing="0" style="background-color:#ffffff;">
+            <table cellpadding="0" cellspacing="0">
                 <tr>
                     <td align="center" style="padding:24px 34px;">
                         <img src="{{ $logoSrc }}" style="width:250px;" alt="DEMORA Office Furniture">
-                        <div style="font-size:38px;font-weight:800;color:{{ $brown }};margin-top:12px;">عرض سعر</div>
-                        <div style="font-size:19px;letter-spacing:8px;color:#8a7a63;margin-top:6px;">QUOTATION</div>
+                        <div style="font-size:38px;font-weight:800;color:{{ $coverText }};margin-top:12px;">عرض سعر</div>
+                        <div style="font-size:19px;letter-spacing:8px;color:{{ $coverSub }};margin-top:6px;">QUOTATION</div>
                         <div style="height:3px;width:130px;background-color:{{ $gold }};margin:12px auto 0 auto;"></div>
                     </td>
                 </tr>

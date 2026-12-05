@@ -38,6 +38,7 @@ class SettingController extends Controller
             'quotation_terms' => self::DEFAULT_TERMS,
             'quotation_advantages' => self::DEFAULT_ADVANTAGES,
             'quotation_closing' => 'The summit is waiting for DEMORA Furniture.',
+            'quotation_cover' => 'frost',
         ];
     }
 
@@ -82,9 +83,10 @@ class SettingController extends Controller
             'terms' => ['nullable', 'string', 'max:4000'],
             'advantages' => ['nullable', 'string', 'max:4000'],
             'closing' => ['nullable', 'string', 'max:200'],
+            'cover' => ['nullable', 'in:frost,scrim,none'],
         ]);
 
-        $map = ['terms' => 'quotation_terms', 'advantages' => 'quotation_advantages', 'closing' => 'quotation_closing'];
+        $map = ['terms' => 'quotation_terms', 'advantages' => 'quotation_advantages', 'closing' => 'quotation_closing', 'cover' => 'quotation_cover'];
         foreach ($data as $key => $value) {
             Setting::put($map[$key] ?? $key, trim((string) $value));
         }

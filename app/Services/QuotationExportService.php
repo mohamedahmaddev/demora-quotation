@@ -80,6 +80,12 @@ class QuotationExportService
         $phpWord->setDefaultFontName('Arial');
         $phpWord->setDefaultFontSize(10);
 
+        if ($data['design'] === 'matrix') {
+            $this->wordCover($phpWord->addSection([
+                'marginLeft' => 300, 'marginRight' => 300, 'marginTop' => 300, 'marginBottom' => 300,
+            ]), $data);
+        }
+
         $section = $phpWord->addSection([
             'marginLeft' => 700, 'marginRight' => 700, 'marginTop' => 500, 'marginBottom' => 500,
         ]);
@@ -92,6 +98,7 @@ class QuotationExportService
         $this->wordItems($section, $data);
         $this->wordTotals($section, $data);
         $this->wordTerms($section, $data);
+        $this->wordAdvantages($section, $data);
 
         $writer = WordIO::createWriter($phpWord, 'Word2007');
         $temp = tempnam(sys_get_temp_dir(), 'demora-docx');
@@ -383,12 +390,66 @@ class QuotationExportService
                 return $formatted.' '.$currency;
             },
             'terms' => $terms,
+            'design' => \App\Http\Controllers\Admin\SettingController::design(),
+            'advantages' => collect(preg_split('/\r\n|\r|\n/', (string) ($settings['quotation_advantages'] ?? '')))
+                ->map(fn ($line) => trim((string) $line))->filter()->values(),
+            'closing' => trim((string) ($settings['quotation_closing'] ?? '')),
             'totals' => $totals,
             'number' => (string) $quotation->quotation_number,
             'company' => (string) ($quotation->company->name ?? ''),
             'issue' => optional($quotation->issue_date)->format('d / m / Y'),
             'validity' => (int) $quotation->validity_days,
         ];
+    }
+
+    /** Cover page for the company design: photo, logo, title, band. */
+    private function wordCover($section, array $data): void
+    {
+        $cover = public_path('images/quotation-cover.jpg');
+        if (is_file($cover)) {
+            $section->addImage($cover, ['width' => 540, 'alignment' => Jc::CENTER]);
+        }
+        $logo = $this->logoFile();
+        if ($logo) {
+            $section->addTextBreak(1);
+            $section->addImage($logo, ['height' => 60, 'alignment' => Jc::CENTER]);
+        }
+        $section->addText('عرض سعر', ['bold' => true, 'size' => 30, 'color' => self::BROWN], ['alignment' => Jc::CENTER, 'spaceBefore' => 240]);
+        $section->addText('QUOTATION', ['size' => 14, 'color' => '8A7A63'], ['alignment' => Jc::CENTER]);
+        $section->addTextBreak(3);
+        $band = $section->addTable(['borderSize' => 0, 'cellMargin' => 90]);
+        $band->addRow();
+        $band->addCell(9000, ['bgColor' => self::BROWN])->addText(
+            'سرعة في التوريد  |  خبرة في التنفيذ',
+            ['bold' => true, 'size' => 12, 'color' => 'FFFFFF'],
+            ['alignment' => Jc::CENTER]
+        );
+        $section->addPageBreak();
+    }
+
+    /** The company advantages block, printed on every quotation. */
+    private function wordAdvantages($section, array $data): void
+    {
+        if ($data['advantages']->isEmpty()) {
+            return;
+        }
+
+        $section->addTextBreak(1);
+        $table = $section->addTable(['borderSize' => 6, 'borderColor' => 'E6D9C3', 'cellMargin' => 60]);
+        $table->addRow();
+        $table->addCell(9000, ['bgColor' => self::BROWN])->addText(
+            'مميزات التعامل مع شركة ديمورا للأثاث',
+            ['bold' => true, 'size' => 11, 'color' => 'FFFFFF'],
+            ['alignment' => Jc::RIGHT]
+        );
+        $cell = $table->addRow()->addCell(9000, ['bgColor' => 'FFFDF8']);
+        foreach ($data['advantages'] as $advantage) {
+            $cell->addText('- '.$advantage, ['size' => 9], ['alignment' => Jc::RIGHT]);
+        }
+
+        if ($data['closing'] !== '') {
+            $section->addText($data['closing'], ['bold' => true, 'size' => 11, 'color' => self::BROWN], ['alignment' => Jc::CENTER, 'spaceBefore' => 160]);
+        }
     }
 
     private function wordHeader($section, array $data): void

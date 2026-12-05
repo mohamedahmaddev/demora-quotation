@@ -119,6 +119,12 @@
             <input type="text" name="closing" dir="ltr" value="{{ old('closing', $settings['quotation_closing']) }}"
                 class="w-full rounded-xl px-3 py-2 border text-sm" style="border-color:#dccbb3;background:rgba(255,255,255,.85)">
             @error('closing')<span class="text-xs text-red-600">{{ $message }}</span>@enderror
+            <label class="block text-xs mt-4 mb-1" style="color:#8a7a66">خلفية غلاف العرض (تصميم الشركة)</label>
+            <select name="cover" class="w-full rounded-xl px-3 py-2 border text-sm" style="border-color:#dccbb3;background:rgba(255,255,255,.85)">
+                @foreach (['frost' => 'زجاج مصنفر (افتراضي)', 'scrim' => 'تعتيم خفيف خلف النص', 'none' => 'الصورة بدون أي طبقة'] as $value => $label)
+                    <option value="{{ $value }}" @selected(old('cover', $settings['quotation_cover']) === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
         </section>
 
         <div class="flex items-center gap-3">
