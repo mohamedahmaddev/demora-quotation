@@ -12,6 +12,7 @@ class Quotation extends Model
 
     protected $fillable = [
         'quotation_number',
+        'public_token',
         'company_id',
         'issue_date',
         'validity_days',
@@ -36,6 +37,24 @@ class Quotation extends Model
             'vat_amount' => 'decimal:2',
             'total' => 'decimal:2',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // A shared quotation link must be unguessable and unique per quotation.
+        static::creating(function (Quotation $quotation) {
+            $quotation->public_token ??= \Illuminate\Support\Str::random(48);
+        });
+    }
+
+    public function publicUrl(): string
+    {
+        return route('quotations.public.show', $this->public_token);
+    }
+
+    public function isExpired(): bool
+    {
+        return $this->valid_until !== null && $this->valid_until->isPast();
     }
 
     public function company(): BelongsTo

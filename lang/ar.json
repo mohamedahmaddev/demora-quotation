@@ -129,5 +129,9 @@
   "Issued": "تاريخ الإصدار",
   "Valid": "صالحة",
   "days": "يوم",
-  "until": "حتى"
+  "until": "حتى",
+  "Public link for the customer": "لينك العرض للعميل",
+  "Copy link": "نسخ اللينك",
+  "Copied": "تم النسخ",
+  "Open": "فتح"
 }

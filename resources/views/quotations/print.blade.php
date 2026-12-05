@@ -1,4 +1,5 @@
 @php
+    $public = $public ?? false;
     $fmt = function ($n) {
         $n = (float) $n;
         return fmod($n, 1.0) == 0.0 ? number_format($n, 0) : number_format($n, 2);
@@ -122,13 +123,27 @@
 @unless($pdf)
 <div class="no-print" style="position:sticky;top:0;background:#4a3220;color:#fff;padding:10px 16px;direction:ltr;display:flex;gap:10px;align-items:center;font-family:sans-serif;">
     <button onclick="window.print()" style="background:#c49a5c;border:none;color:#fff;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:700;">طباعة / Print</button>
-    <a href="{{ route('admin.quotations.pdf', $quotation) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
-    <span style="color:#c9b48d;font-size:12px;">التصميم:</span>
-    @foreach(\App\Http\Controllers\Admin\SettingController::DESIGNS as $key => $label)
-        <a href="{{ route('admin.quotations.print', $quotation) }}?design={{ $key }}"
-           style="font-size:12px;padding:4px 10px;border-radius:999px;text-decoration:none;{{ $design === $key ? 'background:#c49a5c;color:#fff;font-weight:700;' : 'color:#e8dcc6;border:1px solid rgba(255,255,255,.25);' }}">{{ $label }}</a>
-    @endforeach
-    <a href="{{ route('admin.quotations.show', $quotation) }}" style="color:#cbd5e1;text-decoration:none;margin-left:auto;">&larr; Back to quotation</a>
+    @if ($public && $quotation->isExpired())
+        <div style="width:100%;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:6px 14px;font-size:12px;font-weight:700;text-align:center;">
+            انتهت صلاحية هذا العرض — يرجى التواصل معنا لتحديث الأسعار قبل الطلب.
+        </div>
+    @endif
+    @if ($public)
+        <a href="{{ route('quotations.public.pdf', $quotation->public_token) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
+        <a href="{{ route('quotations.public.word', $quotation->public_token) }}" style="background:#8a6a45;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل Word</a>
+        <a href="{{ route('quotations.public.powerpoint', $quotation->public_token) }}" style="background:#a9762f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PowerPoint</a>
+        <span style="margin-left:auto;color:#e8dcc6;font-size:12px;">{{ $siteSettings['company_name'] }}</span>
+    @else
+        <a href="{{ route('admin.quotations.pdf', $quotation) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
+        <a href="{{ route('admin.quotations.word', $quotation) }}" style="background:#8a6a45;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل Word</a>
+        <a href="{{ route('admin.quotations.powerpoint', $quotation) }}" style="background:#a9762f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PowerPoint</a>
+        <span style="color:#c9b48d;font-size:12px;">التصميم:</span>
+        @foreach(\App\Http\Controllers\Admin\SettingController::DESIGNS as $key => $label)
+            <a href="{{ route('admin.quotations.print', $quotation) }}?design={{ $key }}"
+               style="font-size:12px;padding:4px 10px;border-radius:999px;text-decoration:none;{{ $design === $key ? 'background:#c49a5c;color:#fff;font-weight:700;' : 'color:#e8dcc6;border:1px solid rgba(255,255,255,.25);' }}">{{ $label }}</a>
+        @endforeach
+        <a href="{{ route('admin.quotations.show', $quotation) }}" style="color:#cbd5e1;text-decoration:none;margin-left:auto;">&larr; Back to quotation</a>
+    @endif
 </div>
 @endunless
 

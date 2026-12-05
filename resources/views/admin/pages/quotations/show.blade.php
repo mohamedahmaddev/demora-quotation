@@ -22,7 +22,19 @@
                 {{ $quotation->company->name }} &middot; {{ __('Issued') }} {{ $quotation->issue_date->translatedFormat('d M Y') }} &middot; {{ __('Valid') }} {{ $quotation->validity_days }} {{ __('days') }} ({{ __('until') }} {{ $quotation->valid_until->translatedFormat('d M Y') }})
             </p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="mb-6 p-4 rounded-xl bg-white border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 mb-2">{{ __('Public link for the customer') }}</div>
+        <div class="flex flex-wrap items-center gap-2">
+            <input id="public-link" readonly value="{{ $quotation->publicUrl() }}"
+                class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700" dir="ltr">
+            <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('public-link').value); this.textContent='{{ __('Copied') }}'"
+                class="bg-[#6d4c2f] text-white text-xs font-semibold px-3 py-2 rounded-lg">{{ __('Copy link') }}</button>
+            <a href="{{ $quotation->publicUrl() }}" target="_blank"
+                class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg">{{ __('Open') }}</a>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-2">
             <a href="{{ route('admin.quotations.print', $quotation) }}" target="_blank"
                 class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-50 flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-base">print</span> {{ __('Print') }}

@@ -25,6 +25,51 @@ class QuotationExportService
     private const GOLD = 'C49A5C';
     private const CREAM = 'F8F3EA';
 
+    /** The quotation as a PDF (mPDF), matching the print screen. */
+    public function pdf(Quotation $quotation): string
+    {
+        $html = view('quotations.print', [
+            'quotation' => $quotation->load('items.product', 'company'),
+            'terms' => $this->terms(),
+            'pdf' => true,
+        ])->render();
+
+        $tempDir = storage_path('app/mpdf');
+        if (! is_dir($tempDir)) {
+            mkdir($tempDir, 0775, true);
+        }
+
+        $mpdf = new \Mpdf\Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'margin_top' => 8,
+            'margin_bottom' => 8,
+            'default_font' => 'dejavusans',
+            'autoScriptToLang' => true,
+            'autoLangToFont' => true,
+            'tempDir' => $tempDir,
+            'curlTimeout' => 5,
+        ]);
+        $mpdf->showImageErrors = false;
+        $mpdf->SetDirectionality('rtl');
+        $mpdf->WriteHTML($html);
+
+        return $mpdf->Output('', 'S');
+    }
+
+    /** The terms and conditions clauses printed on every quotation. */
+    public function terms(): \Illuminate\Support\Collection
+    {
+        $settings = \App\Http\Controllers\Admin\SettingController::all();
+
+        return collect(preg_split('/\r\n|\r|\n/', (string) ($settings['quotation_terms'] ?? '')))
+            ->map(fn ($line) => trim((string) $line))
+            ->filter()
+            ->values();
+    }
+
     /** @return array{0:string,1:string} [binary content, filename] */
     public function word(Quotation $quotation): array
     {

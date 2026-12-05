@@ -24,6 +24,14 @@ Route::get('/locale/{locale}', function (string $locale) {
 Route::get('/login', [AdminAuthController::class, 'login'])->name('login');
 Route::post('/submitlogin', [AdminAuthController::class, 'submitLogin'])->name('login.submit');
 
+// Public quotation page: the long token is the only key, no sign-in.
+Route::middleware('throttle:60,1')->group(function () {
+    Route::get('/q/{token}', [\App\Http\Controllers\PublicQuotationController::class, 'show'])->name('quotations.public.show');
+    Route::get('/q/{token}/pdf', [\App\Http\Controllers\PublicQuotationController::class, 'pdf'])->name('quotations.public.pdf');
+    Route::get('/q/{token}/word', [\App\Http\Controllers\PublicQuotationController::class, 'word'])->name('quotations.public.word');
+    Route::get('/q/{token}/powerpoint', [\App\Http\Controllers\PublicQuotationController::class, 'powerpoint'])->name('quotations.public.powerpoint');
+});
+
 Route::middleware('auth')->as('admin.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
