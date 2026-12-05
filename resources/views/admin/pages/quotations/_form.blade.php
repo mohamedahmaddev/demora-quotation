@@ -194,13 +194,13 @@
                 </label>
                 <div class="flex justify-between w-full sm:w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold text-slate-800">{{ __("Grand Total") }} <bdi>({{ $currency }})</bdi></span><span id="t-total" class="font-bold text-primary text-base">0.00</span></div>
             </div>
-            <div class="flex items-center justify-end gap-3 mt-3">
-                <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary px-3 py-2">{{ __("Cancel") }}</a>
-                <button type="submit" class="bg-[#6d4c2f] text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-[#5a3d24] transition-colors shadow-sm">
+            <div class="flex flex-wrap items-center justify-end gap-2 mt-3">
+                <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary px-3 py-2 order-3 basis-full text-center md:order-none md:basis-auto">{{ __("Cancel") }}</a>
+                <button type="submit" class="flex-1 md:flex-none whitespace-nowrap bg-[#6d4c2f] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#5a3d24] transition-colors shadow-sm">
                     {{ $editing ? __("Save Changes") : __("Create Quotation") }}
                 </button>
                 @unless($editing)
-                <button type="submit" name="then" value="whatsapp" class="bg-[#25D366] text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-[#1ebe5a] transition-colors shadow-sm">
+                <button type="submit" name="then" value="whatsapp" class="flex-1 md:flex-none whitespace-nowrap bg-[#25D366] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#1ebe5a] transition-colors shadow-sm">
                     {{ __("Create and send on WhatsApp") }}
                 </button>
                 @endunless
