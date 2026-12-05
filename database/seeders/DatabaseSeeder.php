@@ -22,5 +22,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'deomra8@gmail.com',
             'password' => '12345678',
         ]);
+
+        \App\Models\Setting::put('quotation_terms', \App\Http\Controllers\Admin\SettingController::DEFAULT_TERMS);
     }
 }

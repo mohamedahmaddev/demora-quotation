@@ -1,0 +1,92 @@
+@extends('admin.layouts.app')
+
+@section('title', 'Quotations')
+
+@section('content')
+<div class="px-6 md:px-10 py-8">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="font-headline-md text-headline-md text-primary">Quotations</h1>
+            <p class="text-sm text-slate-500 mt-1">Create, track and print customer quotations.</p>
+        </div>
+        <a href="{{ route('admin.quotations.create') }}"
+            class="bg-[#1E3A8A] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#172e6d] transition-colors shadow-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base">add</span>
+            New Quotation
+        </a>
+    </div>
+
+    <form method="GET" class="flex flex-wrap gap-3 mb-5">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search number or company..."
+            class="bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm w-72 focus:ring-2 focus:ring-blue-100 focus:border-primary-container outline-none">
+        <select name="status" class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm">
+            <option value="">All statuses</option>
+            @foreach(\App\Models\Quotation::STATUSES as $status)
+                <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
+            @endforeach
+        </select>
+        <button class="bg-slate-800 text-white text-sm font-medium px-4 py-2 rounded-lg">Filter</button>
+    </form>
+
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="text-left text-xs text-slate-500 uppercase tracking-wide border-b border-slate-100 bg-slate-50/60">
+                    <th class="px-5 py-3.5 font-semibold">Number</th>
+                    <th class="px-5 py-3.5 font-semibold">Company</th>
+                    <th class="px-5 py-3.5 font-semibold">Issue Date</th>
+                    <th class="px-5 py-3.5 font-semibold">Items</th>
+                    <th class="px-5 py-3.5 font-semibold">Total ({{ config('app.currency', 'EGP') }})</th>
+                    <th class="px-5 py-3.5 font-semibold">Status</th>
+                    <th class="px-5 py-3.5 font-semibold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @forelse($quotations as $quotation)
+                <tr class="hover:bg-slate-50/60">
+                    <td class="px-5 py-3.5 font-semibold text-primary">
+                        <a href="{{ route('admin.quotations.show', $quotation) }}" class="hover:underline">{{ $quotation->quotation_number }}</a>
+                    </td>
+                    <td class="px-5 py-3.5">{{ $quotation->company->name }}</td>
+                    <td class="px-5 py-3.5 text-slate-600">{{ $quotation->issue_date->format('d M Y') }}</td>
+                    <td class="px-5 py-3.5 text-slate-600">{{ $quotation->items_count }}</td>
+                    <td class="px-5 py-3.5 font-semibold">{{ number_format((float) $quotation->total, 2) }}</td>
+                    <td class="px-5 py-3.5">
+                        @php
+                            $badge = match($quotation->status) {
+                                'accepted' => 'bg-emerald-50 text-emerald-700',
+                                'sent' => 'bg-blue-50 text-blue-700',
+                                'rejected' => 'bg-red-50 text-red-700',
+                                default => 'bg-slate-100 text-slate-600',
+                            };
+                        @endphp
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ ucfirst($quotation->status) }}</span>
+                    </td>
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center justify-end gap-1">
+                            <a href="{{ route('admin.quotations.show', $quotation) }}" title="View" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">visibility</span></a>
+                            <a href="{{ route('admin.quotations.print', $quotation) }}" title="Print view" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">print</span></a>
+                            <a href="{{ route('admin.quotations.pdf', $quotation) }}" title="PDF" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">picture_as_pdf</span></a>
+                            <a href="{{ route('admin.quotations.edit', $quotation) }}" title="Edit" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span></a>
+                            <form method="POST" action="{{ route('admin.quotations.destroy', $quotation) }}" onsubmit="return confirm('Delete {{ $quotation->quotation_number }}?');">
+                                @csrf @method('DELETE')
+                                <button title="Delete" class="p-1.5 text-slate-400 hover:text-red-600"><span class="material-symbols-outlined text-lg">delete</span></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="7" class="px-5 py-12 text-center text-slate-400">
+                        No quotations yet.
+                        <a href="{{ route('admin.quotations.create') }}" class="text-primary font-semibold hover:underline">Create the first one</a>.
+                    </td>
+                </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-5">{{ $quotations->links() }}</div>
+</div>
+@endsection

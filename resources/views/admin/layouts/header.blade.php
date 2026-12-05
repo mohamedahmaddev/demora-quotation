@@ -17,11 +17,11 @@
     </div>
     <!-- Right Side Actions -->
     <div class="flex items-center gap-3 ml-4">
-        <button
+        <a href="{{ route('admin.quotations.create') }}"
             class="bg-[#1E3A8A] text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-[#172e6d] transition-colors shadow-sm flex items-center gap-1.5">
             <span class="material-symbols-outlined text-base font-semibold">add</span>
             <span>New Quotation</span>
-        </button>
+        </a>
         <div class="h-5 w-px bg-slate-200 mx-1"></div>
         <!-- Notification with unread badge -->
         <button class="relative p-2 text-slate-500 hover:text-primary rounded-lg hover:bg-slate-100 transition-colors">

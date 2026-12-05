@@ -1,0 +1,93 @@
+@extends('admin.layouts.app')
+
+@section('title', $quotation->quotation_number)
+
+@section('content')
+<div class="px-6 md:px-10 py-8 max-w-5xl">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <div class="flex items-center gap-3">
+                <h1 class="font-headline-md text-headline-md text-primary">{{ $quotation->quotation_number }}</h1>
+                @php
+                    $badge = match($quotation->status) {
+                        'accepted' => 'bg-emerald-50 text-emerald-700',
+                        'sent' => 'bg-blue-50 text-blue-700',
+                        'rejected' => 'bg-red-50 text-red-700',
+                        default => 'bg-slate-100 text-slate-600',
+                    };
+                @endphp
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ ucfirst($quotation->status) }}</span>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">
+                {{ $quotation->company->name }} &middot; Issued {{ $quotation->issue_date->format('d M Y') }} &middot; Valid {{ $quotation->validity_days }} days (until {{ $quotation->valid_until->format('d M Y') }})
+            </p>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="{{ route('admin.quotations.print', $quotation) }}" target="_blank"
+                class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-50 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">print</span> Print
+            </a>
+            <a href="{{ route('admin.quotations.pdf', $quotation) }}" target="_blank"
+                class="bg-[#6d4c2f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#5a3d24] flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">picture_as_pdf</span> PDF
+            </a>
+            <a href="{{ route('admin.quotations.edit', $quotation) }}"
+                class="bg-[#1E3A8A] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#172e6d] flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">edit</span> Edit
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-6">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="text-left text-xs text-slate-500 uppercase tracking-wide border-b border-slate-100 bg-slate-50/60">
+                    <th class="px-5 py-3.5 font-semibold w-10">#</th>
+                    <th class="px-5 py-3.5 font-semibold w-16">Image</th>
+                    <th class="px-5 py-3.5 font-semibold">Product</th>
+                    <th class="px-5 py-3.5 font-semibold w-20 text-center">Qty</th>
+                    <th class="px-5 py-3.5 font-semibold w-28 text-right">Unit Price</th>
+                    <th class="px-5 py-3.5 font-semibold w-32 text-right">Line Total</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @foreach($quotation->items as $i => $item)
+                <tr>
+                    <td class="px-5 py-3.5 text-slate-400 font-semibold">{{ $i + 1 }}</td>
+                    <td class="px-5 py-3.5">
+                        @if($item->image_path)
+                            <img src="{{ asset('storage/'.$item->image_path) }}" class="w-12 h-12 rounded-lg object-cover border border-slate-100">
+                        @else
+                            <div class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center"><span class="material-symbols-outlined text-slate-300">image</span></div>
+                        @endif
+                    </td>
+                    <td class="px-5 py-3.5">
+                        <div class="font-semibold text-slate-800">{{ $item->product_name }}</div>
+                        @if($item->specification)
+                            <div class="text-xs text-slate-500 mt-0.5">{!! nl2br(e($item->specification)) !!}</div>
+                        @endif
+                    </td>
+                    <td class="px-5 py-3.5 text-center">{{ $item->quantity }}</td>
+                    <td class="px-5 py-3.5 text-right">{{ number_format((float) $item->unit_price, 2) }}</td>
+                    <td class="px-5 py-3.5 text-right font-semibold">{{ number_format((float) $item->line_total, 2) }}</td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+        <div class="px-5 py-4 border-t border-slate-100 flex flex-col items-end gap-1 text-sm">
+            <div class="flex justify-between w-72"><span class="text-slate-500">Subtotal</span><span class="font-semibold">{{ number_format((float) $quotation->subtotal, 2) }}</span></div>
+            <div class="flex justify-between w-72"><span class="text-slate-500">Discount</span><span class="font-semibold">{{ number_format((float) $quotation->discount, 2) }}</span></div>
+            <div class="flex justify-between w-72"><span class="text-slate-500">VAT ({{ (float) $quotation->vat_rate }}%)</span><span class="font-semibold">{{ number_format((float) $quotation->vat_amount, 2) }}</span></div>
+            <div class="flex justify-between w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold">Grand Total ({{ $quotation->currency }})</span><span class="font-bold text-primary">{{ number_format((float) $quotation->total, 2) }}</span></div>
+        </div>
+    </div>
+
+    @if($quotation->notes)
+        <div class="bg-slate-50 border border-slate-100 rounded-xl px-5 py-4 text-sm text-slate-600 mb-6">
+            <span class="font-semibold text-slate-700">Internal notes:</span> {{ $quotation->notes }}
+        </div>
+    @endif
+
+    <a href="{{ route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary">&larr; All quotations</a>
+</div>
+@endsection

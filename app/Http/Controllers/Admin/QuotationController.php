@@ -1,0 +1,165 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreQuotationRequest;
+use App\Http\Requests\UpdateQuotationRequest;
+use App\Models\Company;
+use App\Models\Product;
+use App\Models\Quotation;
+use App\Models\Setting;
+use App\Services\QuotationService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+use Mpdf\Mpdf;
+
+class QuotationController extends Controller
+{
+    public function __construct(
+        protected QuotationService $quotationService
+    ) {}
+
+    public function index(Request $request): View
+    {
+        $quotations = Quotation::query()
+            ->with('company')
+            ->withCount('items')
+            ->when($request->string('search')->toString(), function ($query, string $search) {
+                $query->where('quotation_number', 'like', "%{$search}%")
+                    ->orWhereHas('company', fn ($q) => $q->where('name', 'like', "%{$search}%"));
+            })
+            ->when($request->string('status')->toString(), fn ($query, string $status) => $query->where('status', $status))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.pages.quotations.index', compact('quotations'));
+    }
+
+    public function create(): View
+    {
+        return view('admin.pages.quotations.create', $this->formData());
+    }
+
+    public function store(StoreQuotationRequest $request): RedirectResponse
+    {
+        $quotation = $this->quotationService->create($request->validated());
+
+        return redirect()
+            ->route('admin.quotations.show', $quotation)
+            ->with('success', "Quotation {$quotation->quotation_number} created successfully.");
+    }
+
+    public function show(Quotation $quotation): View
+    {
+        $quotation->load('items', 'company');
+
+        return view('admin.pages.quotations.show', compact('quotation'));
+    }
+
+    public function edit(Quotation $quotation): View
+    {
+        $quotation->load('items');
+
+        return view('admin.pages.quotations.edit', array_merge($this->formData(), compact('quotation')));
+    }
+
+    public function update(UpdateQuotationRequest $request, Quotation $quotation): RedirectResponse
+    {
+        $this->quotationService->update($quotation, $request->validated());
+
+        return redirect()
+            ->route('admin.quotations.show', $quotation)
+            ->with('success', "Quotation {$quotation->quotation_number} updated successfully.");
+    }
+
+    public function destroy(Quotation $quotation): RedirectResponse
+    {
+        $number = $quotation->quotation_number;
+        $quotation->delete();
+
+        return redirect()
+            ->route('admin.quotations.index')
+            ->with('success', "Quotation {$number} deleted.");
+    }
+
+    /**
+     * Browser view of the printable Arabic quotation.
+     */
+    public function printView(Quotation $quotation): View
+    {
+        return view('quotations.print', $this->printData($quotation) + ['pdf' => false]);
+    }
+
+    /**
+     * Download the quotation as an Arabic RTL PDF.
+     */
+    public function pdf(Quotation $quotation)
+    {
+        $html = view('quotations.print', $this->printData($quotation) + ['pdf' => true])->render();
+
+        $tempDir = storage_path('app/mpdf');
+        if (! is_dir($tempDir)) {
+            mkdir($tempDir, 0775, true);
+        }
+
+        $mpdf = new Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'margin_top' => 8,
+            'margin_bottom' => 8,
+            'default_font' => 'dejavusans',
+            'autoScriptToLang' => true,
+            'autoLangToFont' => true,
+            'tempDir' => $tempDir,
+        ]);
+        $mpdf->SetDirectionality('rtl');
+        $mpdf->WriteHTML($html);
+
+        return response($mpdf->Output('', 'S'), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="'.$quotation->quotation_number.'.pdf"',
+        ]);
+    }
+
+    protected function printData(Quotation $quotation): array
+    {
+        $quotation->load('items', 'company');
+
+        $terms = collect(preg_split('/\r\n|\r|\n/', (string) Setting::value('quotation_terms', '')))
+            ->map(fn ($line) => trim($line))
+            ->filter()
+            ->values();
+
+        return [
+            'quotation' => $quotation,
+            'terms' => $terms,
+        ];
+    }
+
+    protected function formData(): array
+    {
+        $companies = Company::orderBy('name')->get(['id', 'name']);
+
+        $productsPayload = Product::with('images')
+            ->orderBy('name')
+            ->get()
+            ->map(fn (Product $p) => [
+                'id' => $p->id,
+                'name' => $p->name,
+                'price' => (float) $p->price,
+                'image' => $p->image_path
+                    ? asset('storage/'.$p->image_path)
+                    : ($p->images->first() ? asset('storage/'.$p->images->first()->path) : null),
+                'spec' => Str::limit((string) $p->description, 400),
+            ])
+            ->values();
+
+        return compact('companies', 'productsPayload');
+    }
+}

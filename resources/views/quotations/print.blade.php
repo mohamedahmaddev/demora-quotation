@@ -1,0 +1,285 @@
+@php
+    $fmt = function ($n) {
+        $n = (float) $n;
+        return fmod($n, 1.0) == 0.0 ? number_format($n, 0) : number_format($n, 2);
+    };
+    $logoSrc = $pdf ? public_path('images/demora-logo.png') : asset('images/demora-logo.png');
+    $itemImage = function ($path) use ($pdf) {
+        if (!$path) return null;
+        return $pdf ? public_path('storage/'.$path) : asset('storage/'.$path);
+    };
+    $brown = '#6d4c2f';
+    $brownDark = '#5a3d24';
+    $gold = '#c49a5c';
+    $cream = '#f8f3ea';
+@endphp
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8">
+    <title>عرض سعر {{ $quotation->quotation_number }}</title>
+    @unless($pdf)
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    @endunless
+    <style>
+        body {
+            font-family: 'Cairo', 'dejavu sans', sans-serif;
+            color: #3a2c1c;
+            margin: 0;
+            background: #ffffff;
+            font-size: 14px;
+            text-align: right;
+        }
+        @media print {
+            .no-print { display: none; }
+            body { margin: 0; }
+        }
+        .banner {
+            background-color: {{ $brown }};
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+            padding: 10px 34px;
+            border-radius: 22px;
+            letter-spacing: 2px;
+        }
+        .info-box {
+            background-color: {{ $cream }};
+            border: 1px solid #e6d9c3;
+            border-radius: 8px;
+            padding: 14px 18px;
+            line-height: 2;
+        }
+        table.items { border-collapse: collapse; }
+        table.items th {
+            background-color: {{ $brown }};
+            color: #ffffff;
+            font-weight: 700;
+            padding: 10px 8px;
+            border: 1px solid #d9c9ae;
+            font-size: 14px;
+        }
+        table.items td {
+            border: 1px solid #d9c9ae;
+            padding: 12px 8px;
+            vertical-align: middle;
+            background-color: #ffffff;
+        }
+        table.totals { border-collapse: collapse; }
+        table.totals td {
+            border: 1px solid #d9c9ae;
+            padding: 9px 12px;
+            font-size: 14px;
+        }
+        .totals-label { background-color: {{ $cream }}; font-weight: 700; }
+        .totals-value { background-color: {{ $brown }}; color: #ffffff; font-weight: 800; text-align: center; }
+        .terms-box {
+            border: 1px solid #e6d9c3;
+            border-radius: 8px;
+            padding: 0;
+        }
+        .terms-head {
+            background-color: {{ $brown }};
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+            padding: 8px 6px;
+            line-height: 1.8;
+        }
+        .term-line {
+            margin-bottom: 6px;
+            text-align: right;
+            line-height: 2;
+        }
+        .watermark {
+            display: none;
+        }
+        .footer-band {
+            background-color: {{ $cream }};
+            border-top: 3px solid {{ $gold }};
+            padding: 12px 14px;
+            text-align: center;
+            color: {{ $brownDark }};
+            font-weight: 700;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+@unless($pdf)
+<div class="no-print" style="position:sticky;top:0;background:#1e293b;color:#fff;padding:10px 16px;direction:ltr;display:flex;gap:10px;align-items:center;font-family:sans-serif;">
+    <button onclick="window.print()" style="background:#c49a5c;border:none;color:#fff;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:700;">طباعة / Print</button>
+    <a href="{{ route('admin.quotations.pdf', $quotation) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
+    <a href="{{ route('admin.quotations.show', $quotation) }}" style="color:#cbd5e1;text-decoration:none;margin-left:auto;">&larr; Back to quotation</a>
+</div>
+@endunless
+
+{{-- Top gold/brown strip --}}
+<table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td style="height:8px;background-color:{{ $gold }};" width="15%"></td>
+        <td style="height:8px;background-color:{{ $brown }};"></td>
+        <td style="height:8px;background-color:{{ $gold }};" width="15%"></td>
+    </tr>
+</table>
+
+{{-- Logo --}}
+<table width="100%" cellpadding="0" cellspacing="0" style="background-color:{{ $cream }};">
+    <tr>
+        <td align="center" style="padding:20px 0 16px 0;">
+            <img src="{{ $logoSrc }}" style="width:330px;" alt="DEMORA Office Furniture">
+        </td>
+    </tr>
+</table>
+
+{{-- QUOTATION banner --}}
+<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:6px;">
+    <tr>
+        <td width="28%"></td>
+        <td align="center"><div class="banner">عرض سعر / QUOTATION</div></td>
+        <td width="28%"></td>
+    </tr>
+</table>
+
+{{-- Customer + quotation meta --}}
+<table width="100%" cellpadding="6" cellspacing="0" style="margin-top:12px;">
+    <tr>
+        <td width="52%">
+            <div class="info-box">
+                <div style="font-weight:800;font-size:14px;color:{{ $brownDark }};">
+                    السيد / شركة : {{ $quotation->company->name }}
+                </div>
+                <div style="font-weight:700;margin-top:6px;">تحية طيبة وبعد ،،،</div>
+                <div style="margin-top:4px;">يسعدنا أن نقدم لسيادتكم عرض السعر التالي على منتجاتنا المتميزة</div>
+            </div>
+        </td>
+        <td width="48%">
+            <div class="info-box">
+                <table width="100%" cellpadding="2" cellspacing="0">
+                    <tr>
+                        <td style="font-weight:700;color:{{ $brownDark }};">رقم العرض:</td>
+                        <td style="font-weight:800;" dir="ltr">{{ $quotation->quotation_number }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700;color:{{ $brownDark }};">تاريخ العرض:</td>
+                        <td style="font-weight:800;" dir="ltr">{{ $quotation->issue_date->format('d / m / Y') }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:700;color:{{ $brownDark }};">صلاحية العرض:</td>
+                        <td style="font-weight:800;">{{ $quotation->validity_days }} يوم من تاريخ الإصدار</td>
+                    </tr>
+                </table>
+            </div>
+        </td>
+    </tr>
+</table>
+
+{{-- Items --}}
+<table class="items" width="100%" style="margin-top:16px;">
+    <thead>
+        <tr>
+            <th width="5%">م</th>
+            <th width="14%">صورة المنتج</th>
+            <th width="37%">اسم المنتج و التفاصيل</th>
+            <th width="9%">الكمية</th>
+            <th width="16%">سعر الوحدة<br>(ج.م)</th>
+            <th width="19%">الإجمالي<br>(ج.م)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach($quotation->items as $i => $item)
+        <tr>
+            <td align="center" style="font-weight:700;">{{ $i + 1 }}</td>
+            <td align="center">
+                @if($itemImage($item->image_path))
+                    <img src="{{ $itemImage($item->image_path) }}" style="max-width:95px;max-height:80px;">
+                @else
+                    <span style="color:#b6a68c;">—</span>
+                @endif
+            </td>
+            <td>
+                <div style="font-weight:800;color:{{ $brownDark }};">{{ $item->product_name }}</div>
+                @if($item->specification)
+                    <div style="color:#6b5a44;margin-top:2px;text-align:right;line-height:1.6;">{!! nl2br(e($item->specification)) !!}</div>
+                @endif
+            </td>
+            <td align="center" style="font-weight:700;">{{ $item->quantity }}</td>
+            <td align="center" style="font-weight:700;">{{ $fmt($item->unit_price) }}</td>
+            <td align="center" style="font-weight:800;">{{ $fmt($item->line_total) }}</td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>
+
+{{-- Totals + terms --}}
+<table width="100%" cellpadding="8" cellspacing="0" style="margin-top:18px;">
+    <tr>
+        <td width="42%" valign="top">
+            <table class="totals" width="100%">
+                <tr>
+                    <td class="totals-label">إجمالي قيمة المنتجات</td>
+                    <td class="totals-value">{{ $fmt($quotation->subtotal) }}</td>
+                </tr>
+                <tr>
+                    <td class="totals-label">خصم خاص</td>
+                    <td class="totals-value" style="background-color:#8a6a45;">{{ $fmt($quotation->discount) }}</td>
+                </tr>
+                <tr>
+                    <td class="totals-label">ضريبة القيمة المضافة ({{ $fmt($quotation->vat_rate) }}%)</td>
+                    <td class="totals-value" style="background-color:#8a6a45;">{{ $fmt($quotation->vat_amount) }}</td>
+                </tr>
+                <tr>
+                    <td class="totals-label" style="font-size:14px;">الإجمالي النهائي</td>
+                    <td class="totals-value" style="font-size:14px;background-color:{{ $brownDark }};">{{ $fmt($quotation->total) }}</td>
+                </tr>
+            </table>
+        </td>
+        <td width="58%" valign="top">
+            <div class="terms-box">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td class="terms-head">الشروط والأحكام</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:10px 14px;">
+                            @foreach($terms as $t => $term)
+                                <div class="term-line">&bull; {{ $term }}</div>
+                            @endforeach
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </td>
+    </tr>
+</table>
+
+{{-- Closing --}}
+<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:30px;">
+    <tr>
+        <td width="45%">
+            <div style="font-weight:800;font-size:16px;color:{{ $brownDark }};">مع خالص التقدير والاحترام ،،،</div>
+            <div style="font-weight:700;margin-top:8px;">إدارة شركة ديمورا للأثاث المكتبي</div>
+            <div style="margin-top:40px;border-bottom:1px solid #b6a68c;width:60%;"></div>
+            <div style="color:#8a7a63;margin-top:4px;">التوقيع</div>
+        </td>
+        <td width="55%" align="center">&nbsp;</td>
+    </tr>
+</table>
+
+{{-- Footer --}}
+<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;">
+    <tr>
+        <td class="footer-band">
+            <span dir="ltr">01026347050 - 01029601740 &nbsp;|&nbsp; demorafurniture123@gmail.com</span> &nbsp;|&nbsp; مصر - القاهرة
+        </td>
+    </tr>
+    <tr>
+        <td style="background-color:{{ $brown }};color:#ffffff;text-align:center;padding:5px;font-weight:700;">
+            مكتبك يعمل من اليوم الأول
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
