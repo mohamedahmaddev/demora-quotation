@@ -33,7 +33,7 @@
             @if ($company)<div><dt>الشركة</dt><dd>{{ $company }}</dd></div>@endif
             @if ($issued)<div><dt>تاريخ الإصدار</dt><dd>{{ $issued }}</dd></div>@endif
         </dl>
-        @if ($phone)<a class="btn" href="tel:{{ preg_replace('/[^0-9+]/', '', explode('-', $phone)[0]) }}">اتصل: <span dir="ltr">{{ $phone }}</span></a>@endif
+        @foreach (preg_split('/\s*[-,،\/|]\s*/u', (string) $phone, -1, PREG_SPLIT_NO_EMPTY) as $number)<a class="btn" href="tel:{{ preg_replace('/[^0-9+]/', '', $number) }}">اتصل: <span dir="ltr">{{ trim($number) }}</span></a>@endforeach
         @if ($email)<a class="btn alt" href="mailto:{{ $email }}"><span dir="ltr">{{ $email }}</span></a>@endif
     </div>
 </body>
