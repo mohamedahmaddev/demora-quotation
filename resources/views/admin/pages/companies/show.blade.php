@@ -89,27 +89,27 @@
                     @endif
                     <div>
                         <h2 class="text-2xl font-bold tracking-tight text-slate-900">{{ $company->name }}</h2>
-                        <p class="text-sm text-slate-500 mt-0.5">{{ $company->dba ?? 'No trade name' }}</p>
+                        <p class="text-sm text-slate-500 mt-0.5">{{ $company->dba ?: __('No trade name') }}</p>
                     </div>
                 </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
                 <a href="{{ route('admin.companies.edit', $company->id) }}"
                     class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition shadow-sm">
-                    Edit Company
+                    {{ __('Edit Company') }}
                 </a>
                 <form action="{{ route('admin.companies.destroy', $company->id) }}" method="POST" class="inline"
-                    onsubmit="return confirm('Are you sure you want to delete this company?');"><br />
+                    onsubmit="return confirm('{{ __('Delete this company? Its quotations stay, but they lose the customer.') }}');">
                     @csrf
                     @method('DELETE')
                     <button type="submit"
                         class="px-4 py-2 text-sm font-medium text-red-700 bg-white border border-red-300 rounded-lg hover:bg-red-50 transition shadow-sm">
-                        Delete Company
+                        {{ __('Delete Company') }}
                     </button>
                 </form>
                 <a href="{{ route('admin.companies.index') }}"
                     class="px-4 py-2 text-sm font-medium text-white bg-blue-900 rounded-lg hover:bg-blue-950 transition shadow-sm">
-                    Back to List
+                    {{ __('Back to List') }}
                 </a>
             </div>
         </section>

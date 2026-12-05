@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="MqxQ1bYtDbovrTC5gLMpYiFQm6LRBx3I4lYNhJW2" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="kscjLMHNhbUbmR4f71nmRbLylSGCkE04Gcg7GoWE" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -342,7 +342,32 @@
     </div>
 </header>
 
-        <div class="px-6 md:px-10 py-8">
+        
+<style>
+    /* Phones: the seven-column table becomes one card per quotation. */
+    @media (max-width: 767px) {
+        main table thead { display: none; }
+        main table, main table tbody { display: block; width: 100%; }
+        main table tbody tr.month-row {
+            display: block; background: #f7f1e7; border-radius: 10px; margin: 6px 0 10px; padding: 8px 12px;
+        }
+        main table tbody tr.month-row td { display: inline; border: 0; padding: 0 !important; font-size: 12px; }
+        main table tbody tr:not(.month-row) {
+            display: block; background: #fff; border: 1px solid #eadfce; border-radius: 14px;
+            padding: 10px 12px; margin-bottom: 10px;
+        }
+        main table tbody tr:not(.month-row) td {
+            display: block; border: 0; padding: 3px 0 !important; text-align: start;
+        }
+        main table tbody tr:not(.month-row) td::before {
+            content: attr(data-label); display: block; color: #8a7a66; font-size: 10px; font-weight: 600; margin-bottom: 1px;
+        }
+        main table tbody tr:not(.month-row) td:last-child { border-top: 1px solid #f1e7d8; margin-top: 6px; padding-top: 8px !important; text-align: end; }
+        main table tbody tr:not(.month-row) td:last-child::before { content: none; }
+    }
+</style>
+
+<div class="px-6 md:px-10 py-8">
     <div class="flex items-center justify-between mb-6">
         <div>
             <h1 class="font-headline-md text-headline-md text-primary">عروض الأسعار</h1>
@@ -375,14 +400,14 @@
                     <th class="px-5 py-3.5 font-semibold">الرقم</th>
                     <th class="px-5 py-3.5 font-semibold">الشركة</th>
                     <th class="px-5 py-3.5 font-semibold">تاريخ الإصدار</th>
-                    <th class="px-5 py-3.5 font-semibold">المنتجات</th>
+                    <th class="px-5 py-3.5 font-semibold">البنود</th>
                     <th class="px-5 py-3.5 font-semibold">الإجمالي (ج.م)</th>
                     <th class="px-5 py-3.5 font-semibold">الحالة</th>
                     <th class="px-5 py-3.5 font-semibold text-right">إجراءات</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-                                                <tr class="bg-[#f7f1e7]">
+                                                <tr class="month-row bg-[#f7f1e7]">
                     <td colspan="4" class="px-5 py-2.5 text-xs font-bold" style="color:#6d4c2f">
                         ديسمبر 2026
                         <span class="font-normal" style="color:#8a7a66">· 1 عرض سعر</span>
@@ -392,24 +417,24 @@
                     </td>
                 </tr>
                                 <tr class="hover:bg-slate-50/60">
-                    <td class="px-5 py-3.5 font-semibold text-primary">
+                    <td data-label="الرقم" class="px-5 py-3.5 font-semibold text-primary">
                         <a href="http://localhost/quotations/1" class="hover:underline">Q-2026-0001</a>
                     </td>
-                    <td class="px-5 py-3.5">MATRIX SPORTS CLUB</td>
-                    <td class="px-5 py-3.5 text-slate-600">5 ديسمبر 2026</td>
-                    <td class="px-5 py-3.5 text-slate-600">6</td>
-                    <td class="px-5 py-3.5 font-semibold">59,337.00</td>
-                    <td class="px-5 py-3.5">
+                    <td data-label="الشركة" class="px-5 py-3.5">MATRIX SPORTS CLUB</td>
+                    <td data-label="تاريخ الإصدار" class="px-5 py-3.5 text-slate-600">5 ديسمبر 2026</td>
+                    <td data-label="البنود" class="px-5 py-3.5 text-slate-600">6</td>
+                    <td data-label="الإجمالي" class="px-5 py-3.5 font-semibold">59,337.00</td>
+                    <td data-label="الحالة" class="px-5 py-3.5">
                                                 <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">مُرسل</span>
                     </td>
-                    <td class="px-5 py-3.5">
+                    <td data-label="إجراءات" class="px-5 py-3.5">
                         <div class="flex items-center justify-end gap-1">
                             <a href="http://localhost/quotations/1" title="View" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">visibility</span></a>
                             <a href="http://localhost/quotations/1/print" title="Print view" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">print</span></a>
                             <a href="http://localhost/quotations/1/pdf" title="PDF" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">picture_as_pdf</span></a>
                             <a href="http://localhost/quotations/1/edit" title="Edit" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span></a>
                             <form method="POST" action="http://localhost/quotations/1" onsubmit="return confirm('Delete Q-2026-0001?');">
-                                <input type="hidden" name="_token" value="MqxQ1bYtDbovrTC5gLMpYiFQm6LRBx3I4lYNhJW2" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                <button title="Delete" class="p-1.5 text-slate-400 hover:text-red-600"><span class="material-symbols-outlined text-lg">delete</span></button>
+                                <input type="hidden" name="_token" value="kscjLMHNhbUbmR4f71nmRbLylSGCkE04Gcg7GoWE" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                <button title="Delete" class="p-1.5 text-slate-400 hover:text-red-600"><span class="material-symbols-outlined text-lg">delete</span></button>
                             </form>
                         </div>
                     </td>

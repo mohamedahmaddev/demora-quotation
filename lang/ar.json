@@ -14,7 +14,7 @@
   "Company": "الشركة",
   "Date": "التاريخ",
   "Issue Date": "تاريخ الإصدار",
-  "Items": "المنتجات",
+  "Items": "البنود",
   "Total": "الإجمالي",
   "Status": "الحالة",
   "Actions": "إجراءات",
@@ -210,5 +210,7 @@
   "Name": "الاسم",
   "Back to List": "رجوع للقائمة",
   "Delete Company": "حذف الشركة",
-  "Edit Company": "تعديل الشركة"
+  "Edit Company": "تعديل الشركة",
+  "No trade name": "لا يوجد اسم تجاري",
+  "Delete this company? Its quotations stay, but they lose the customer.": "حذف هذه الشركة؟ عروض أسعارها تبقى لكنها تفقد العميل."
 }
