@@ -26,7 +26,7 @@
 <div class="px-4 md:px-10 py-5 max-w-6xl pb-32 md:pb-8">
     <div class="mb-4">
         <h1 class="font-headline-md text-headline-md text-primary">{{ $editing ? __('Edit Quotation').' '.$quotation->quotation_number : __('New Quotation') }}</h1>
-        <p class="text-sm text-slate-500 mt-1">{!! __('Pick a customer, add products, set the discount. :vat is applied automatically.', ['vat' => '<bdi dir="ltr">VAT '.rtrim(rtrim(number_format($vatDefault, 2), '0'), '.').'%</bdi>']) !!}</p>
+        <p class="text-sm text-slate-500 mt-1" style="text-wrap:balance;max-width:38rem">{{ __('Pick a customer, add products, set the discount. :vat is applied automatically.', ['vat' => rtrim(rtrim(number_format($vatDefault, 2), '0'), '.').'%']) }}</p>
     </div>
 
     @if($companies->isEmpty())
@@ -66,7 +66,8 @@
                 </div>
                 <div>
                     <label class="{{ $labelClass }}">{{ __("Issue Date") }} <span class="text-red-500">*</span></label>
-                    <input type="date" name="issue_date" required value="{{ old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')) }}" class="{{ $inputClass }}">
+                    <input type="date" name="issue_date" id="issue_date" lang="ar-EG" dir="ltr" required value="{{ old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')) }}" class="{{ $inputClass }}">
+                    <div class="text-[10px] text-slate-400 mt-0.5" id="issue_date_hint" dir="ltr"></div>
                     @error('issue_date') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
@@ -81,7 +82,7 @@
 
             <div class="flex flex-wrap items-center gap-3 mt-3">
                 <button type="button" id="toggle-more" class="text-xs font-semibold text-primary flex items-center gap-1 hover:underline">
-                    <span class="material-symbols-outlined text-base">tune</span> {{ __("More details") }}
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="2" fill="currentColor" stroke="none"/></svg> {{ __("More details") }}
                 </button>
                 <span class="text-[11px] text-slate-400">{{ __("Payment Terms") }} · {{ __("Status") }} · {{ __("Discount") }} · {{ __("VAT Rate (%)") }} · {{ __("Internal Notes") }}</span>
             </div>
@@ -195,8 +196,7 @@ function addRow(item = {}) {
                 <span class="material-symbols-outlined text-slate-300 text-xl ${item.image ? 'hidden' : ''}">image</span>
             </div>
         </td>
-        <td class="cell-product py-3 pe-2">
-            <select class="product-select w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-sm">${productOptions(item.product_id ?? '')}</select>
+        <td class="cell-product hidden">
             <input type="hidden" class="product-id" name="items[${idx}][product_id]" value="${item.product_id ?? ''}">
         </td>
         <td class="cell-name py-3 pe-2">
@@ -274,6 +274,16 @@ function recalc() {
     document.getElementById('t-vat').textContent = fmt(vat);
     document.getElementById('t-total').textContent = fmt(total);
 }
+
+const issueDate = document.getElementById('issue_date');
+function showDateHint() {
+    const el = document.getElementById('issue_date_hint');
+    if (!el || !issueDate || !issueDate.value) return;
+    const [y, m, d] = issueDate.value.split('-');
+    el.textContent = `${d} / ${m} / ${y}`;
+}
+issueDate?.addEventListener('change', showDateHint);
+showDateHint();
 
 document.getElementById('toggle-more')?.addEventListener('click', function () {
     document.getElementById('more-fields').classList.toggle('hidden');

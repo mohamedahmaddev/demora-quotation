@@ -133,7 +133,7 @@
         }
         table.matrix-items td { border: 1px solid #b6a68c; vertical-align: top; }
     </style>
-    @include('quotations.partials.design-'.$design)
+    @includeIf('quotations.partials.design-'.$design)
 </head>
 <body>
 @unless($pdf)
@@ -163,6 +163,11 @@
 </div>
 @endunless
 
+@php $customBody = in_array($design, ['premium', 'editorial', 'invoice'], true); @endphp
+@if ($customBody)
+    @include('quotations.partials.body-'.$design)
+@endif
+@unless ($customBody)
 @if ($design === 'matrix')
 {{-- Cover page, laid out like Mohamed's own quotations --}}
 <table width="100%" cellpadding="0" cellspacing="0" style="page-break-after:always;">
@@ -462,5 +467,6 @@
     </tr>
 </table>
 
+@endunless
 </body>
 </html>

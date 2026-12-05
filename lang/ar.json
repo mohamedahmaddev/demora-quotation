@@ -138,7 +138,7 @@
   "Quotation :number updated.": "تم تحديث عرض السعر :number.",
   "Quotation :number deleted.": "تم حذف عرض السعر :number.",
   "Expired": "منتهي",
-  "Pick a customer, add products, set the discount. :vat is applied automatically.": "اختر العميل، أضف المنتجات، وحدّد الخصم. يُطبَّق :vat تلقائياً.",
+  "Pick a customer, add products, set the discount. :vat is applied automatically.": "اختَر العميل، أضف المنتجات، وحدّد الخصم. ضريبة القيمة المضافة :vat تُطبَّق تلقائياً.",
   "More details": "تفاصيل إضافية",
   "Project / Site": "المشروع / الموقع",
   "Contact Person": "مسؤول التواصل",

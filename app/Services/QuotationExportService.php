@@ -164,35 +164,27 @@ class QuotationExportService
     /** Cover slide for the company design: photo, translucent band, logo, title. */
     private function slideCover($slide, array $data): void
     {
-        $photo = public_path('images/quotation-cover.jpg');
-        if (is_file($photo)) {
-            $slide->createDrawingShape()->setPath($photo)->setWidth(960)->setHeight(540)->setOffsetX(0)->setOffsetY(0);
+        // Same artwork as the PDF/Word cover, rendered for a 16:9 slide (no pasted band).
+        $art = public_path('images/quotation-cover-slide.jpg');
+        if (is_file($art)) {
+            $shape = $slide->createDrawingShape();
+            $shape->setPath($art)->setWidth(960)->setHeight(540)->setOffsetX(0)->setOffsetY(0);
+
+            return;
         }
 
-        // Translucent white band: the same frosted-glass idea as the print cover.
-        $band = $slide->createRichTextShape()->setWidth(420)->setHeight(190)->setOffsetX(270)->setOffsetY(170);
-        $band->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color('B8FFFFFF'));
-
+        $photo = public_path('images/quotation-cover-frost.jpg');
+        if (is_file($photo)) {
+            $shape = $slide->createDrawingShape();
+            $shape->setPath($photo)->setWidth(960)->setHeight(540)->setOffsetX(0)->setOffsetY(0);
+        }
         $logo = $this->logoFile();
         if ($logo) {
-            $size = @getimagesize($logo) ?: [0, 0];
-            $height = 50;
-            $width = $size[1] > 0 ? (int) round($size[0] * $height / $size[1]) : 66;
-            $slide->createDrawingShape()
-                ->setPath($logo)
-                ->setHeight($height)
-                ->setWidth($width)
-                ->setOffsetX((960 - $width) / 2)
-                ->setOffsetY(184);
+            $pic = $slide->createDrawingShape();
+            $pic->setPath($logo)->setWidth(230)->setHeight(75)->setOffsetX(365)->setOffsetY(200);
         }
-
-        $title = $slide->createRichTextShape()->setWidth(420)->setHeight(90)->setOffsetX(270)->setOffsetY(246);
-        $this->line($title, 'عرض سعر', 30, true, self::BROWN, SlideAlignment::HORIZONTAL_CENTER);
-        $this->line($title, 'QUOTATION', 14, false, '8A7A63', SlideAlignment::HORIZONTAL_CENTER);
-
-        $foot = $slide->createRichTextShape()->setWidth(960)->setHeight(44)->setOffsetX(0)->setOffsetY(496);
-        $foot->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
-        $this->line($foot, 'سرعة في التوريد  |  خبرة في التنفيذ', 15, true, 'FFFFFF', SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+        $this->line($slide, 'عرض سعر', 40, true, self::BROWN, SlideAlignment::HORIZONTAL_CENTER, 300, 270);
+        $this->line($slide, 'QUOTATION', 14, false, '8A7A63', SlideAlignment::HORIZONTAL_CENTER, 330, 330);
     }
 
     /** The advantages block as its own slide. */
