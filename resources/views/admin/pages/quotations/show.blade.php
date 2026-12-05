@@ -136,22 +136,25 @@
     function say(m) { toast.textContent = m; toast.classList.remove('hidden'); setTimeout(function(){ toast.classList.add('hidden'); }, 7000); }
     b.addEventListener('click', async function () {
         var label = b.innerHTML; b.disabled = true; b.textContent = b.dataset.busy;
+        var probe = new File([''], 'a.pdf', { type: 'application/pdf' });
+        var canFiles = !!(navigator.canShare && navigator.canShare({ files: [probe] }));
+        var win = canFiles ? null : window.open('about:blank', '_blank');
         try {
             var r = await fetch(b.dataset.pdf, { credentials: 'same-origin' });
             if (!r.ok) throw new Error('pdf');
             var blob = await r.blob();
             var file = new File([blob], b.dataset.name, { type: 'application/pdf' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            if (canFiles) {
                 try { await navigator.share({ files: [file], text: b.dataset.text }); }
                 catch (e) { if (e.name !== 'AbortError') throw e; }
             } else {
                 var a = document.createElement('a');
                 a.href = URL.createObjectURL(blob); a.download = b.dataset.name;
                 document.body.appendChild(a); a.click(); a.remove();
-                window.open('https://web.whatsapp.com/', '_blank', 'noopener');
-                say(b.dataset.fallback);
+                if (win) { win.location.href = 'https://web.whatsapp.com/'; say(b.dataset.fallback); }
+                else { say(b.dataset.fallback + ' (web.whatsapp.com)'); }
             }
-        } catch (e) { say(b.dataset.failed); }
+        } catch (e) { if (win) win.close(); say(b.dataset.failed); }
         b.disabled = false; b.innerHTML = label;
     });
 })();
