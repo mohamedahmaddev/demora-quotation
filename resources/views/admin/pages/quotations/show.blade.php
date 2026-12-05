@@ -32,7 +32,7 @@
                 <span class="material-symbols-outlined text-base">picture_as_pdf</span> PDF
             </a>
             <a href="{{ route('admin.quotations.edit', $quotation) }}"
-                class="bg-[#1E3A8A] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#172e6d] flex items-center gap-1.5">
+                class="bg-[#6d4c2f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#5a3d24] flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-base">edit</span> Edit
             </a>
         </div>

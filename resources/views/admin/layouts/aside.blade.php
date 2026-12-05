@@ -1,157 +1,48 @@
 @php
-    $active =
-        'flex items-center gap-3.5 px-3.5 py-2.5 rounded-lg text-primary font-semibold bg-blue-50/80 border-r-2 border-primary transition-all duration-150';
-    $inactive =
-        'flex items-center gap-3.5 px-3.5 py-2.5 rounded-lg text-slate-600 hover:text-primary hover:bg-slate-50 font-medium transition-colors';
+    $item = fn ($pattern) => request()->routeIs($pattern)
+        ? 'flex items-center gap-3 px-4 py-3 rounded-xl bg-white/70 text-primary font-semibold shadow-sm border border-white/80'
+        : 'flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-white/50 hover:text-primary font-medium transition-colors';
+    $links = [
+        ['admin.dashboard', 'admin.dashboard', 'dashboard', 'Dashboard'],
+        ['admin.quotations.*', 'admin.quotations.index', 'request_quote', 'Quotations'],
+        ['admin.products.*', 'admin.products.index', 'chair', 'Products'],
+        ['admin.categories.*', 'admin.categories.index', 'category', 'Categories'],
+        ['admin.companies.*', 'admin.companies.index', 'business', 'Companies'],
+        ['admin.settings.*', 'admin.settings.terms.edit', 'gavel', 'Terms & Settings'],
+    ];
 @endphp
-<!-- SideNavBar (Predicted JSON Component) -->
-<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface border-r border-outline-variant flex flex-col py-md z-40">
-    <div class="px-md mb-xl">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
-                <span class="material-symbols-outlined">factory</span>
-            </div>
-            <div>
-                <h1 class="font-headline-sm text-headline-sm font-bold text-primary">IndustrialOS</h1>
-                <p class="text-xs text-on-surface-variant font-medium">Plant v1.0.0</p>
-            </div>
+<aside id="sidebar" class="glass fixed left-0 top-0 h-screen w-64 z-40 flex flex-col rounded-none md:rounded-r-3xl border-l-0">
+    <div class="px-6 py-6 flex items-center gap-3 border-b border-amber-900/10">
+        <img src="{{ asset('images/demora-logo.png') }}" alt="DEMORA" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+        <div>
+            <div class="text-lg font-bold text-primary leading-tight tracking-wide">DEMORA</div>
+            <div class="text-[11px] uppercase tracking-widest text-secondary font-semibold">Office Furniture</div>
         </div>
+        <button class="md:hidden ml-auto p-1 text-slate-500" onclick="document.body.classList.remove('nav-open');document.getElementById('nav-backdrop').classList.add('hidden')">
+            <span class="material-symbols-outlined">close</span>
+        </button>
     </div>
-    <nav class="flex-1 space-y-1">
-        <!-- Dashboard is active -->
-        @can('show dashboard')
-            <a class="{{ request()->routeIs('admin.dashboard') ? $active : $inactive }}"
-                href="{{ route('admin.dashboard') }}">
-                <span class="material-symbols-outlined">dashboard</span>
-                <span class="font-label-md text-label-md">Dashboard</span>
+    <nav class="flex-1 overflow-y-auto px-3 py-5 space-y-1.5">
+        @foreach ($links as [$pattern, $route, $icon, $label])
+            <a class="{{ $item($pattern) }}" href="{{ route($route) }}">
+                <span class="material-symbols-outlined">{{ $icon }}</span>
+                <span class="text-sm">{{ $label }}</span>
             </a>
-        @endcan
-        <a class="{{ request()->routeIs('admin.parts.*') ? $active : $inactive }}" href="#">
-            <span class="material-symbols-outlined">settings_input_component</span>
-            <span class="font-label-md text-label-md">Parts</span>
-        </a>
-        <a class="{{ request()->routeIs('admin.stock.*') ? $active : $inactive }}" href="#">
-            <span class="material-symbols-outlined">inventory_2</span>
-            <span class="font-label-md text-label-md">Stock</span>
-        </a>
-        <a class="{{ request()->routeIs('admin.pos.*') ? $active : $inactive }}" href="#">
-            <span class="material-symbols-outlined">receipt_long</span>
-            <span class="font-label-md text-label-md">POs</span>
-        </a>
-        <a class="{{ request()->routeIs('admin.quality.*') ? $active : $inactive }}" href="#">
-            <span class="material-symbols-outlined">verified</span>
-            <span class="font-label-md text-label-md">Quality</span>
-        </a>
-        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200"
-            href="#">
-            <span class="material-symbols-outlined">assessment</span>
-            <span class="font-label-md text-label-md">Reports</span>
-        </a>
-        <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200"
-            href="#">
-            <span class="material-symbols-outlined">manage_accounts</span>
-            <span class="font-label-md text-label-md">User Management</span>
-        </a>
-        @can('show roles')
-            <a class="{{ request()->routeIs('admin.roles.*') ? $active : $inactive }}"
-                href="{{ route('admin.roles.index') }}">
-                <span class="material-symbols-outlined">admin_panel_settings</span>
-                <span class="font-label-md text-label-md">Roles</span>
-            </a>
-        @endcan
+        @endforeach
     </nav>
-    <div class="px-md mt-auto pt-md border-t border-outline-variant">
-        <div class="flex items-center gap-3 p-2 bg-surface-container-low rounded-xl">
-            <img class="w-10 h-10 rounded-full object-cover"
-                data-alt="A professional headshot of a plant manager in high-visibility safety gear with a modern factory backdrop. The lighting is bright and clear, reflecting a high-end corporate environment. The image uses professional color grading with subtle blue and gray tones, aligning with an industrial software interface."
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0zBkZlKsG0CcOVDvReoGtT-7X3aTSu01mbU3GadVJIePZQ3M-ANNDFQb_pTUktFP4im1D0nQYF4ykPJZvJVjSisknmvotkoYY2UjK31HiOnCUr7Z2YTAvrW1rq_NQp6YS6s9N-J-k8V7mkKIOmyE4zbgOOwT5zNYIrSDQM8H7H6BqOBx4C47VlayJrcVi83ri5vAAKAAOqA3XsO9GPjPH44lRz6XGy813sr3dzMaxIhf4fZEM3NKw" />
-            <div class="overflow-hidden">
-                <p class="text-sm font-bold truncate"> {{ auth()->user()->name }} </p>
-                <p class="text-xs text-on-surface-variant truncate">Plant Manager</p>
-            </div>
-            <form method="POST" action="{{ route('admin.logout') }}" class="ml-auto">
-                @csrf
-                <button type="submit" class="text-on-surface-variant hover:text-primary">
-                    <span class="material-symbols-outlined">logout</span>
-                </button>
-            </form>
+    <div class="px-4 py-4 border-t border-amber-900/10 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-sm">
+            {{ strtoupper(mb_substr(auth()->user()->name ?? 'D', 0, 1)) }}
         </div>
-    </div>
-</aside>
-
-<!-- SideNavBar -->
-<nav class="hidden md:flex bg-white h-screen w-64 fixed left-0 top-0 border-r border-slate-200 flex-col z-50">
-    <!-- Brand / Header -->
-    <div class="px-6 py-6 border-b border-slate-100">
-        <h1 class="font-headline-md text-[21px] leading-tight font-bold text-primary tracking-tight">OfficeDesign Pro
-        </h1>
-        <p class="font-label-md text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">Admin Console</p>
-    </div>
-    <!-- Navigation Links -->
-    <ul class="flex flex-col gap-1.5 px-3 py-5 flex-grow">
-        <!-- Dashboard (Active) -->
-        <li>
-            <a class="{{ request()->routeIs('admin.dashboard') ? $active : $inactive }}"
-                href="{{ route('admin.dashboard') }}">
-                <span class="material-symbols-outlined text-primary"
-                    style="font-variation-settings: 'FILL' 1;">dashboard</span>
-                <span class="text-sm">Dashboard</span>
-            </a>
-        </li>
-        <!-- Products -->
-        <li>
-            <a class="{{ request()->routeIs('admin.products.*') ? $active : $inactive }}"
-                href="{{ route('admin.products.index') }}">
-                <span class="material-symbols-outlined text-slate-400 group-hover:text-primary">chair</span>
-                <span class="text-sm">Products</span>
-            </a>
-        </li>
-        <!-- Categories -->
-        <li>
-            <a class="{{ request()->routeIs('admin.categories.*') ? $active : $inactive }}"
-                href="{{ route('admin.categories.index') }}">
-                <span class="material-symbols-outlined text-slate-400">category</span>
-                <span class="text-sm">Categories</span>
-            </a>
-        </li>
-        <!-- Quotations -->
-        <li>
-            <a class="{{ request()->routeIs('admin.quotations.*') ? $active : $inactive }}"
-                href="{{ route('admin.quotations.index') }}">
-                <span class="material-symbols-outlined text-slate-400">description</span>
-                <span class="text-sm">Quotations</span>
-            </a>
-        </li>
-        <!-- Customers -->
-        <li>
-            <a class="{{ request()->routeIs('admin.companies.*') ? $active : $inactive }}"
-                href="{{ route('admin.companies.index') }}">
-                <span class="material-symbols-outlined text-slate-400">group</span>
-                <span class="text-sm">Companies</span>
-            </a>
-        </li>
-        <!-- Settings -->
-        <li class="mt-auto">
-            <a class="{{ request()->routeIs('admin.settings.*') ? $active : $inactive }}"
-                href="{{ route('admin.settings.terms.edit') }}">
-                <span class="material-symbols-outlined text-slate-400">settings</span>
-                <span class="text-sm">Settings</span>
-            </a>
-        </li>
-    </ul>
-    <!-- User Profile Avatar area at bottom -->
-    <div class="p-4 border-t border-slate-100 flex items-center gap-3 bg-slate-50/50">
-        <img alt="User profile" class="w-9 h-9 rounded-full object-cover border border-slate-200 shadow-sm"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdzE9NVKB9tekTx0_i8ajkUpJPnSvMVVrZYSgge8_Dvr-sgRcMK7YO7vv7uSDwoJf4nOy9SleuGQR91hOzYSyCbl68o4-0qClOU5w5x-7vxh0Ckn2kJl49RuHWOTDOEnjAPf-kJsjTfn3T4AnbylTphvOgqUTwkdO1pdbFxTp3XariLiC8etr2b_W0re-GVEK6sbqJllQcAzCUQB2MxSyAmK7fmI3dplzsVQKAqzv8vN8cJd-Dfv-X7Q" />
-        <div class="flex flex-col min-w-0 flex-1">
-            <span class="text-xs font-semibold text-slate-900 truncate">  {{ auth()->user()->name }} </span>
-            <span class="text-[11px] text-slate-500 truncate">  {{ auth()->user()->email }} </span>
+        <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold text-slate-800 truncate">{{ auth()->user()->name ?? '' }}</div>
+            <div class="text-xs text-slate-500 truncate">{{ auth()->user()->email ?? '' }}</div>
         </div>
-        <form method="POST" action="{{ route('admin.logout') }}" class="ml-auto">
+        <form method="POST" action="{{ route('admin.logout') }}">
             @csrf
-            <button type="submit" class="text-on-surface-variant hover:text-primary">
+            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
     </div>
-</nav>
+</aside>

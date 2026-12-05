@@ -12,7 +12,7 @@
         <textarea name="terms" rows="10" dir="rtl" required
             class="w-full bg-white border border-slate-200 rounded-lg px-4 py-3 text-sm leading-7 focus:ring-2 focus:ring-blue-100 focus:border-primary-container outline-none">{{ old('terms', $terms) }}</textarea>
         @error('terms') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
-        <button class="mt-4 bg-[#1E3A8A] text-white text-sm font-semibold px-6 py-2.5 rounded-lg hover:bg-[#172e6d] transition-colors shadow-sm">Save Terms</button>
+        <button class="mt-4 bg-[#6d4c2f] text-white text-sm font-semibold px-6 py-2.5 rounded-lg hover:bg-[#5a3d24] transition-colors shadow-sm">Save Terms</button>
     </form>
 </div>
 @endsection

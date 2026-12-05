@@ -10,7 +10,7 @@
             <p class="text-sm text-slate-500 mt-1">Create, track and print customer quotations.</p>
         </div>
         <a href="{{ route('admin.quotations.create') }}"
-            class="bg-[#1E3A8A] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#172e6d] transition-colors shadow-sm flex items-center gap-1.5">
+            class="bg-[#6d4c2f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#5a3d24] transition-colors shadow-sm flex items-center gap-1.5">
             <span class="material-symbols-outlined text-base">add</span>
             New Quotation
         </a>

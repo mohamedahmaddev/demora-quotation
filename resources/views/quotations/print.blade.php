@@ -22,6 +22,7 @@
 <html dir="rtl" lang="ar">
 <head>
     <meta charset="utf-8">
+    @unless($pdf)<meta name="viewport" content="width=820">@endunless
     <title>عرض سعر {{ $quotation->quotation_number }}</title>
     @unless($pdf)
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -113,7 +114,7 @@
 </head>
 <body>
 @unless($pdf)
-<div class="no-print" style="position:sticky;top:0;background:#1e293b;color:#fff;padding:10px 16px;direction:ltr;display:flex;gap:10px;align-items:center;font-family:sans-serif;">
+<div class="no-print" style="position:sticky;top:0;background:#4a3220;color:#fff;padding:10px 16px;direction:ltr;display:flex;gap:10px;align-items:center;font-family:sans-serif;">
     <button onclick="window.print()" style="background:#c49a5c;border:none;color:#fff;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:700;">طباعة / Print</button>
     <a href="{{ route('admin.quotations.pdf', $quotation) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
     <a href="{{ route('admin.quotations.show', $quotation) }}" style="color:#cbd5e1;text-decoration:none;margin-left:auto;">&larr; Back to quotation</a>

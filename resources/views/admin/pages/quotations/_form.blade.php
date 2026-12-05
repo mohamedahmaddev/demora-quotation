@@ -88,7 +88,7 @@
             </div>
             @error('items') <p class="text-xs text-red-600 mb-2">{{ $message }}</p> @enderror
             <div class="overflow-x-auto">
-                <table class="w-full text-sm min-w-[760px]">
+                <table class="w-full text-sm min-w-0 md:min-w-[760px]">
                     <thead>
                         <tr class="text-left text-xs text-slate-500 uppercase tracking-wide border-b border-slate-100">
                             <th class="pb-2 pr-2 font-semibold w-8">#</th>
@@ -109,15 +109,15 @@
         {{-- Totals --}}
         <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 p-6 mb-6">
             <div class="flex flex-col items-end gap-1.5 text-sm">
-                <div class="flex justify-between w-72"><span class="text-slate-500">Subtotal</span><span id="t-subtotal" class="font-semibold">0.00</span></div>
-                <div class="flex justify-between w-72"><span class="text-slate-500">Discount</span><span id="t-discount" class="font-semibold">0.00</span></div>
-                <div class="flex justify-between w-72"><span class="text-slate-500">VAT (<span id="t-vat-rate">14</span>%)</span><span id="t-vat" class="font-semibold">0.00</span></div>
-                <div class="flex justify-between w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold text-slate-800">Grand Total (EGP)</span><span id="t-total" class="font-bold text-primary text-base">0.00</span></div>
+                <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">Subtotal</span><span id="t-subtotal" class="font-semibold">0.00</span></div>
+                <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">Discount</span><span id="t-discount" class="font-semibold">0.00</span></div>
+                <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">VAT (<span id="t-vat-rate">14</span>%)</span><span id="t-vat" class="font-semibold">0.00</span></div>
+                <div class="flex justify-between w-full sm:w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold text-slate-800">Grand Total (EGP)</span><span id="t-total" class="font-bold text-primary text-base">0.00</span></div>
             </div>
         </div>
 
         <div class="flex items-center gap-3">
-            <button type="submit" class="bg-[#1E3A8A] text-white text-sm font-semibold px-6 py-2.5 rounded-lg hover:bg-[#172e6d] transition-colors shadow-sm">
+            <button type="submit" class="bg-[#6d4c2f] text-white text-sm font-semibold px-6 py-2.5 rounded-lg hover:bg-[#5a3d24] transition-colors shadow-sm">
                 {{ $editing ? 'Save Changes' : 'Create Quotation' }}
             </button>
             <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary">Cancel</a>
