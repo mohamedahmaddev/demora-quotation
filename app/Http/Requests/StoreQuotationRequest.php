@@ -15,6 +15,11 @@ class StoreQuotationRequest extends FormRequest
     {
         return [
             'company_id' => ['required', 'exists:companies,id'],
+            'project_name' => ['nullable', 'string', 'max:160'],
+            'contact_person' => ['nullable', 'string', 'max:120'],
+            'contact_phone' => ['nullable', 'string', 'max:60'],
+            'delivery_lead_time' => ['nullable', 'string', 'max:120'],
+            'payment_terms' => ['nullable', 'string', 'max:160'],
             'issue_date' => ['required', 'date'],
             'validity_days' => ['required', 'integer', 'min:1', 'max:365'],
             'discount' => ['nullable', 'numeric', 'min:0'],

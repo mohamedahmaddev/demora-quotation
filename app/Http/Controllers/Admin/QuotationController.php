@@ -174,6 +174,7 @@ class QuotationController extends Controller
             ->map(fn (Product $p) => [
                 'id' => $p->id,
                 'name' => $p->name,
+                'sku' => $p->sku,
                 'price' => (float) $p->price,
                 'image' => $p->image_path
                     ? asset('storage/'.$p->image_path)

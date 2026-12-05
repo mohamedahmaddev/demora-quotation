@@ -1,5 +1,9 @@
 @php
     $editing = isset($quotation);
+    $currencyRaw = \App\Models\Setting::value('currency', 'ج.م');
+    $currency = app()->getLocale() === 'ar' ? $currencyRaw : 'EGP';
+    $vatDefault = (float) \App\Models\Setting::value('vat_rate', 14);
+    $validityDefault = (int) \App\Models\Setting::value('validity_days', 30);
     $initialItems = old('items', $editing
         ? $quotation->items->map(fn ($i) => [
             'product_id' => $i->product_id,
@@ -10,14 +14,19 @@
             'image' => $i->image_path ? asset('storage/'.$i->image_path) : null,
         ])->values()
         : [['product_id' => '', 'product_name' => '', 'specification' => '', 'quantity' => 1, 'unit_price' => '', 'image' => null]]);
+    $inputClass = 'w-full bg-white/90 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-100 focus:border-[#b8893b] outline-none';
+    $labelClass = 'block text-[11px] font-semibold text-slate-500 mb-1';
 @endphp
-<div class="px-6 md:px-10 py-8 max-w-6xl">
-    <div class="flex items-center justify-between mb-6">
-        <div>
-            <h1 class="font-headline-md text-headline-md text-primary">{{ $editing ? 'Edit '.$quotation->quotation_number : 'New Quotation' }}</h1>
-            <p class="text-sm text-slate-500 mt-1">Pick a customer, add products, set the discount. VAT 14% is applied automatically.</p>
-        </div>
-        <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary">{{ __("Cancel") }}</a>
+<style>
+    @media (max-width: 767px) {
+        main form .quote-band { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        main form .quote-band > .col-span-2 { grid-column: 1 / -1 !important; }
+    }
+</style>
+<div class="px-4 md:px-10 py-5 max-w-6xl pb-32 md:pb-8">
+    <div class="mb-4">
+        <h1 class="font-headline-md text-headline-md text-primary">{{ $editing ? __('Edit Quotation').' '.$quotation->quotation_number : __('New Quotation') }}</h1>
+        <p class="text-sm text-slate-500 mt-1">{!! __('Pick a customer, add products, set the discount. :vat is applied automatically.', ['vat' => '<bdi dir="ltr">VAT '.rtrim(rtrim(number_format($vatDefault, 2), '0'), '.').'%</bdi>']) !!}</p>
     </div>
 
     @if($companies->isEmpty())
@@ -30,74 +39,107 @@
         @csrf
         @if($editing) @method('PUT') @endif
 
-        {{-- Header fields --}}
-        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 p-6 grid grid-cols-1 md:grid-cols-4 gap-5 mb-6">
-            <div class="md:col-span-2">
-                <label class="block text-xs font-semibold text-slate-500 mb-1.5">{{ __("Customer (Company)") }} <span class="text-red-500">*</span></label>
-                <select name="company_id" required class="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-100 focus:border-primary-container outline-none">
-                    <option value="">{{ __("Select a company...") }}</option>
-                    @foreach($companies as $company)
-                        <option value="{{ $company->id }}" @selected((string) old('company_id', $editing ? $quotation->company_id : '') === (string) $company->id)>{{ $company->name }}</option>
-                    @endforeach
-                </select>
-                @error('company_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+        {{-- Customer band: compact, above the table --}}
+        <div class="rounded-2xl p-4 mb-4" style="background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(74,50,32,.08);backdrop-filter:blur(12px)">
+            <div class="quote-band grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="col-span-2">
+                    <label class="{{ $labelClass }}">{{ __("Customer (Company)") }} <span class="text-red-500">*</span></label>
+                    <select name="company_id" required class="{{ $inputClass }}">
+                        <option value="">{{ __("Select a company...") }}</option>
+                        @foreach($companies as $company)
+                            <option value="{{ $company->id }}" @selected((string) old('company_id', $editing ? $quotation->company_id : '') === (string) $company->id)>{{ $company->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('company_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Project / Site") }}</label>
+                    <input type="text" name="project_name" maxlength="160" value="{{ old('project_name', $editing ? $quotation->project_name : '') }}" class="{{ $inputClass }}">
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Contact Person") }}</label>
+                    <input type="text" name="contact_person" maxlength="120" value="{{ old('contact_person', $editing ? $quotation->contact_person : '') }}" class="{{ $inputClass }}">
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Contact Phone") }}</label>
+                    <input type="tel" name="contact_phone" dir="ltr" maxlength="60" value="{{ old('contact_phone', $editing ? $quotation->contact_phone : '') }}" class="{{ $inputClass }}">
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Issue Date") }} <span class="text-red-500">*</span></label>
+                    <input type="date" name="issue_date" required value="{{ old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')) }}" class="{{ $inputClass }}">
+                    @error('issue_date') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Validity (days)") }} <span class="text-red-500">*</span></label>
+                    <input type="number" name="validity_days" required min="1" max="365" value="{{ old('validity_days', $editing ? $quotation->validity_days : $validityDefault) }}" class="{{ $inputClass }}">
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Delivery Lead Time") }}</label>
+                    <input type="text" name="delivery_lead_time" maxlength="120" placeholder="{{ __('Delivery placeholder') }}" value="{{ old('delivery_lead_time', $editing ? $quotation->delivery_lead_time : '') }}" class="{{ $inputClass }}">
+                </div>
             </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-500 mb-1.5">{{ __("Issue Date") }} <span class="text-red-500">*</span></label>
-                <input type="date" name="issue_date" required value="{{ old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')) }}"
-                    class="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-100 outline-none">
-                @error('issue_date') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+
+            <div class="flex flex-wrap items-center gap-3 mt-3">
+                <button type="button" id="toggle-more" class="text-xs font-semibold text-primary flex items-center gap-1 hover:underline">
+                    <span class="material-symbols-outlined text-base">tune</span> {{ __("More details") }}
+                </button>
+                <span class="text-[11px] text-slate-400">{{ __("Payment Terms") }} · {{ __("Status") }} · {{ __("Discount") }} · {{ __("VAT Rate (%)") }} · {{ __("Internal Notes") }}</span>
             </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-500 mb-1.5">{{ __("Validity (days)") }} <span class="text-red-500">*</span></label>
-                <input type="number" name="validity_days" required min="1" max="365" value="{{ old('validity_days', $editing ? $quotation->validity_days : 30) }}"
-                    class="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-100 outline-none">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-500 mb-1.5">{{ __("Status") }}</label>
-                <select name="status" class="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm">
-                    @foreach(\App\Models\Quotation::STATUSES as $status)
-                        <option value="{{ $status }}" @selected(old('status', $editing ? $quotation->status : 'draft') === $status)>{{ ucfirst($status) }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-500 mb-1.5">{{ __("Discount") }} (EGP)</label>
-                <input type="number" name="discount" id="discount" min="0" step="0.01" value="{{ old('discount', $editing ? (float) $quotation->discount : 0) }}"
-                    class="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-100 outline-none">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-slate-500 mb-1.5">{{ __("VAT Rate (%)") }}</label>
-                <input type="number" name="vat_rate" id="vat_rate" min="0" max="100" step="0.01" value="{{ old('vat_rate', $editing ? (float) $quotation->vat_rate : 14) }}"
-                    class="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-100 outline-none">
-            </div>
-            <div class="md:col-span-4">
-                <label class="block text-xs font-semibold text-slate-500 mb-1.5">{{ __("Internal Notes") }}</label>
-                <input type="text" name="notes" value="{{ old('notes', $editing ? $quotation->notes : '') }}" placeholder="{{ __("Not printed on the quotation") }}"
-                    class="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-100 outline-none">
+
+            <div id="more-fields" class="hidden grid grid-cols-2 md:grid-cols-4 gap-3 mt-3 pt-3 border-t border-slate-100">
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Payment Terms") }}</label>
+                    <input type="text" name="payment_terms" maxlength="160" placeholder="{{ __('Payment placeholder') }}" value="{{ old('payment_terms', $editing ? $quotation->payment_terms : '') }}" class="{{ $inputClass }}">
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Status") }}</label>
+                    <select name="status" class="{{ $inputClass }}">
+                        @foreach(\App\Models\Quotation::STATUSES as $status)
+                            <option value="{{ $status }}" @selected(old('status', $editing ? $quotation->status : 'draft') === $status)>{{ __($status) }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("Discount") }} <bdi>({{ $currency }})</bdi></label>
+                    <input type="number" name="discount" id="discount" min="0" step="0.01" value="{{ old('discount', $editing ? (float) $quotation->discount : 0) }}" class="{{ $inputClass }}">
+                </div>
+                <div>
+                    <label class="{{ $labelClass }}">{{ __("VAT Rate (%)") }}</label>
+                    <input type="number" name="vat_rate" id="vat_rate" min="0" max="100" step="0.01" value="{{ old('vat_rate', $editing ? (float) $quotation->vat_rate : $vatDefault) }}" class="{{ $inputClass }}">
+                </div>
+                <div class="col-span-2 md:col-span-4">
+                    <label class="{{ $labelClass }}">{{ __("Internal Notes") }}</label>
+                    <input type="text" name="notes" maxlength="2000" value="{{ old('notes', $editing ? $quotation->notes : '') }}" placeholder="{{ __("Not printed on the quotation") }}" class="{{ $inputClass }}">
+                </div>
             </div>
         </div>
 
-        {{-- Items --}}
-        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 p-6 mb-6">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="font-semibold text-slate-800">{{ __("Items") }}</h2>
-                <button type="button" id="add-item" class="text-sm font-semibold text-primary flex items-center gap-1 hover:underline">
-                    <span class="material-symbols-outlined text-base">add_circle</span> Add Item
+        {{-- Items: the hero --}}
+        <div class="rounded-2xl p-4 mb-4" style="background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(74,50,32,.08);backdrop-filter:blur(12px)">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-3">
+                <h2 class="font-semibold text-slate-800 text-sm shrink-0">{{ __("Items") }}</h2>
+                <div class="relative flex-1">
+                    <input type="search" id="product-search" autocomplete="off" placeholder="{{ __('Search products...') }}"
+                        class="w-full bg-white/90 border border-slate-200 rounded-xl ps-9 pe-3 py-2 text-sm focus:ring-2 focus:ring-amber-100 focus:border-[#b8893b] outline-none">
+                    <span class="material-symbols-outlined absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+                    <div id="product-results" class="hidden absolute z-40 mt-1 w-full max-h-72 overflow-auto rounded-xl bg-white shadow-xl border border-slate-100"></div>
+                </div>
+                <button type="button" id="add-item" class="text-sm font-semibold text-primary flex items-center justify-center gap-1 px-3 py-2 rounded-xl hover:bg-white/70 shrink-0">
+                    <span class="material-symbols-outlined text-base">add_circle</span> {{ __("Add Item") }}
                 </button>
             </div>
             @error('items') <p class="text-xs text-red-600 mb-2">{{ $message }}</p> @enderror
             <div class="overflow-x-auto">
-                <table class="w-full text-sm min-w-0 md:min-w-[760px]">
+                <table class="items-table w-full text-sm min-w-0 md:min-w-[760px]">
                     <thead>
-                        <tr class="text-left text-xs text-slate-500 uppercase tracking-wide border-b border-slate-100">
-                            <th class="pb-2 pr-2 font-semibold w-8">#</th>
-                            <th class="pb-2 pr-2 font-semibold w-16">{{ __("Image") }}</th>
-                            <th class="pb-2 pr-2 font-semibold w-56">{{ __("Product") }}</th>
-                            <th class="pb-2 pr-2 font-semibold">Name &amp; Specification</th>
-                            <th class="pb-2 pr-2 font-semibold w-20">{{ __("Qty") }}</th>
-                            <th class="pb-2 pr-2 font-semibold w-28">{{ __("Unit Price") }}</th>
-                            <th class="pb-2 pr-2 font-semibold w-28 text-right">{{ __("Line Total") }}</th>
+                        <tr class="text-start text-[11px] text-slate-500 uppercase tracking-wide border-b border-slate-100">
+                            <th class="pb-2 pe-2 font-semibold w-8">#</th>
+                            <th class="pb-2 pe-2 font-semibold w-16">{{ __("Image") }}</th>
+                            <th class="pb-2 pe-2 font-semibold w-52">{{ __("Product") }}</th>
+                            <th class="pb-2 pe-2 font-semibold">{{ __("Name & Specification") }}</th>
+                            <th class="pb-2 pe-2 font-semibold w-20">{{ __("Qty") }}</th>
+                            <th class="pb-2 pe-2 font-semibold w-28">{{ __("Unit Price") }}</th>
+                            <th class="pb-2 pe-2 font-semibold w-28 text-end">{{ __("Line Total") }}</th>
                             <th class="pb-2 w-10"></th>
                         </tr>
                     </thead>
@@ -107,22 +149,22 @@
         </div>
 
         {{-- Totals --}}
-        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 p-6 mb-6">
+        <div class="rounded-2xl p-4 mb-4 sticky bottom-3 z-20" style="background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(74,50,32,.12);backdrop-filter:blur(14px)">
             <div class="flex flex-col items-end gap-1.5 text-sm">
                 <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">{{ __("Subtotal") }}</span><span id="t-subtotal" class="font-semibold">0.00</span></div>
                 <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">{{ __("Discount") }}</span><span id="t-discount" class="font-semibold">0.00</span></div>
                 <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">{{ __("VAT") }} (<span id="t-vat-rate">14</span>%)</span><span id="t-vat" class="font-semibold">0.00</span></div>
-                <div class="flex justify-between w-full sm:w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold text-slate-800">{{ __("Grand Total") }} (EGP)</span><span id="t-total" class="font-bold text-primary text-base">0.00</span></div>
+                <div class="flex justify-between w-full sm:w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold text-slate-800">{{ __("Grand Total") }} <bdi>({{ $currency }})</bdi></span><span id="t-total" class="font-bold text-primary text-base">0.00</span></div>
+            </div>
+            <div class="flex items-center justify-end gap-3 mt-3">
+                <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary px-3 py-2">{{ __("Cancel") }}</a>
+                <button type="submit" class="bg-[#6d4c2f] text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-[#5a3d24] transition-colors shadow-sm">
+                    {{ $editing ? __("Save Changes") : __("Create Quotation") }}
+                </button>
             </div>
         </div>
-
-        <div class="flex items-center gap-3">
-            <button type="submit" class="bg-[#6d4c2f] text-white text-sm font-semibold px-6 py-2.5 rounded-lg hover:bg-[#5a3d24] transition-colors shadow-sm">
-                {{ $editing ? __("Save Changes") : __("Create Quotation") }}
-            </button>
-            <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary">{{ __("Cancel") }}</a>
-        </div>
     </form>
+
     @endif
 </div>
 
@@ -144,36 +186,36 @@ function productOptions(selectedId) {
 function addRow(item = {}) {
     const idx = itemsBody.children.length;
     const tr = document.createElement('tr');
-    tr.className = 'border-b border-slate-50 align-top';
+    tr.className = 'item-row border-b border-slate-50 align-top';
     tr.innerHTML = `
-        <td class="py-3 pr-2 row-num text-slate-400 font-semibold">${idx + 1}</td>
-        <td class="py-3 pr-2">
+        <td class="cell-num py-3 pe-2 text-slate-400 font-semibold">${idx + 1}</td>
+        <td class="cell-img py-3 pe-2">
             <div class="w-12 h-12 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden">
                 <img class="item-image max-w-full max-h-full ${item.image ? '' : 'hidden'}" src="${item.image ?? ''}">
                 <span class="material-symbols-outlined text-slate-300 text-xl ${item.image ? 'hidden' : ''}">image</span>
             </div>
         </td>
-        <td class="py-3 pr-2">
+        <td class="cell-product py-3 pe-2">
             <select class="product-select w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-sm">${productOptions(item.product_id ?? '')}</select>
             <input type="hidden" class="product-id" name="items[${idx}][product_id]" value="${item.product_id ?? ''}">
         </td>
-        <td class="py-3 pr-2">
+        <td class="cell-name py-3 pe-2">
             <input type="text" name="items[${idx}][product_name]" required maxlength="255" placeholder="{{ __("Product name") }}"
                 value="${(item.product_name ?? '').replace(/"/g, '&quot;')}"
                 class="item-name w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-sm mb-1.5">
             <textarea name="items[${idx}][specification]" rows="2" maxlength="1000" placeholder="{{ __("Specification (printed under the name)") }}"
                 class="item-spec w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600">${item.specification ?? ''}</textarea>
         </td>
-        <td class="py-3 pr-2">
+        <td class="cell-qty py-3 pe-2">
             <input type="number" name="items[${idx}][quantity]" required min="1" step="1" value="${item.quantity ?? 1}"
                 class="item-qty w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-center">
         </td>
-        <td class="py-3 pr-2">
+        <td class="cell-price py-3 pe-2">
             <input type="number" name="items[${idx}][unit_price]" required min="0" step="0.01" value="${item.unit_price ?? ''}"
-                class="item-price w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-right">
+                class="item-price w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-sm text-end">
         </td>
-        <td class="py-3 pr-2 text-right font-semibold line-total">0.00</td>
-        <td class="py-3 text-center">
+        <td class="cell-total py-3 pe-2 text-end font-semibold line-total">0.00</td>
+        <td class="cell-remove py-3 text-center">
             <button type="button" class="remove-row p-1 text-slate-300 hover:text-red-500"><span class="material-symbols-outlined text-lg">close</span></button>
         </td>`;
     itemsBody.appendChild(tr);
@@ -191,8 +233,7 @@ function wireRow(tr) {
             const priceInput = tr.querySelector('.item-price');
             if (!priceInput.value) priceInput.value = p.price;
             const img = tr.querySelector('.item-image');
-            const placeholder = tr.querySelector('.material-symbols-outlined', tr.children[1]);
-            if (p.image) { img.src = p.image; img.classList.remove('hidden'); tr.children[1].querySelector('span').classList.add('hidden'); }
+            if (p.image && img) { img.src = p.image; img.classList.remove('hidden'); tr.querySelector('.cell-img span')?.classList.add('hidden'); }
         }
         recalc();
     });
@@ -206,7 +247,7 @@ function wireRow(tr) {
 
 function renumber() {
     [...itemsBody.children].forEach((tr, idx) => {
-        tr.querySelector('.row-num').textContent = idx + 1;
+        tr.querySelector('.cell-num').textContent = idx + 1;
         tr.querySelectorAll('[name]').forEach(el => {
             el.name = el.name.replace(/items\[\d+\]/, `items[${idx}]`);
         });
@@ -222,20 +263,53 @@ function recalc() {
         tr.querySelector('.line-total').textContent = fmt(line);
         subtotal += line;
     });
-    const discount = Math.min(parseFloat(document.getElementById('discount').value) || 0, subtotal);
-    const vatRate = parseFloat(document.getElementById('vat_rate').value) || 0;
+    const discount = Math.min(parseFloat(document.getElementById('discount')?.value) || 0, subtotal);
+    const vatRate = parseFloat(document.getElementById('vat_rate')?.value) || 0;
     const taxable = Math.max(subtotal - discount, 0);
     const vat = taxable * vatRate / 100;
+    const total = taxable + vat;
     document.getElementById('t-subtotal').textContent = fmt(subtotal);
     document.getElementById('t-discount').textContent = fmt(discount);
     document.getElementById('t-vat-rate').textContent = vatRate;
     document.getElementById('t-vat').textContent = fmt(vat);
-    document.getElementById('t-total').textContent = fmt(taxable + vat);
+    document.getElementById('t-total').textContent = fmt(total);
 }
 
+document.getElementById('toggle-more')?.addEventListener('click', function () {
+    document.getElementById('more-fields').classList.toggle('hidden');
+});
 document.getElementById('add-item')?.addEventListener('click', () => addRow());
 document.getElementById('discount')?.addEventListener('input', recalc);
 document.getElementById('vat_rate')?.addEventListener('input', recalc);
+
+/* Product search */
+const search = document.getElementById('product-search');
+const results = document.getElementById('product-results');
+if (search) {
+    search.addEventListener('input', function () {
+        const q = this.value.trim().toLowerCase();
+        if (!q) { results.classList.add('hidden'); results.innerHTML = ''; return; }
+        const hits = PRODUCTS.filter(p => (p.name || '').toLowerCase().includes(q) || (p.spec || '').toLowerCase().includes(q) || String(p.sku || '').toLowerCase().includes(q)).slice(0, 8);
+        results.innerHTML = hits.length
+            ? hits.map(p => `<button type="button" class="flex w-full items-center gap-2 px-3 py-2 text-start hover:bg-amber-50 border-b border-slate-50 last:border-0" data-pid="${p.id}">
+                    <span class="flex-1 text-sm text-slate-700">${p.name}</span>
+                    <span class="text-xs text-slate-400" dir="ltr">${fmt(p.price)}</span>
+                </button>`).join('')
+            : `<div class="px-3 py-3 text-xs text-slate-400">{{ __("No products match your search.") }}</div>`;
+        results.classList.remove('hidden');
+    });
+    results.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-pid]');
+        if (!btn) return;
+        const p = PRODUCTS.find(x => String(x.id) === String(btn.dataset.pid));
+        if (p) addRow({ product_id: p.id, product_name: p.name, specification: p.spec || '', quantity: 1, unit_price: p.price, image: p.image });
+        search.value = '';
+        results.classList.add('hidden');
+        itemsBody.lastElementChild?.querySelector('.item-qty')?.focus();
+    });
+    document.addEventListener('click', e => { if (!results.contains(e.target) && e.target !== search) results.classList.add('hidden'); });
+}
+
 if (itemsBody) {
     INITIAL_ITEMS.forEach(item => addRow(item));
 }

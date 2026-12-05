@@ -18,6 +18,7 @@ class SettingController extends Controller
         'elegant' => 'ذهبي أنيق',
         'minimal' => 'بسيط حديث',
         'matrix' => 'تصميم الشركة (غلاف + جدول)',
+        'basic' => 'أساسي - بيانات العميل أعلى الجدول',
     ];
 
     /** The six advantages printed on Mohamed's own quotations. */

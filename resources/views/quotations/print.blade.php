@@ -7,6 +7,7 @@
     $customLogo = \App\Models\Setting::value('company_logo');
 
     $logoSrc = $customLogo ?: ($pdf ? public_path('images/demora-logo.png') : asset('images/demora-logo.png'));
+    $logoOnPhoto = $customLogo ?: ($pdf ? public_path('images/demora-logo-transparent.png') : asset('images/demora-logo-transparent.png'));
     $itemImage = function ($path) use ($pdf) {
         if (!$path) return null;
         if ($pdf) {
@@ -171,7 +172,7 @@
             <table cellpadding="0" cellspacing="0">
                 <tr>
                     <td align="center" style="padding:24px 34px;">
-                        <img src="{{ $logoSrc }}" style="width:250px;" alt="DEMORA Office Furniture">
+                        <img src="{{ $logoOnPhoto }}" style="width:250px;" alt="DEMORA Office Furniture">
                         <div style="font-size:38px;font-weight:800;color:{{ $coverText }};margin-top:12px;">عرض سعر</div>
                         <div style="font-size:19px;letter-spacing:8px;color:{{ $coverSub }};margin-top:6px;">QUOTATION</div>
                         <div style="height:3px;width:130px;background-color:{{ $gold }};margin:12px auto 0 auto;"></div>
@@ -296,6 +297,30 @@
                         <td style="font-weight:700;color:{{ $brownDark }};">صلاحية العرض:</td>
                         <td style="font-weight:800;">{{ $quotation->validity_days }} يوم من تاريخ الإصدار</td>
                     </tr>
+                    @if ($quotation->project_name)
+                    <tr>
+                        <td style="font-weight:700;color:{{ $brownDark }};">المشروع:</td>
+                        <td style="font-weight:800;">{{ $quotation->project_name }}</td>
+                    </tr>
+                    @endif
+                    @if ($quotation->contact_person || $quotation->contact_phone)
+                    <tr>
+                        <td style="font-weight:700;color:{{ $brownDark }};">مسؤول التواصل:</td>
+                        <td style="font-weight:800;">{{ $quotation->contact_person }}@if ($quotation->contact_phone) &nbsp;<span dir="ltr">{{ $quotation->contact_phone }}</span>@endif</td>
+                    </tr>
+                    @endif
+                    @if ($quotation->delivery_lead_time)
+                    <tr>
+                        <td style="font-weight:700;color:{{ $brownDark }};">مدة التوريد:</td>
+                        <td style="font-weight:800;">{{ $quotation->delivery_lead_time }}</td>
+                    </tr>
+                    @endif
+                    @if ($quotation->payment_terms)
+                    <tr>
+                        <td style="font-weight:700;color:{{ $brownDark }};">شروط السداد:</td>
+                        <td style="font-weight:800;">{{ $quotation->payment_terms }}</td>
+                    </tr>
+                    @endif
                 </table>
                 </td></tr>
             </table>

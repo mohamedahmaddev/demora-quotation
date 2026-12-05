@@ -82,7 +82,8 @@ class QuotationExportService
 
         if ($data['design'] === 'matrix') {
             $this->wordCover($phpWord->addSection([
-                'marginLeft' => 300, 'marginRight' => 300, 'marginTop' => 300, 'marginBottom' => 300,
+                'marginLeft' => 0, 'marginRight' => 0, 'marginTop' => 0, 'marginBottom' => 0,
+                'pageSizeW' => 11906, 'pageSizeH' => 16838,
             ]), $data);
         }
 
@@ -125,9 +126,14 @@ class QuotationExportService
             $pages = collect([collect()]);
         }
 
-        $totalSlides = $pages->count() + 1;
+        $cover = $data['design'] === 'matrix';
+        if ($cover) {
+            $this->slideCover($deck->getActiveSlide(), $data);
+        }
+        $hasAdvantages = $cover && $data['advantages']->isNotEmpty();
+        $totalSlides = $pages->count() + 1 + ($hasAdvantages ? 1 : 0);
         foreach ($pages as $pageIndex => $pageItems) {
-            $slide = $pageIndex === 0 ? $deck->getActiveSlide() : $deck->createSlide();
+            $slide = ($pageIndex === 0 && ! $cover) ? $deck->getActiveSlide() : $deck->createSlide();
             $this->slideChrome($slide, $data, $pageIndex + 1, $totalSlides);
             if ($pageIndex === 0) {
                 $this->slideLetterhead($slide, $data);
@@ -140,6 +146,12 @@ class QuotationExportService
         $this->slideTotals($last, $data);
         $this->slideTerms($last, $data);
 
+        if ($hasAdvantages) {
+            $advantages = $deck->createSlide();
+            $this->slideChrome($advantages, $data, $totalSlides, $totalSlides);
+            $this->slideAdvantages($advantages, $data);
+        }
+
         $writer = PresentationIO::createWriter($deck, 'PowerPoint2007');
         $temp = tempnam(sys_get_temp_dir(), 'demora-pptx');
         $writer->save($temp);
@@ -147,6 +159,59 @@ class QuotationExportService
         @unlink($temp);
 
         return [$content, $data['number'].'.pptx'];
+    }
+
+    /** Cover slide for the company design: photo, translucent band, logo, title. */
+    private function slideCover($slide, array $data): void
+    {
+        $photo = public_path('images/quotation-cover.jpg');
+        if (is_file($photo)) {
+            $slide->createDrawingShape()->setPath($photo)->setWidth(960)->setHeight(540)->setOffsetX(0)->setOffsetY(0);
+        }
+
+        // Translucent white band: the same frosted-glass idea as the print cover.
+        $band = $slide->createRichTextShape()->setWidth(420)->setHeight(190)->setOffsetX(270)->setOffsetY(170);
+        $band->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color('B8FFFFFF'));
+
+        $logo = $this->logoFile();
+        if ($logo) {
+            $size = @getimagesize($logo) ?: [0, 0];
+            $height = 50;
+            $width = $size[1] > 0 ? (int) round($size[0] * $height / $size[1]) : 66;
+            $slide->createDrawingShape()
+                ->setPath($logo)
+                ->setHeight($height)
+                ->setWidth($width)
+                ->setOffsetX((960 - $width) / 2)
+                ->setOffsetY(184);
+        }
+
+        $title = $slide->createRichTextShape()->setWidth(420)->setHeight(90)->setOffsetX(270)->setOffsetY(246);
+        $this->line($title, 'عرض سعر', 30, true, self::BROWN, SlideAlignment::HORIZONTAL_CENTER);
+        $this->line($title, 'QUOTATION', 14, false, '8A7A63', SlideAlignment::HORIZONTAL_CENTER);
+
+        $foot = $slide->createRichTextShape()->setWidth(960)->setHeight(44)->setOffsetX(0)->setOffsetY(496);
+        $foot->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
+        $this->line($foot, 'سرعة في التوريد  |  خبرة في التنفيذ', 15, true, 'FFFFFF', SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+    }
+
+    /** The advantages block as its own slide. */
+    private function slideAdvantages($slide, array $data): void
+    {
+        $head = $slide->createRichTextShape()->setWidth(920)->setHeight(40)->setOffsetX(20)->setOffsetY(80);
+        $head->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
+        $this->line($head, 'مميزات التعامل مع شركة ديمورا للأثاث', 16, true, 'FFFFFF', SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+
+        $body = $slide->createRichTextShape()->setWidth(920)->setHeight(300)->setOffsetX(20)->setOffsetY(126);
+        $body->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::CREAM));
+        foreach ($data['advantages'] as $advantage) {
+            $this->line($body, '- '.$advantage, 13, false, '4A3220');
+        }
+
+        if ($data['closing'] !== '') {
+            $closing = $slide->createRichTextShape()->setWidth(920)->setHeight(40)->setOffsetX(20)->setOffsetY(440);
+            $this->line($closing, $data['closing'], 15, true, self::BROWN, SlideAlignment::HORIZONTAL_CENTER);
+        }
     }
 
     /** Brown banner, gold hairline, logo and footer band shared by every slide. */
@@ -214,7 +279,10 @@ class QuotationExportService
         $table->setWidth(array_sum($widths))->setOffsetX(20)->setOffsetY($top);
 
         $header = $table->createRow()->setHeight(34);
-        foreach ([__('الإجمالي'), __('سعر الوحدة'), __('الكمية'), __('اسم المنتج والتفاصيل'), __('صورة المنتج'), __('م')] as $i => $label) {
+        $labels = $data['design'] === 'matrix'
+            ? ['Total price', 'Price per item', 'Quantity', 'Description', 'Picture', 'Item no.']
+            : [__('الإجمالي'), __('سعر الوحدة'), __('الكمية'), __('اسم المنتج والتفاصيل'), __('صورة المنتج'), __('م')];
+        foreach ($labels as $i => $label) {
             $cell = $header->getCell($i);
             $cell->setWidth($widths[$i]);
             $cell->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
@@ -340,6 +408,12 @@ class QuotationExportService
             }
         }
 
+        // On photos and on the cover the white box behind the logo must not show.
+        $transparent = public_path('images/demora-logo-transparent.png');
+        if (is_file($transparent)) {
+            return $transparent;
+        }
+
         $default = public_path('images/demora-logo.png');
 
         return is_file($default) ? $default : null;
@@ -405,25 +479,29 @@ class QuotationExportService
     /** Cover page for the company design: photo, logo, title, band. */
     private function wordCover($section, array $data): void
     {
-        $cover = public_path('images/quotation-cover.jpg');
+        // The cover is one full-page image so Word, PDF and the print page look the same.
+        $page = public_path('images/quotation-cover-page.jpg');
+        if (is_file($page)) {
+            $section->addImage($page, ['width' => 595, 'height' => 842]);
+            $section->addPageBreak();
+
+            return;
+        }
+
+        // Fallback: photograph plus the logo and title stacked underneath.
+        $cover = public_path('images/quotation-cover-frost.jpg');
+        if (! is_file($cover)) {
+            $cover = public_path('images/quotation-cover.jpg');
+        }
         if (is_file($cover)) {
             $section->addImage($cover, ['width' => 540, 'alignment' => Jc::CENTER]);
         }
         $logo = $this->logoFile();
         if ($logo) {
-            $section->addTextBreak(1);
-            $section->addImage($logo, ['height' => 60, 'alignment' => Jc::CENTER]);
+            $section->addImage($logo, ['height' => 64, 'alignment' => Jc::CENTER]);
         }
-        $section->addText('عرض سعر', ['bold' => true, 'size' => 30, 'color' => self::BROWN], ['alignment' => Jc::CENTER, 'spaceBefore' => 240]);
-        $section->addText('QUOTATION', ['size' => 14, 'color' => '8A7A63'], ['alignment' => Jc::CENTER]);
-        $section->addTextBreak(3);
-        $band = $section->addTable(['borderSize' => 0, 'cellMargin' => 90]);
-        $band->addRow();
-        $band->addCell(9000, ['bgColor' => self::BROWN])->addText(
-            'سرعة في التوريد  |  خبرة في التنفيذ',
-            ['bold' => true, 'size' => 12, 'color' => 'FFFFFF'],
-            ['alignment' => Jc::CENTER]
-        );
+        $section->addText('عرض سعر', ['bold' => true, 'size' => 32, 'color' => self::BROWN], ['alignment' => Jc::CENTER, 'spaceBefore' => 200]);
+        $section->addText('QUOTATION', ['size' => 15, 'color' => '8A7A63'], ['alignment' => Jc::CENTER]);
         $section->addPageBreak();
     }
 

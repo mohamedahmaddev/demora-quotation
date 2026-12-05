@@ -84,6 +84,9 @@
         #items-body td:nth-child(7) { grid-column: 1 / -1; text-align: right; font-size: 1rem; color:#4a3220; }
         #items-body td:nth-child(7)::before { content: 'Line total: '; font-weight: 400; color:#8c7a66; font-size:.8rem; }
         #items-body td:nth-child(8) { position: absolute; top: .5rem; right: .5rem; }
+        html[dir="rtl"] #items-body td:nth-child(5)::before { content: 'الكمية'; }
+        html[dir="rtl"] #items-body td:nth-child(6)::before { content: 'سعر الوحدة'; }
+        html[dir="rtl"] #items-body td:nth-child(7)::before { content: 'إجمالي البند: '; }
     }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: #d3c4ac; border-radius: 4px; }
