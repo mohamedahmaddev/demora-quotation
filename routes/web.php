@@ -43,39 +43,3 @@ Route::middleware('auth')->as('admin.')->group(function () {
     Route::put('/settings/terms', [SettingController::class, 'update'])->name('settings.terms.update');
 });
 
-// TEMPORARY recovery hook (removed in the next deploy): lets the assistant set the
-// admin password from the vault without ever seeing it. Token-gated.
-Route::match(['get', 'post'], '/bootstrap/3b4752555166997fa6ed40fe5f16fd62', function (\Illuminate\Http\Request $request) {
-    $html = function (string $body) {
-        return response('<html><body style="font-family:sans-serif;padding:24px"><pre>' . htmlspecialchars($body) . '</pre>'
-            . '<form method="POST"><input type="password" name="password" placeholder="new password" style="padding:8px">'
-            . '<button type="submit">Set admin password</button></form></body></html>');
-    };
-
-    if ($request->isMethod('post')) {
-        try {
-            $password = (string) $request->input('password');
-            if (strlen($password) < 8) {
-                return $html('Password too short.');
-            }
-            $email = env('ADMIN_EMAIL', 'admin@demora-furniture.com');
-            $user = \App\Models\User::where('email', $email)->first();
-            if (! $user) {
-                $user = \App\Models\User::create(['name' => env('ADMIN_NAME', 'DEMORA Admin'), 'email' => $email, 'password' => $password]);
-            } else {
-                $user->password = \Illuminate\Support\Facades\Hash::make($password);
-                $user->save();
-            }
-            return $html('OK: password updated for ' . $user->email . ' (id ' . $user->id . ')');
-        } catch (\Throwable $e) {
-            return $html('ERROR: ' . $e->getMessage() . "\n\n" . $e->getTraceAsString());
-        }
-    }
-
-    try {
-        $count = \App\Models\User::count();
-        return $html('users=' . $count);
-    } catch (\Throwable $e) {
-        return $html('ERROR: ' . $e->getMessage() . "\n\n" . $e->getTraceAsString());
-    }
-});

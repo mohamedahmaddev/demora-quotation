@@ -210,7 +210,7 @@
             <td align="center" style="font-weight:700;">{{ $i + 1 }}</td>
             <td align="center">
                 @if($itemImage($item->image_path))
-                    <img src="{{ $itemImage($item->image_path) }}" style="max-width:95px;max-height:80px;">
+                    <img src="{{ $itemImage($item->image_path) }}" style="max-width:95px;max-height:80px;"@unless($pdf) onerror="this.style.visibility='hidden'"@endunless>
                 @else
                     <span style="color:#b6a68c;">—</span>
                 @endif
