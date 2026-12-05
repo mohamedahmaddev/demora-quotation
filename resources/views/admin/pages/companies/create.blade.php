@@ -149,7 +149,7 @@
                             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Address Line 2 (Optional)') }}</label>
                             <input
                                 class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                placeholder="{{ __('Building 3, Floor 5') }}" type="text" name="address_line_2" value="{{ old('address_line_2', 'Building 3, Floor 5') }}" />
+                                placeholder="{{ __('Building 3, Floor 5') }}" type="text" name="address_line_2" value="{{ old('address_line_2') }}" />
                         </div>
                         <!-- City, State, Zip -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

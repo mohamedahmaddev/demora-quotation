@@ -4,55 +4,51 @@
             <div class="flex flex-col gap-4 pb-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <a class="font-body-md text-body-md hover:text-primary transition-colors flex items-center gap-1" href="http://localhost/products">
-                        <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>Back to Catalog
-                    </a>
+                        <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>رجوع للكتالوج</a>
                     <div class="mt-3 flex flex-wrap items-center gap-4">
                         <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">مكتب مدير تنفيذي</h2>
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Active</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
-                    <a href="http://localhost/products/1" class="px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">Cancel</a>
-                    <button form="product-edit-form" type="submit" class="px-6 py-2 font-label-md text-label-md bg-primary-container text-on-primary rounded-DEFAULT hover:opacity-90 transition-opacity flex items-center gap-2"><span class="material-symbols-outlined" style="font-size: 18px;">save</span>Update Product</button>
+                    <a href="http://localhost/products/1" class="px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">إلغاء</a>
+                    <button form="product-edit-form" type="submit" class="px-6 py-2 font-label-md text-label-md bg-primary-container text-on-primary rounded-DEFAULT hover:opacity-90 transition-opacity flex items-center gap-2"><span class="material-symbols-outlined" style="font-size: 18px;">save</span>حفظ التعديلات</button>
                 </div>
             </div>
             <!-- Form Layout Grid -->
             <form id="product-delete-form" method="POST" action="http://localhost/products/1" class="hidden" onsubmit="return confirm('Delete this product?')">
-                <input type="hidden" name="_token" value="L1FUegcgWleWpxc0BFVfoapPTaNw3EhimMAoGH42" autocomplete="off">                <input type="hidden" name="_method" value="DELETE">            </form>
+                <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">                <input type="hidden" name="_method" value="DELETE">            </form>
             <form id="product-edit-form" method="POST" action="http://localhost/products/1" enctype="multipart/form-data" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter pb-gutter">
-                <input type="hidden" name="_token" value="L1FUegcgWleWpxc0BFVfoapPTaNw3EhimMAoGH42" autocomplete="off">                <input type="hidden" name="_method" value="PUT">                                <!-- Left Column (Main Info - 8 cols) -->
+                <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">                <input type="hidden" name="_method" value="PUT">                                <!-- Left Column (Main Info - 8 cols) -->
                 <div class="lg:col-span-8 flex flex-col gap-stack-lg">
                     <!-- Basic Information Card -->
                     <div
                         class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                         <h3
-                            class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">
-                            Basic Information</h3>
+                            class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">البيانات الأساسية</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
                             <div class="md:col-span-2">
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Product
-                                    Name</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">اسم المنتج</label>
                                 <input name="name" required maxlength="255"
                                     class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
                                     type="text" value="مكتب مدير تنفيذي" />
                             </div>
                             <div>
                                 <label
-                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">SKU</label>
+                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">الكود</label>
                                 <input name="sku" required maxlength="100"
                                     class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
                                     type="text" value="DEM-DESK-001" />
                             </div>
                             <div>
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Brand /
-                                    Manufacturer</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">العلامة / المُصنّع</label>
                                 <input name="brand" maxlength="255"
                                     class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
                                     type="text" value="" />
                             </div>
                             <div class="md:col-span-2">
                                 <label
-                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Description</label>
+                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">الوصف</label>
                                 <textarea name="description" maxlength="5000"
                                     class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all resize-y"
                                     rows="4">خشب MDF عالي الجودة
@@ -60,16 +56,16 @@
 مقاسات: 180 × 80 سم
 وحدة أدراج جانبية وحواف PVC</textarea>
                             </div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">UPC / Barcode</label><input name="upc" maxlength="50" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Category</label><select name="category_id" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"><option value="">Uncategorized</option><option value="1" >كراسي مكتبية</option><option value="6" >— كراسي مديرين</option><option value="7" >— كراسي موظفين</option><option value="8" >— كراسي انتظار</option><option value="2" >مكاتب عمل</option><option value="9" selected>— مكاتب تنفيذية</option><option value="10" >— مكاتب موظفين</option><option value="3" >طاولات اجتماعات</option><option value="11" >— طاولات مجالس إدارة</option><option value="4" >استقبال</option><option value="12" >— أطقم استقبال</option><option value="5" >وحدات تخزين</option><option value="13" >— وحدات أرشفة</option></select></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Supplier</label><input name="supplier" maxlength="255" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Lead Time</label><input name="lead_time" maxlength="100" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Material</label><input name="material" maxlength="255" value="خشب MDF عالي الجودة" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Color / Finish</label><input name="finish" maxlength="255" value="سطح ملامين عالي التحمل" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Width (in)</label><input name="width" type="number" min="0" step="0.01" value="180.00" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Height (in)</label><input name="height" type="number" min="0" step="0.01" value="76.00" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Depth (in)</label><input name="depth" type="number" min="0" step="0.01" value="80.00" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div class="md:col-span-2"><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Internal Notes</label><textarea name="internal_notes" maxlength="5000" rows="3" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></textarea></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">الباركود</label><input name="upc" maxlength="50" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">القسم</label><select name="category_id" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"><option value="">بدون تصنيف</option><option value="1" >كراسي مكتبية</option><option value="6" >— كراسي مديرين</option><option value="7" >— كراسي موظفين</option><option value="8" >— كراسي انتظار</option><option value="2" >مكاتب عمل</option><option value="9" selected>— مكاتب تنفيذية</option><option value="10" >— مكاتب موظفين</option><option value="3" >طاولات اجتماعات</option><option value="11" >— طاولات مجالس إدارة</option><option value="4" >استقبال</option><option value="12" >— أطقم استقبال</option><option value="5" >وحدات تخزين</option><option value="13" >— وحدات أرشفة</option></select></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">المورد</label><input name="supplier" maxlength="255" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">مدة التوريد</label><input name="lead_time" maxlength="100" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">الخامة</label><input name="material" maxlength="255" value="خشب MDF عالي الجودة" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">اللون / التشطيب</label><input name="finish" maxlength="255" value="سطح ملامين عالي التحمل" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">العرض (بوصة)</label><input name="width" type="number" min="0" step="0.01" value="180.00" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">الارتفاع (بوصة)</label><input name="height" type="number" min="0" step="0.01" value="76.00" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">العمق (بوصة)</label><input name="depth" type="number" min="0" step="0.01" value="80.00" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
+                            <div class="md:col-span-2"><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">ملاحظات داخلية</label><textarea name="internal_notes" maxlength="5000" rows="3" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></textarea></div>
                         </div>
                     </div>
                     <!-- Media / Images Card -->
@@ -77,7 +73,7 @@
                         class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                         <div
                             class="flex items-center justify-between mb-stack-lg pb-stack-sm border-b border-outline-variant/50">
-                            <h3 class="font-title-lg text-title-lg text-on-surface">Product Media</h3>
+                            <h3 class="font-title-lg text-title-lg text-on-surface">صور المنتج</h3>
                             <span class="font-body-md text-body-md text-on-surface-variant">0 Images</span>
                         </div>
                         <!-- Existing Media Grid -->
@@ -85,16 +81,16 @@
                             <button type="button" data-image-picker="primary" class="relative group rounded-DEFAULT border border-outline-variant overflow-hidden aspect-square cursor-pointer">
                                                                     <img id="product-primary-preview" class="h-full w-full object-cover" alt="مكتب مدير تنفيذي" src="http://localhost/storage/products/executive-desk.jpg" />
                                     <div id="product-primary-empty" class="hidden"></div>
-                                                                <span class="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-center text-[10px] font-semibold text-white">Change primary</span>
+                                                                <span class="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-center text-[10px] font-semibold text-white">اجعلها رئيسية</span>
                             </button>
                                                         <button type="button" data-image-picker="gallery" class="rounded-DEFAULT border-2 border-dashed border-outline-variant bg-surface-container-low flex min-h-24 flex-col items-center justify-center p-3 text-center text-outline hover:border-primary hover:text-primary">
-                                <span class="material-symbols-outlined">add_photo_alternate</span><span class="text-[10px] font-label-md uppercase">Add Images</span>
+                                <span class="material-symbols-outlined">add_photo_alternate</span><span class="text-[10px] font-label-md uppercase">إضافة صور</span>
                             </button>
                         </div>
                         <div id="product-gallery-preview" class="grid grid-cols-2 md:grid-cols-4 gap-stack-md mb-stack-md"></div>
                         <input id="product-primary-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
                         <input id="product-gallery-images" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp" class="hidden" />
-                                                                        <p class="text-xs text-on-surface-variant">Click the cover or add-image tile to choose files. JPG, PNG, WEBP; maximum 5 MB each.</p>
+                                                                        <p class="text-xs text-on-surface-variant">اضغط على الغلاف أو مربع الإضافة لاختيار الصور. JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت للصورة.</p>
                     </div>
                 </div>
                 <!-- Right Column (Pricing & Organization - 4 cols) -->
@@ -103,8 +99,7 @@
                     <div
                         class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                         <h3
-                            class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">
-                            Pricing &amp; Inventory</h3>
+                            class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">الأسعار والمخزون</h3>
                         <div class="space-y-stack-md">
                             <div>
                                 <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Base Price (EGP)</label>
@@ -115,10 +110,10 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Currency</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">العملة</label>
                                 <select name="currency" required class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md">
-                                    <option value="EGP" selected>EGP · Egyptian Pound</option>
-                                    <option value="USD" >USD · US Dollar</option>
+                                    <option value="EGP" selected>ج.م · الجنيه المصري</option>
+                                    <option value="USD" >دولار أمريكي</option>
                                 </select>
                             </div>
                             <div>
@@ -126,18 +121,16 @@
                                 <input name="cost" min="0" step="0.01" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md" type="number" />
                             </div>
                             <div>
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Tax
-                                    Rate</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">نسبة الضريبة</label>
                                 <input name="tax_rate" required min="0" max="100" step="0.01" value="14.00" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md" type="number" />
                             </div>
                             <div class="pt-stack-sm">
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Stock
-                                    Level</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">المخزون</label>
                                 <div class="flex items-center gap-2">
                                     <input name="stock_quantity" required min="0" step="1"
                                         class="w-24 bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
                                         type="number" value="8" />
-                                    <span class="font-body-md text-body-md text-on-surface-variant">units available</span>
+                                    <span class="font-body-md text-body-md text-on-surface-variant">وحدة متاحة</span>
                                 </div>
                             </div>
                         </div>
@@ -146,31 +139,30 @@
                     <div
                         class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-lg shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                         <h3
-                            class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">
-                            Organization</h3>
+                            class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">التنظيم</h3>
                         <div class="space-y-stack-md">
                             <div>
                                 <label
-                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Status</label>
+                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">الحالة</label>
                                 <input type="hidden" name="is_active" value="0" />
                                 <select name="is_active" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface">
-                                    <option value="1" selected>Active (Published)</option>
-                                    <option value="0" >Inactive</option>
+                                    <option value="1" selected>نشط (منشور)</option>
+                                    <option value="0" >موقوف</option>
                                 </select>
                             </div>
                             <div>
                                 <label
-                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Category</label>
-                                <select name="category_id" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md"><option value="">Uncategorized</option><option value="1" >كراسي مكتبية</option><option value="6" >كراسي مديرين</option><option value="7" >كراسي موظفين</option><option value="8" >كراسي انتظار</option><option value="2" >مكاتب عمل</option><option value="9" selected>مكاتب تنفيذية</option><option value="10" >مكاتب موظفين</option><option value="3" >طاولات اجتماعات</option><option value="11" >طاولات مجالس إدارة</option><option value="4" >استقبال</option><option value="12" >أطقم استقبال</option><option value="5" >وحدات تخزين</option><option value="13" >وحدات أرشفة</option></select>
+                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">القسم</label>
+                                <select name="category_id" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md"><option value="">بدون تصنيف</option><option value="1" >كراسي مكتبية</option><option value="6" >كراسي مديرين</option><option value="7" >كراسي موظفين</option><option value="8" >كراسي انتظار</option><option value="2" >مكاتب عمل</option><option value="9" selected>مكاتب تنفيذية</option><option value="10" >مكاتب موظفين</option><option value="3" >طاولات اجتماعات</option><option value="11" >طاولات مجالس إدارة</option><option value="4" >استقبال</option><option value="12" >أطقم استقبال</option><option value="5" >وحدات تخزين</option><option value="13" >وحدات أرشفة</option></select>
                             </div>
                             <div>
                                 <label
-                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Tags</label>
+                                    class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">الوسوم</label>
                                 <div class="flex flex-wrap gap-2 mb-2">
                                                                     </div>
                                 <input
                                     class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
-                                    name="tags" value="" placeholder="Comma-separated tags" type="text" />
+                                    name="tags" value="" placeholder="وسوم مفصولة بفاصلة" type="text" />
                             </div>
                         </div>
                     </div>
@@ -249,9 +241,7 @@
                             class="w-full flex justify-center items-center gap-2 px-4 py-2.5 font-label-md text-label-md text-error bg-error/5 hover:bg-error/10 border border-error/20 rounded-DEFAULT transition-colors group"
                             >
                             <span class="material-symbols-outlined group-hover:scale-110 transition-transform"
-                                style="font-size: 18px;">delete_forever</span>
-                            Delete Product
-                        </button>
+                                style="font-size: 18px;">delete_forever</span>حذف المنتج</button>
                     </div>
                 </div>
             </form>
@@ -572,7 +562,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="L1FUegcgWleWpxc0BFVfoapPTaNw3EhimMAoGH42" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>

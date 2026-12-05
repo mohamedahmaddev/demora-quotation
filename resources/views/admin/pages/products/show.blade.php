@@ -30,21 +30,21 @@
                     </tbody>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-label-md text-label-md uppercase text-outline">UPC:</span>
+                    <span class="font-label-md text-label-md uppercase text-outline">{{ __('UPC:') }}</span>
                     <span class="font-medium text-on-surface">{{ $product->upc ?: 'Not provided' }}</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-label-md text-label-md uppercase text-outline">Category:</span>
+                    <span class="font-label-md text-label-md uppercase text-outline">{{ __('Category:') }}</span>
                     <span class="font-medium text-on-surface">{{ $product->category_name ?: 'Not categorized' }}</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <span class="font-label-md text-label-md uppercase text-outline">Supplier:</span>
+                    <span class="font-label-md text-label-md uppercase text-outline">{{ __('Supplier:') }}</span>
                     <span
                         class="font-medium text-primary">{{ $product->supplier ?: ($product->brand ?: 'Not provided') }}</span>
                 </div>
                 @if ($product->brand)
                     <div class="flex items-center gap-1.5"><span
-                            class="font-label-md text-label-md uppercase text-outline">Brand:</span><span
+                            class="font-label-md text-label-md uppercase text-outline">{{ __('Brand:') }}</span><span
                             class="font-medium text-on-surface">{{ $product->brand }}</span></div>
                 @endif
                 <div class="flex items-center gap-1.5">
@@ -59,8 +59,7 @@
                 SJ
             </div>
             <div class="text-left">
-                <p class="font-label-md text-label-md text-outline uppercase tracking-wider">Catalog
-                    Entry</p>
+                <p class="font-label-md text-label-md text-outline uppercase tracking-wider">{{ __('Catalog Entry') }}</p>
                 <p class="font-body-md text-body-md text-on-surface font-medium">Added
                     {{ $product->created_at->format('M j, Y') }}</p>
             </div>
@@ -76,7 +75,7 @@
                 <div class="flex items-center justify-between pb-2">
                     <div class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary text-[22px]">photo_library</span>
-                        <h2 class="font-title-lg text-title-lg text-on-surface">Media &amp; CAD Assets</h2>
+                        <h2 class="font-title-lg text-title-lg text-on-surface">{{ __('Media & CAD Assets') }}</h2>
                     </div>
                     <span
                         class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">{{ $product->images->count() }}
@@ -116,27 +115,23 @@
                             @endif
                         </div>
                     @empty
-                        <p class="col-span-full text-sm text-on-surface-variant">No additional product images.</p>
+                        <p class="col-span-full text-sm text-on-surface-variant">{{ __('No additional product images.') }}</p>
                     @endforelse
                 </div>
                 <div
-                    class="rounded-lg border border-dashed border-outline-variant bg-surface-container-low p-4 text-sm text-on-surface-variant">
-                    Technical files are not attached to this product.
-                </div>
+                    class="rounded-lg border border-dashed border-outline-variant bg-surface-container-low p-4 text-sm text-on-surface-variant">{{ __('Technical files are not attached to this product.') }}</div>
             </div>
             <!-- CORE PRODUCT OVERVIEW & SPECIFICATIONS -->
             <div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 lg:p-7 space-y-6">
                 <div>
-                    <h2 class="font-title-lg text-title-lg text-on-surface pb-3">Product Architectural
-                        Overview</h2>
+                    <h2 class="font-title-lg text-title-lg text-on-surface pb-3">{{ __('Product Architectural Overview') }}</h2>
                     <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
                         {{ $product->description ?: 'No product description has been added.' }}</p>
                 </div>
                 <!-- Technical Specs Table -->
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <h3 class="font-label-md text-label-md uppercase tracking-wider text-outline">
-                            Architectural &amp; Engineering Specifications</h3>
+                        <h3 class="font-label-md text-label-md uppercase tracking-wider text-outline">{{ __('Architectural & Engineering Specifications') }}</h3>
                         <span class="text-tertiary font-label-md text-label-md flex items-center gap-1 font-semibold"><span
                                 class="material-symbols-outlined text-[16px]">verified</span>{{ $product->category_name ?: 'Product Specifications' }}</span>
                     </div>
@@ -144,18 +139,17 @@
                         <table class="w-full text-left font-body-md text-body-md">
                             <tbody class="divide-y-0">
                                 <tr class="bg-surface-container-low">
-                                    <td class="py-3 px-4 font-semibold text-on-surface w-1/3">Material</td>
+                                    <td class="py-3 px-4 font-semibold text-on-surface w-1/3">{{ __('Material') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
                                         {{ $product->material ?: 'Not specified' }}</td>
                                 </tr>
                                 <tr class="bg-surface-container-lowest">
-                                    <td class="py-3 px-4 font-semibold text-on-surface">Color / Finish</td>
+                                    <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Color / Finish') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">{{ $product->finish ?: 'Not specified' }}
                                     </td>
                                 </tr>
                                 <tr class="bg-surface-container-low">
-                                    <td class="py-3 px-4 font-semibold text-on-surface">Overall Dimensions
-                                    </td>
+                                    <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Overall Dimensions') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
                                         {{ $product->width ? number_format((float) $product->width, 2) . ' in W' : '—' }} ×
                                         {{ $product->height ? number_format((float) $product->height, 2) . ' in H' : '—' }}
@@ -169,24 +163,22 @@
                                 </tr>
                                 @endforeach
                                 <tr class="bg-surface-container-lowest">
-                                    <td class="py-3 px-4 font-semibold text-on-surface">Available Stock</td>
+                                    <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Available Stock') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
                                         {{ number_format($product->stock_quantity) }} units</td>
                                 </tr>
                                 <tr class="bg-surface-container-low">
-                                    <td class="py-3 px-4 font-semibold text-on-surface">Kinematic Tilt
-                                        Range</td>
+                                    <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Kinematic Tilt Range') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
                                         {{ $product->lead_time ?: 'Not specified' }}</td>
                                 </tr>
                                 <tr class="bg-surface-container-lowest">
-                                    <td class="py-3 px-4 font-semibold text-on-surface">Supplier</td>
+                                    <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Supplier') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
                                         {{ $product->supplier ?: 'Not specified' }}</td>
                                 </tr>
                                 <tr class="bg-surface-container-low">
-                                    <td class="py-3 px-4 font-semibold text-on-surface">Environmental
-                                        Standards</td>
+                                    <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Environmental Standards') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">UPC:
                                         {{ $product->upc ?: 'Not provided' }}</td>
                                 </tr>
@@ -198,7 +190,7 @@
             @if ($product->internal_notes)
                 <section class="rounded-lg border border-amber-200 bg-amber-50 p-5">
                     <div class="flex items-center gap-2"><span class="material-symbols-outlined text-amber-800">lock</span>
-                        <h2 class="font-semibold text-amber-950">Internal Notes</h2>
+                        <h2 class="font-semibold text-amber-950">{{ __('Internal Notes') }}</h2>
                     </div>
                     <p class="mt-3 whitespace-pre-line text-sm leading-6 text-amber-950">{{ $product->internal_notes }}</p>
                 </section>
@@ -207,29 +199,25 @@
             <div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 lg:p-7 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <h2 class="font-title-lg text-title-lg text-on-surface">SKU Breakdown &amp; Catalog
-                            Variants</h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant">Available frame
-                            combinations and sizing matrix</p>
+                        <h2 class="font-title-lg text-title-lg text-on-surface">{{ __('SKU Breakdown & Catalog Variants') }}</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant">{{ __('Available frame combinations and sizing matrix') }}</p>
                     </div>
                     <button
                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-primary font-label-md text-label-md transition-colors"
                         type="button">
-                        <span class="material-symbols-outlined text-[16px]">tune</span>
-                        Manage Matrix
-                    </button>
+                        <span class="material-symbols-outlined text-[16px]">tune</span>{{ __('Manage Matrix') }}</button>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left font-body-md text-body-md">
                         <thead>
                             <tr
                                 class="bg-surface-container text-on-surface font-label-md text-label-md uppercase tracking-wider">
-                                <th class="py-3 px-4">Variant SKU</th>
-                                <th class="py-3 px-4">Size</th>
-                                <th class="py-3 px-4">Frame / Mesh Finish</th>
-                                <th class="py-3 px-4">Castor Type</th>
-                                <th class="py-3 px-4">Available</th>
-                                <th class="py-3 px-4 text-right">MSRP</th>
+                                <th class="py-3 px-4">{{ __('Variant SKU') }}</th>
+                                <th class="py-3 px-4">{{ __('Size') }}</th>
+                                <th class="py-3 px-4">{{ __('Frame / Mesh Finish') }}</th>
+                                <th class="py-3 px-4">{{ __('Castor Type') }}</th>
+                                <th class="py-3 px-4">{{ __('Available') }}</th>
+                                <th class="py-3 px-4 text-right">{{ __('MSRP') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y-0">
@@ -260,15 +248,14 @@
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary text-[22px]">payments</span>
-                        <h3 class="font-title-lg text-title-lg text-on-surface">Commercial Pricing</h3>
+                        <h3 class="font-title-lg text-title-lg text-on-surface">{{ __('Commercial Pricing') }}</h3>
                     </div>
                     <span
-                        class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-md text-[11px] font-bold">USD</span>
+                        class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-md text-[11px] font-bold">{{ __('USD') }}</span>
                 </div>
                 <div class="p-4 rounded-xl bg-surface-container-low space-y-3">
                     <div class="flex items-baseline justify-between">
-                        <span class="font-label-md text-label-md uppercase text-outline">List MSRP
-                            (Single)</span>
+                        <span class="font-label-md text-label-md uppercase text-outline">{{ __('List MSRP (Single)') }}</span>
                         <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ $product->currency }}
                             {{ number_format((float) $product->price, 2) }}</span>
                     </div>
@@ -276,12 +263,11 @@
                 <div class="p-4 rounded-xl bg-secondary-fixed/40 space-y-2">
                     @if ($product->cost !== null)
                         <div class="flex items-center justify-between text-xs"><span
-                                class="font-label-md text-label-md uppercase text-on-secondary-fixed-variant">Unit
-                                Cost</span><span class="font-bold text-on-secondary-fixed">{{ $product->currency }}
+                                class="font-label-md text-label-md uppercase text-on-secondary-fixed-variant">{{ __('Unit Cost') }}</span><span class="font-bold text-on-secondary-fixed">{{ $product->currency }}
                                 {{ number_format((float) $product->cost, 2) }}</span></div>
                         @if ($marginPercent !== null)
                             <div class="flex items-center justify-between text-xs"><span
-                                    class="text-on-secondary-fixed-variant">Gross Margin</span><span
+                                    class="text-on-secondary-fixed-variant">{{ __('Gross Margin') }}</span><span
                                     class="font-bold text-tertiary">{{ number_format($marginPercent, 1) }}%
                                     ({{ $product->currency }}
                                     {{ number_format((float) $product->price - (float) $product->cost, 2) }})</span></div>
@@ -291,8 +277,7 @@
                             </div>
                         @endif
                     @else
-                        <p class="text-xs text-on-secondary-fixed-variant">Add an internal cost to calculate gross margin.
-                        </p>
+                        <p class="text-xs text-on-secondary-fixed-variant">{{ __('Add an internal cost to calculate gross margin.') }}</p>
                     @endif
                 </div>
             </div>
@@ -301,8 +286,7 @@
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary text-[22px]">warehouse</span>
-                        <h3 class="font-title-lg text-title-lg text-on-surface">Inventory &amp; Fulfillment
-                        </h3>
+                        <h3 class="font-title-lg text-title-lg text-on-surface">{{ __('Inventory & Fulfillment') }}</h3>
                     </div>
                     <span
                         class="px-2.5 py-0.5 rounded-full font-label-md text-label-md font-semibold {{ $product->stock_quantity > 0 ? 'bg-tertiary-fixed text-on-tertiary-fixed' : 'bg-error-container text-error' }}">{{ $product->stock_quantity > 0 ? 'In Stock' : 'Out of Stock' }}</span>
@@ -311,31 +295,26 @@
                     <div>
                         <span
                             class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ number_format($product->stock_quantity) }}</span>
-                        <span class="text-outline text-xs block font-label-md uppercase">Total Physical
-                            Stock</span>
+                        <span class="text-outline text-xs block font-label-md uppercase">{{ __('Total Physical Stock') }}</span>
                     </div>
                     <div class="text-right"><span
-                            class="font-body-md text-body-md font-semibold text-on-surface">SKU</span><span
+                            class="font-body-md text-body-md font-semibold text-on-surface">{{ __('SKU') }}</span><span
                             class="text-outline text-xs block">{{ $product->sku }}</span></div>
                 </div>
                 <div
-                    class="rounded-lg border border-dashed border-outline-variant bg-surface-container-low p-4 text-sm text-on-surface-variant">
-                    Stock is tracked as a product total. Warehouse locations are not configured.
-                </div>
+                    class="rounded-lg border border-dashed border-outline-variant bg-surface-container-low p-4 text-sm text-on-surface-variant">{{ __('Stock is tracked as a product total. Warehouse locations are not configured.') }}</div>
             </div>
             <!-- QUOTATION & SALES PIPELINE SNAPSHOT -->
             <div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 space-y-5">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary text-[22px]">request_quote</span>
-                        <h3 class="font-title-lg text-title-lg text-on-surface">Quotation Pipeline</h3>
+                        <h3 class="font-title-lg text-title-lg text-on-surface">{{ __('Quotation Pipeline') }}</h3>
                     </div>
-                    <span class="text-xs text-on-surface-variant">Not connected</span>
+                    <span class="text-xs text-on-surface-variant">{{ __('Not connected') }}</span>
                 </div>
                 <div
-                    class="rounded-xl border border-dashed border-outline-variant bg-surface-container-low p-4 text-sm text-on-surface-variant">
-                    Product quotations will appear here when quotation management is connected.
-                </div>
+                    class="rounded-xl border border-dashed border-outline-variant bg-surface-container-low p-4 text-sm text-on-surface-variant">{{ __('Product quotations will appear here when quotation management is connected.') }}</div>
             </div>
         </div>
     </div>

@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="L1FUegcgWleWpxc0BFVfoapPTaNw3EhimMAoGH42" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -344,15 +344,15 @@
 
             <div class="p-6 md:p-10 max-w-[900px] mx-auto w-full flex flex-col gap-8 flex-grow">
         <div class="border-b border-outline-variant pb-6">
-            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2 tracking-tight">Create Category</h2>
-            <p class="font-body-md text-body-md text-on-surface-variant">Add a new category to the product catalog.</p>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2 tracking-tight">إضافة تصنيف</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">إضافة تصنيف جديد إلى كتالوج المنتجات.</p>
         </div>
 
         
         <form method="POST" action="http://localhost/categories" enctype="multipart/form-data" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
-            <input type="hidden" name="_token" value="L1FUegcgWleWpxc0BFVfoapPTaNw3EhimMAoGH42" autocomplete="off">            <div>
-                <label for="name" class="font-label-md text-label-md text-on-surface-variant block mb-1">Name <span class="text-error">*</span></label>
-                <input id="name" name="name" required maxlength="255" value="" placeholder="e.g. Office Desks" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">            <div>
+                <label for="name" class="font-label-md text-label-md text-on-surface-variant block mb-1">الاسم<span class="text-error">*</span></label>
+                <input id="name" name="name" required maxlength="255" value="" placeholder="مثال: مكاتب" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
             </div>
             <div>
                 <label for="parent_id" class="font-label-md text-label-md text-on-surface-variant block mb-1">القسم الأعلى</label>
@@ -376,7 +376,7 @@
             </div>
             <div>
                 <label for="name_en" class="font-label-md text-label-md text-on-surface-variant block mb-1">الاسم بالإنجليزية</label>
-                <input id="name_en" name="name_en" maxlength="255" value="" dir="ltr" placeholder="Office desks" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
+                <input id="name_en" name="name_en" maxlength="255" value="" dir="ltr" placeholder="مكاتب" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
             </div>
             <div>
                 <label for="sort_order" class="font-label-md text-label-md text-on-surface-variant block mb-1">الترتيب</label>
@@ -384,21 +384,21 @@
                 <p class="text-xs text-on-surface-variant mt-1">الأرقام الأصغر تظهر أولاً.</p>
             </div>
             <div>
-                <label for="description" class="font-label-md text-label-md text-on-surface-variant block mb-1">Description</label>
-                <textarea id="description" name="description" rows="3" placeholder="Optional description" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                <label for="description" class="font-label-md text-label-md text-on-surface-variant block mb-1">الوصف</label>
+                <textarea id="description" name="description" rows="3" placeholder="وصف اختياري" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
             </div>
             <div>
-                <label for="image" class="font-label-md text-label-md text-on-surface-variant block mb-1">Image</label>
+                <label for="image" class="font-label-md text-label-md text-on-surface-variant block mb-1">الصورة</label>
                 <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface file:mr-3 file:rounded file:border-0 file:bg-primary-container file:px-3 file:py-1 file:text-on-primary file:text-sm" />
-                <p class="text-xs text-on-surface-variant mt-1">JPG, PNG or WebP, up to 2 MB. Optional.</p>
+                <p class="text-xs text-on-surface-variant mt-1">JPG أو PNG أو WebP، بحد أقصى 2 ميجابايت. اختياري.</p>
             </div>
             <label class="inline-flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" name="status" value="1" checked class="rounded border-outline-variant text-primary focus:ring-primary" />
-                <span class="font-body-md text-on-surface">Active (visible in catalog)</span>
+                <span class="font-body-md text-on-surface">نشط (يظهر في الكتالوج)</span>
             </label>
             <div class="flex items-center gap-3 pt-2 border-t border-outline-variant">
-                <button type="submit" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-5 py-2.5 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">check</span>Create Category</button>
-                <a href="http://localhost/categories" class="text-sm text-on-surface-variant hover:text-primary">Cancel</a>
+                <button type="submit" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-5 py-2.5 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">check</span>إضافة تصنيف</button>
+                <a href="http://localhost/categories" class="text-sm text-on-surface-variant hover:text-primary">إلغاء</a>
             </div>
         </form>
     </div>
