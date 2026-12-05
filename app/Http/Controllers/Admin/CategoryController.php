@@ -28,7 +28,9 @@ class CategoryController extends Controller
 
     public function create(): View
     {
-        return view('admin.pages.categories.create');
+        $parents = $this->categoryService->parentOptions();
+
+        return view('admin.pages.categories.create', compact('parents'));
     }
 
     /**
@@ -55,7 +57,9 @@ class CategoryController extends Controller
 
     public function edit(Category $category): View
     {
-        return view('admin.pages.categories.edit', compact('category'));
+        $parents = $this->categoryService->parentOptions($category);
+
+        return view('admin.pages.categories.edit', compact('category', 'parents'));
     }
 
     /**

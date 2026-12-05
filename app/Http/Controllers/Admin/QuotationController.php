@@ -169,20 +169,57 @@ class QuotationController extends Controller
         $companies = Company::orderBy('name')->get(['id', 'name']);
 
         $productsPayload = Product::with('images')
+            ->where('is_active', true)
             ->orderBy('name')
             ->get()
             ->map(fn (Product $p) => [
                 'id' => $p->id,
                 'name' => $p->name,
                 'sku' => $p->sku,
+                'category_id' => $p->category_id,
+                'category' => $p->category_name,
                 'price' => (float) $p->price,
                 'image' => $p->image_path
                     ? asset('storage/'.$p->image_path)
                     : ($p->images->first() ? asset('storage/'.$p->images->first()->path) : null),
-                'spec' => Str::limit((string) $p->description, 400),
+                'spec' => trim(Str::limit((string) $p->description, 400).($p->attribute_rows
+                    ? "\n".collect($p->attribute_rows)->map(fn ($row) => $row['label'].': '.$row['value'])->implode("\n")
+                    : '')),
             ])
             ->values();
 
-        return compact('companies', 'productsPayload');
+        // Catalogue for the side panel: categories in tree order, each with its products.
+        $categoryTree = app(\App\Services\CategoryService::class)->tree();
+
+        // A parent category carries the products of everything under it.
+        $descendantIds = function ($category) use ($categoryTree, &$descendantIds) {
+            $ids = [$category->id];
+            foreach ($categoryTree as $candidate) {
+                if (in_array($candidate->parent_id, $ids, true)) {
+                    $ids = array_merge($ids, $descendantIds($candidate));
+                }
+            }
+
+            return $ids;
+        };
+
+        $catalog = $categoryTree
+            ->map(fn ($category) => [
+                'id' => $category->id,
+                'name' => $category->name,
+                'name_en' => $category->name_en,
+                'depth' => $category->depth ?? 0,
+                'products' => $productsPayload
+                    ->whereIn('category_id', $descendantIds($category))
+                    ->map(fn ($p) => ['id' => $p['id'], 'name' => $p['name'], 'price' => $p['price'], 'image' => $p['image']])
+                    ->values(),
+            ])
+            ->values();
+
+        $uncategorised = $productsPayload->whereNull('category_id')
+            ->map(fn ($p) => ['id' => $p['id'], 'name' => $p['name'], 'price' => $p['price'], 'image' => $p['image']])
+            ->values();
+
+        return compact('companies', 'productsPayload', 'catalog', 'uncategorised');
     }
 }

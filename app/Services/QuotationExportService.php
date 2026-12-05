@@ -445,7 +445,9 @@ class QuotationExportService
         if ((float) $quotation->discount > 0) {
             $totals[__('خصم')] = (float) $quotation->discount;
         }
-        $totals[__('ضريبة القيمة المضافة').' ('.rtrim(rtrim(number_format((float) $quotation->vat_rate, 2), '0'), '.').'%)'] = (float) $quotation->vat_amount;
+        if ((float) $quotation->vat_rate > 0) {
+            $totals[__('ضريبة القيمة المضافة').' ('.rtrim(rtrim(number_format((float) $quotation->vat_rate, 2), '0'), '.').'%)'] = (float) $quotation->vat_amount;
+        }
         $totals[__('الإجمالي النهائي')] = (float) $quotation->total;
 
         return [

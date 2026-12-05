@@ -385,10 +385,12 @@
                     <td class="totals-label">خصم خاص</td>
                     <td class="totals-value" style="background-color:#8a6a45;">{{ $fmt($quotation->discount) }}</td>
                 </tr>
+                @if((float) $quotation->vat_rate > 0)
                 <tr>
                     <td class="totals-label">ضريبة القيمة المضافة ({{ $fmt($quotation->vat_rate) }}%)</td>
                     <td class="totals-value" style="background-color:#8a6a45;">{{ $fmt($quotation->vat_amount) }}</td>
                 </tr>
+                @endif
                 <tr>
                     <td class="totals-label" style="font-size:14px;">الإجمالي النهائي</td>
                     <td class="totals-value" style="font-size:14px;background-color:{{ $brownDark }};">{{ $fmt($quotation->total) }}</td>

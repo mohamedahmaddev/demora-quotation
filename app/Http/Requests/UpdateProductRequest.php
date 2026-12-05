@@ -43,6 +43,9 @@ class UpdateProductRequest extends FormRequest
             'remove_images' => ['sometimes', 'array'],
             'remove_images.*' => ['integer', 'exists:product_images,id'],
             'tags' => ['nullable', 'string', 'max:1000'],
+            'spec_rows' => ['nullable', 'array', 'max:20'],
+            'spec_rows.*.label' => ['nullable', 'string', 'max:100'],
+            'spec_rows.*.value' => ['nullable', 'string', 'max:255'],
             'remove_image' => ['sometimes', 'boolean'],
             'is_active' => ['required', 'boolean'],
         ];

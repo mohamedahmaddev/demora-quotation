@@ -23,9 +23,16 @@ class ProductService
                 });
             })
             ->when($filters['category'] ?? null, function ($query, string $category) {
-                return is_numeric($category)
-                    ? $query->where('category_id', (int) $category)
-                    : $query->where('category', $category);
+                if (! is_numeric($category)) {
+                    return $query->where('category', $category);
+                }
+
+                // A parent category also matches everything filed under its sub-categories.
+                $ids = [(int) $category];
+                $children = Category::where('parent_id', (int) $category)->pluck('id')->all();
+                $grandchildren = Category::whereIn('parent_id', $children)->pluck('id')->all();
+
+                return $query->whereIn('category_id', array_merge($ids, $children, $grandchildren));
             })
             ->when($filters['wood'] ?? null, function ($query, string $wood) {
                 $query->where('wood_type', $wood);
@@ -43,9 +50,9 @@ class ProductService
             ->withQueryString();
     }
 
-    public function categories(): \Illuminate\Database\Eloquent\Collection
+    public function categories(): \Illuminate\Support\Collection
     {
-        return Category::query()->orderBy('name')->get();
+        return app(CategoryService::class)->tree();
     }
 
     public function create(array $data): Product
@@ -56,6 +63,7 @@ class ProductService
         unset($data['images']);
 
         $data['tags'] = $this->normalizeTags($data['tags'] ?? null);
+        $data['spec_rows'] = $this->normalizeSpecRows($data['spec_rows'] ?? null);
 
         if ($image) {
             $data['image_path'] = $image->store('products', 'public');
@@ -107,6 +115,7 @@ class ProductService
         unset($data['image'], $data['images'], $data['remove_image'], $data['remove_images']);
 
         $data['tags'] = $this->normalizeTags($data['tags'] ?? null);
+        $data['spec_rows'] = $this->normalizeSpecRows($data['spec_rows'] ?? null);
 
         $oldImagePath = $product->image_path;
         $newImagePath = null;
@@ -198,6 +207,35 @@ class ProductService
         $product->delete();
 
         Storage::disk('public')->delete(array_unique($imagePaths));
+    }
+
+    /**
+     * Attribute rows: keep only rows that carry both a label and a value.
+     */
+    private function normalizeSpecRows(?array $rows): array
+    {
+        if (! is_array($rows)) {
+            return [];
+        }
+
+        $clean = [];
+
+        foreach ($rows as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+
+            $label = trim((string) ($row['label'] ?? ''));
+            $value = trim((string) ($row['value'] ?? ''));
+
+            if ($label === '' || $value === '') {
+                continue;
+            }
+
+            $clean[] = ['label' => $label, 'value' => $value];
+        }
+
+        return $clean;
     }
 
     private function normalizeTags(?string $tags): array

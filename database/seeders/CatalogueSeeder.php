@@ -11,11 +11,39 @@ class CatalogueSeeder extends Seeder
 {
     /** Categories shown on the site: chairs, desks, meeting tables, reception, storage. */
     private const CATEGORIES = [
-        ['slug' => 'chairs', 'name' => 'كراسي مكتبية', 'name_en' => 'Office Chairs'],
-        ['slug' => 'desks', 'name' => 'مكاتب عمل', 'name_en' => 'Work Desks'],
-        ['slug' => 'meeting-tables', 'name' => 'طاولات اجتماعات', 'name_en' => 'Meeting Tables'],
-        ['slug' => 'reception', 'name' => 'استقبال', 'name_en' => 'Reception'],
-        ['slug' => 'storage', 'name' => 'وحدات تخزين', 'name_en' => 'Storage'],
+        ['slug' => 'chairs', 'name' => 'كراسي مكتبية', 'name_en' => 'Office Chairs', 'sort' => 1],
+        ['slug' => 'manager-chairs', 'name' => 'كراسي مديرين', 'name_en' => 'Manager Chairs', 'parent' => 'chairs', 'sort' => 1],
+        ['slug' => 'staff-chairs', 'name' => 'كراسي موظفين', 'name_en' => 'Staff Chairs', 'parent' => 'chairs', 'sort' => 2],
+        ['slug' => 'visitor-chairs', 'name' => 'كراسي انتظار', 'name_en' => 'Visitor Chairs', 'parent' => 'chairs', 'sort' => 3],
+        ['slug' => 'desks', 'name' => 'مكاتب عمل', 'name_en' => 'Work Desks', 'sort' => 2],
+        ['slug' => 'executive-desks', 'name' => 'مكاتب تنفيذية', 'name_en' => 'Executive Desks', 'parent' => 'desks', 'sort' => 1],
+        ['slug' => 'staff-desks', 'name' => 'مكاتب موظفين', 'name_en' => 'Staff Desks', 'parent' => 'desks', 'sort' => 2],
+        ['slug' => 'meeting-tables', 'name' => 'طاولات اجتماعات', 'name_en' => 'Meeting Tables', 'sort' => 3],
+        ['slug' => 'board-tables', 'name' => 'طاولات مجالس إدارة', 'name_en' => 'Boardroom Tables', 'parent' => 'meeting-tables', 'sort' => 1],
+        ['slug' => 'reception', 'name' => 'استقبال', 'name_en' => 'Reception', 'sort' => 4],
+        ['slug' => 'reception-sets', 'name' => 'أطقم استقبال', 'name_en' => 'Reception Sets', 'parent' => 'reception', 'sort' => 1],
+        ['slug' => 'storage', 'name' => 'وحدات تخزين', 'name_en' => 'Storage', 'sort' => 5],
+        ['slug' => 'filing-units', 'name' => 'وحدات أرشفة', 'name_en' => 'Filing Units', 'parent' => 'storage', 'sort' => 1],
+    ];
+
+    /** Which sub-category each product belongs to, by SKU. */
+    private const SUBCATEGORY = [
+        'DEM-DESK-001' => 'executive-desks',
+        'DEM-DESK-110' => 'executive-desks',
+        'DEM-DK-102' => 'staff-desks',
+        'DEM-DK-103' => 'staff-desks',
+        'DEM-CHAIR-002' => 'staff-chairs',
+        'DEM-CH-102' => 'manager-chairs',
+        'DEM-CH-111' => 'manager-chairs',
+        'DEM-CH-103' => 'visitor-chairs',
+        'DEM-CH-107' => 'visitor-chairs',
+        'DEM-TABLE-003' => 'board-tables',
+        'DEM-MT-104' => 'board-tables',
+        'DEM-TABLE-112' => 'board-tables',
+        'DEM-RC-108' => 'reception-sets',
+        'DEM-RC-109' => 'reception-sets',
+        'DEM-RC-105' => 'reception',
+        'DEM-ST-106' => 'filing-units',
     ];
 
     /** Real DEMORA catalogue. The first three carry the names, specs and prices of quotation Q-2026-0157. */
@@ -155,10 +183,19 @@ class CatalogueSeeder extends Seeder
     {
         $categories = [];
         foreach (self::CATEGORIES as $row) {
-            $categories[$row['slug']] = Category::firstOrCreate(
+            $category = Category::firstOrCreate(
                 ['slug' => $row['slug']],
                 ['name' => $row['name'], 'name_en' => $row['name_en'], 'status' => true]
             );
+            $category->fill([
+                'name' => $row['name'],
+                'name_en' => $row['name_en'],
+                'sort_order' => $row['sort'] ?? 0,
+                'parent_id' => isset($row['parent'], $categories[$row['parent']])
+                    ? $categories[$row['parent']]->id
+                    : $category->parent_id,
+            ])->save();
+            $categories[$row['slug']] = $category;
         }
 
         foreach (self::PRODUCTS as $row) {
@@ -176,8 +213,8 @@ class CatalogueSeeder extends Seeder
             $product->fill([
                 'name' => $row['name'],
                 'name_en' => $row['name_en'],
-                'category_id' => $categories[$row['category']]->id,
-                'category' => $categories[$row['category']]->name,
+                'category_id' => $categories[self::SUBCATEGORY[$row['sku']] ?? $row['category']]->id,
+                'category' => $categories[self::SUBCATEGORY[$row['sku']] ?? $row['category']]->name,
                 'price' => $row['price'],
                 'currency' => 'EGP',
                 'tax_rate' => 14,
@@ -191,6 +228,19 @@ class CatalogueSeeder extends Seeder
                 'description' => $row['description'],
                 'is_active' => true,
             ]);
+
+            // Attributes: what a customer reads under the product name. Derived from the
+            // catalogue fields, and only filled in when the row is still empty so edits stick.
+            if (empty($product->spec_rows)) {
+                $product->spec_rows = array_values(array_filter([
+                    $row['material'] ? ['label' => 'الخامة', 'value' => $row['material']] : null,
+                    $row['finish'] ? ['label' => 'التشطيب', 'value' => $row['finish']] : null,
+                    $row['width'] && $row['depth'] && $row['height']
+                        ? ['label' => 'المقاسات', 'value' => $row['width'].' × '.$row['depth'].' × '.$row['height'].' سم']
+                        : null,
+                    ['label' => 'الضمان', 'value' => 'سنتان ضد عيوب الصناعة'],
+                ]));
+            }
 
             // A product with no clean photo of the item itself ships without a photo
             // rather than with a room shot that reads as the wrong product.

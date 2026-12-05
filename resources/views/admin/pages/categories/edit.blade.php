@@ -27,6 +27,25 @@
                 <input id="name" name="name" required maxlength="255" value="{{ old('name', $category->name) }}" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
             </div>
             <div>
+                <label for="parent_id" class="font-label-md text-label-md text-on-surface-variant block mb-1">{{ __('Parent category') }}</label>
+                <select id="parent_id" name="parent_id" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+                    <option value="">{{ __('None - top level') }}</option>
+                    @foreach ($parents as $parent)
+                        <option value="{{ $parent->id }}" @selected((string) old('parent_id', $category->parent_id) === (string) $parent->id)>{{ str_repeat('— ', $parent->depth ?? 0) }}{{ $parent->name }}</option>
+                    @endforeach
+                </select>
+                <p class="text-xs text-on-surface-variant mt-1">{{ __('Pick a parent to place this category underneath it.') }}</p>
+            </div>
+            <div>
+                <label for="name_en" class="font-label-md text-label-md text-on-surface-variant block mb-1">{{ __('English name') }}</label>
+                <input id="name_en" name="name_en" maxlength="255" value="{{ old('name_en', $category->name_en) }}" dir="ltr" placeholder="Office desks" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
+            </div>
+            <div>
+                <label for="sort_order" class="font-label-md text-label-md text-on-surface-variant block mb-1">{{ __('Order') }}</label>
+                <input id="sort_order" name="sort_order" type="number" min="0" max="9999" value="{{ old('sort_order', $category->sort_order) }}" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
+                <p class="text-xs text-on-surface-variant mt-1">{{ __('Lower numbers appear first.') }}</p>
+            </div>
+            <div>
                 <label for="description" class="font-label-md text-label-md text-on-surface-variant block mb-1">Description</label>
                 <textarea id="description" name="description" rows="3" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">{{ old('description', $category->description) }}</textarea>
             </div>

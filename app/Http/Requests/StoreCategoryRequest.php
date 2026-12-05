@@ -24,6 +24,9 @@ class StoreCategoryRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
+            'name_en' => ['nullable', 'string', 'max:255'],
+            'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
+            'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'description' => ['nullable', 'string'],
             'status' => ['sometimes', 'boolean'],
             'image' => [

@@ -57,7 +57,7 @@
                     <input type="text" name="project_name" maxlength="160" value="{{ old('project_name', $editing ? $quotation->project_name : '') }}" class="{{ $inputClass }}">
                 </div>
                 <div>
-                    <label class="{{ $labelClass }}">{{ __("Contact Person") }}</label>
+                    <label class="{{ $labelClass }}">{{ __("Authorized Person") }}</label>
                     <input type="text" name="contact_person" maxlength="120" value="{{ old('contact_person', $editing ? $quotation->contact_person : '') }}" class="{{ $inputClass }}">
                 </div>
                 <div>
@@ -125,6 +125,18 @@
             </div>
         </div>
 
+
+        {{-- Catalogue: pick a category, then a product; the product drops into the table as a filled row --}}
+        <div class="rounded-2xl p-3 mb-4" style="background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(74,50,32,.08);backdrop-filter:blur(12px)">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="font-semibold text-slate-800 text-sm">{{ __("Catalogue") }}</h2>
+                <span class="hidden sm:inline text-[11px] text-slate-400">{{ __("Pick a category, then tap a product to add it") }}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-3">
+                <div id="catalog-cats" class="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-y-auto md:max-h-64 pb-1 md:pb-0"></div>
+                <div id="catalog-products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 content-start max-h-72 overflow-y-auto pe-1"></div>
+            </div>
+        </div>
         {{-- Items: the hero --}}
         <div class="rounded-2xl p-4 mb-4" style="background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(74,50,32,.08);backdrop-filter:blur(12px)">
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-3">
@@ -164,7 +176,11 @@
             <div class="flex flex-col items-end gap-1.5 text-sm">
                 <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">{{ __("Subtotal") }}</span><span id="t-subtotal" class="font-semibold">0.00</span></div>
                 <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">{{ __("Discount") }}</span><span id="t-discount" class="font-semibold">0.00</span></div>
-                <div class="flex justify-between w-full sm:w-72"><span class="text-slate-500">{{ __("VAT") }} (<span id="t-vat-rate">14</span>%)</span><span id="t-vat" class="font-semibold">0.00</span></div>
+                <div id="vat-row" class="flex justify-between w-full sm:w-72"><span class="text-slate-500">{{ __("VAT") }} (<span id="t-vat-rate">14</span>%)</span><span id="t-vat" class="font-semibold">0.00</span></div>
+                <label class="flex items-center gap-2 w-full sm:w-72 justify-end text-[11px] text-slate-500 cursor-pointer select-none">
+                    <input type="checkbox" id="vat-toggle" class="rounded border-slate-300 text-[#6d4c2f] focus:ring-amber-100" @checked((float) old('vat_rate', $editing ? (float) $quotation->vat_rate : $vatDefault) > 0)>
+                    {{ __("Apply VAT") }}
+                </label>
                 <div class="flex justify-between w-full sm:w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold text-slate-800">{{ __("Grand Total") }} <bdi>({{ $currency }})</bdi></span><span id="t-total" class="font-bold text-primary text-base">0.00</span></div>
             </div>
             <div class="flex items-center justify-end gap-3 mt-3">
@@ -183,6 +199,9 @@
 <script>
 const PRODUCTS = @json($productsPayload);
 const INITIAL_ITEMS = @json($initialItems);
+const CATALOG = @json($catalog ?? []);
+const UNCATEGORISED = @json($uncategorised ?? []);
+const VAT_DEFAULT = Number(@json($vatDefault));
 const itemsBody = document.getElementById('items-body');
 const fmt = n => n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
@@ -346,6 +365,98 @@ if (search) {
         itemsBody.lastElementChild?.querySelector('.item-qty')?.focus();
     });
     document.addEventListener('click', e => { if (!results.contains(e.target) && e.target !== search) results.classList.add('hidden'); });
+}
+
+
+/* Catalogue panel: categories on the side, products underneath, one tap to add a filled row. */
+const catBox = document.getElementById('catalog-cats');
+const prodBox = document.getElementById('catalog-products');
+let activeCat = 'all';
+
+function productRow(item) {
+    return addRow({
+        product_id: item.id,
+        product_name: item.name,
+        specification: (PRODUCTS.find(x => String(x.id) === String(item.id)) || {}).spec || '',
+        quantity: 1,
+        unit_price: item.price,
+        image: item.image,
+    });
+}
+
+function renderProducts() {
+    if (!prodBox) return;
+    const items = activeCat === 'all'
+        ? CATALOG.flatMap(c => c.products).concat(UNCATEGORISED)
+        : (CATALOG.find(c => String(c.id) === String(activeCat))?.products || []);
+    if (!items.length) {
+        prodBox.innerHTML = `<p class="text-xs text-slate-400 col-span-full">{{ __("No products in this category yet.") }}</p>`;
+        return;
+    }
+    prodBox.innerHTML = items.map(p => `
+        <button type="button" data-add="${p.id}" class="group text-start rounded-xl border border-slate-100 bg-white/80 hover:border-[#b8893b] hover:shadow-md transition-all overflow-hidden">
+            <span class="block h-20 bg-slate-50 overflow-hidden flex items-center justify-center">
+                ${p.image ? `<img src="${p.image}" alt="" class="h-full w-full object-cover group-hover:scale-105 transition-transform">` : `<span class="material-symbols-outlined text-slate-300">image</span>`}
+            </span>
+            <span class="block px-2 py-1.5">
+                <span class="block text-[11px] leading-snug text-slate-700 line-clamp-2 h-8">${p.name}</span>
+                <span class="block text-[11px] font-bold text-primary mt-0.5" dir="ltr">${fmt(p.price)}</span>
+            </span>
+        </button>`).join('');
+}
+
+function renderCats() {
+    if (!catBox) return;
+    const all = `<button type="button" data-cat="all" class="shrink-0 md:w-full text-start rounded-lg px-2.5 py-1.5 text-xs font-semibold border ${activeCat === 'all' ? 'bg-[#6d4c2f] text-white border-[#6d4c2f]' : 'bg-white/80 text-slate-600 border-slate-200'}">{{ __("All") }}</button>`;
+    catBox.innerHTML = all + CATALOG.map(c => `
+        <button type="button" data-cat="${c.id}" class="shrink-0 md:w-full text-start rounded-lg px-2.5 py-1.5 text-xs font-semibold border whitespace-nowrap md:whitespace-normal ${String(activeCat) === String(c.id) ? 'bg-[#6d4c2f] text-white border-[#6d4c2f]' : 'bg-white/80 text-slate-600 border-slate-200'}">
+            ${'<span class="opacity-40">—</span> '.repeat(c.depth || 0)}${c.name}
+            <span class="opacity-60">(${c.products.length})</span>
+        </button>`).join('');
+}
+
+if (catBox) {
+    catBox.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        renderCats();
+        renderProducts();
+    });
+    prodBox.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-add]');
+        if (!btn) return;
+        const all = CATALOG.flatMap(c => c.products).concat(UNCATEGORISED);
+        const item = all.find(p => String(p.id) === String(btn.dataset.add));
+        if (!item) return;
+        productRow(item);
+        document.querySelector('.items-table')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    renderCats();
+    renderProducts();
+}
+
+/* VAT on/off: a client who is not charged VAT gets a quotation with no VAT line at all. */
+const vatToggle = document.getElementById('vat-toggle');
+const vatRateInput = document.getElementById('vat_rate');
+const vatRow = document.getElementById('vat-row');
+function syncVat() {
+    if (!vatToggle || !vatRateInput) return;
+    if (!vatToggle.checked) {
+        vatRateInput.value = 0;
+    } else if (!(parseFloat(vatRateInput.value) > 0)) {
+        vatRateInput.value = VAT_DEFAULT;
+    }
+    vatRow?.classList.toggle('hidden', !(parseFloat(vatRateInput.value) > 0));
+    recalc();
+}
+if (vatToggle) {
+    vatToggle.addEventListener('change', syncVat);
+    vatRateInput?.addEventListener('input', () => {
+        vatToggle.checked = parseFloat(vatRateInput.value) > 0;
+        vatRow?.classList.toggle('hidden', !vatToggle.checked);
+    });
+    syncVat();
 }
 
 if (itemsBody) {

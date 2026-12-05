@@ -32,6 +32,14 @@ class UpdateCategoryRequest extends FormRequest
                 'max:255',
                 Rule::unique('categories', 'name')->ignore($category),
             ],
+            'name_en' => ['nullable', 'string', 'max:255'],
+            'parent_id' => [
+                'nullable',
+                'integer',
+                'exists:categories,id',
+                Rule::notIn($category ? $category->selfAndDescendantIds() : []),
+            ],
+            'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'image' => [
                 'nullable',
                 'image',

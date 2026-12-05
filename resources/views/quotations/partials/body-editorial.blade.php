@@ -94,7 +94,11 @@
             <tr>
                 <td style="color:#d8c7ad;font-size:10px;">الإجمالي قبل الخصم<div style="color:#ffffff;font-size:14px;font-weight:700;margin-top:1mm;">{{ $money($quotation->subtotal) }}</div></td>
                 <td style="color:#d8c7ad;font-size:10px;">الخصم<div style="color:#ffffff;font-size:14px;font-weight:700;margin-top:1mm;">{{ $money($quotation->discount) }}</div></td>
+                @if((float) $quotation->vat_rate > 0)
                 <td style="color:#d8c7ad;font-size:10px;">الضريبة {{ rtrim(rtrim(number_format((float) $quotation->vat_rate, 2), '0'), '.') }}%<div style="color:#ffffff;font-size:14px;font-weight:700;margin-top:1mm;">{{ $money($quotation->vat_amount) }}</div></td>
+                @else
+                <td></td>
+                @endif
                 <td style="text-align:left;color:#b8893b;font-size:10px;letter-spacing:1px;">TOTAL<div style="color:#ffffff;font-size:20px;font-weight:800;margin-top:1mm;">{{ $money($quotation->total) }} <span style="font-size:11px;">{{ $cur }}</span></div></td>
             </tr>
         </table>

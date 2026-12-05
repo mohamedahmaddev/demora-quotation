@@ -16,11 +16,57 @@ class CategoryService
     /**
      * Get all categories.
      */
-    public function getAll(int $perPage = 10): LengthAwarePaginator
+    public function getAll(int $perPage = 20): LengthAwarePaginator
     {
         return Category::withCount('products')
-            ->latest()
+            ->with(['children' => fn ($query) => $query->withCount('products')])
+            ->whereNull('parent_id')
+            ->orderBy('sort_order')
+            ->orderBy('name')
             ->paginate($perPage);
+    }
+
+    /**
+     * Every category as a flat list ordered parent-first, for pickers.
+     */
+    public function tree(): \Illuminate\Support\Collection
+    {
+        $all = Category::withCount('products')
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        $byParent = $all->groupBy(fn ($item) => $item->parent_id ?? 0);
+
+        $flat = collect();
+
+        $walk = function (int $parentId, int $depth) use (&$walk, $byParent, $flat) {
+            foreach ($byParent->get($parentId, collect()) as $category) {
+                $category->depth = $depth;
+                $flat->push($category);
+                $walk($category->id, $depth + 1);
+            }
+        };
+
+        $walk(0, 0);
+
+        return $flat;
+    }
+
+    /**
+     * Categories selectable as a parent: all except this one and its subtree.
+     */
+    public function parentOptions(?Category $category = null): \Illuminate\Support\Collection
+    {
+        $tree = $this->tree();
+
+        if (! $category) {
+            return $tree;
+        }
+
+        $blocked = $category->selfAndDescendantIds();
+
+        return $tree->reject(fn ($item) => in_array($item->id, $blocked))->values();
     }
 
     /**
@@ -91,6 +137,12 @@ class CategoryService
      */
     public function delete(Category $category): void
     {
+        if ($category->children()->exists()) {
+            throw ValidationException::withMessages([
+                'category' => 'Cannot delete this category because it has sub-categories. Move or delete them first.',
+            ]);
+        }
+
         if ($category->products()->exists()) {
             throw ValidationException::withMessages([
                 'category' => 'Cannot delete this category because it has products.',

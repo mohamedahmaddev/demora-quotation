@@ -33,6 +33,7 @@ class Product extends Model
         'depth',
         'material',
         'finish',
+        'spec_rows',
         'internal_notes',
         'tags',
         'image_path',
@@ -51,7 +52,35 @@ class Product extends Model
             'depth' => 'decimal:2',
             'is_active' => 'boolean',
             'tags' => 'array',
+            'spec_rows' => 'array',
         ];
+    }
+
+    /**
+     * Attribute rows as [['label' => 'الخامة', 'value' => 'خشب MDF'], ...].
+     */
+    public function getAttributeRowsAttribute(): array
+    {
+        $rows = $this->attributes['spec_rows'] ?? [];
+
+        if (is_string($rows)) {
+            $rows = json_decode($rows, true) ?: [];
+        }
+
+        if (! is_array($rows)) {
+            return [];
+        }
+
+        return array_values(array_filter(array_map(function ($row) {
+            if (! is_array($row)) {
+                return null;
+            }
+
+            $label = trim((string) ($row['label'] ?? ''));
+            $value = trim((string) ($row['value'] ?? ''));
+
+            return $label !== '' && $value !== '' ? ['label' => $label, 'value' => $value] : null;
+        }, $rows)));
     }
 
     public function images(): HasMany

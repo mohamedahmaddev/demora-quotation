@@ -91,7 +91,9 @@
                         <table width="100%" cellpadding="5" cellspacing="0" style="border:1px solid #d9c9ae;">
                             <tr><td style="font-size:10px;color:#6b5b4a;border-bottom:1px solid #efe6d8;">الإجمالي قبل الخصم</td><td style="font-size:10px;text-align:left;border-bottom:1px solid #efe6d8;">{{ $money($quotation->subtotal) }}</td></tr>
                             <tr><td style="font-size:10px;color:#6b5b4a;border-bottom:1px solid #efe6d8;">الخصم</td><td style="font-size:10px;text-align:left;border-bottom:1px solid #efe6d8;">{{ $money($quotation->discount) }}</td></tr>
+                            @if((float) $quotation->vat_rate > 0)
                             <tr><td style="font-size:10px;color:#6b5b4a;border-bottom:1px solid #efe6d8;">ضريبة القيمة المضافة</td><td style="font-size:10px;text-align:left;border-bottom:1px solid #efe6d8;">{{ $money($quotation->vat_amount) }}</td></tr>
+                            @endif
                             <tr style="background-color:{{ $brown }};color:#ffffff;"><td style="font-size:12px;font-weight:800;">الإجمالي النهائي</td><td style="font-size:12px;font-weight:800;text-align:left;">{{ $money($quotation->total) }} {{ $cur }}</td></tr>
                         </table>
                     </td>

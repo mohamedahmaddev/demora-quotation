@@ -65,7 +65,7 @@
 <select id="category_id" name="category_id" class="w-full bg-surface-container-low border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
                                         <option value="">Uncategorized</option>
                                         @foreach ($categories as $category)
-                                            <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->name }}</option>
+                                            <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ str_repeat('— ', $category->depth ?? 0) }}{{ $category->name }}</option>
                                         @endforeach
                                     </select>
                                     @error('price')<p class="mt-1 text-xs text-error">{{ $message }}</p>@enderror
@@ -248,6 +248,7 @@
                                 @error('tags')<p class="mt-1 text-xs text-error">{{ $message }}</p>@enderror
                             </div>
                     </section>
+                    @include('admin.pages.products._spec_rows', ['product' => null])
                     <!-- Summary Card -->
                     <section
                         class="bg-surface-container-lowest border border-outline-variant rounded p-stack-lg ambient-shadow">

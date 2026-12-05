@@ -68,7 +68,7 @@
                                     rows="4">{{ old('description', $product->description) }}</textarea>
                             </div>
                             <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">UPC / Barcode</label><input name="upc" maxlength="50" value="{{ old('upc', $product->upc) }}" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
-                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Category</label><select name="category_id" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"><option value="">Uncategorized</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected((string) old('category_id', $product->category_id) === (string) $category->id)>{{ $category->name }}</option>@endforeach</select></div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Category</label><select name="category_id" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"><option value="">Uncategorized</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected((string) old('category_id', $product->category_id) === (string) $category->id)>{{ str_repeat('— ', $category->depth ?? 0) }}{{ $category->name }}</option>@endforeach</select></div>
                             <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Supplier</label><input name="supplier" maxlength="255" value="{{ old('supplier', $product->supplier) }}" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
                             <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Lead Time</label><input name="lead_time" maxlength="100" value="{{ old('lead_time', $product->lead_time) }}" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
                             <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Material</label><input name="material" maxlength="255" value="{{ old('material', $product->material) }}" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md"></div>
@@ -197,6 +197,7 @@
                             </div>
                         </div>
                     </div>
+                    @include('admin.pages.products._spec_rows', ['product' => $product])
                     <!-- Danger Zone -->
                     <div class="mt-auto pt-stack-lg border-t border-error/20">
                         <button form="product-delete-form" type="submit"

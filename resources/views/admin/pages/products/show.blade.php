@@ -162,6 +162,12 @@
                                         × {{ $product->depth ? number_format((float) $product->depth, 2) . ' in D' : '—' }}
                                     </td>
                                 </tr>
+                                @foreach ($product->attribute_rows as $row)
+                                <tr class="bg-surface-container-low">
+                                    <td class="py-3 px-4 font-semibold text-on-surface" dir="rtl">{{ $row['label'] }}</td>
+                                    <td class="py-3 px-4 text-on-surface-variant" dir="rtl">{{ $row['value'] }}</td>
+                                </tr>
+                                @endforeach
                                 <tr class="bg-surface-container-lowest">
                                     <td class="py-3 px-4 font-semibold text-on-surface">Available Stock</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
