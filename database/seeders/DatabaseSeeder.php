@@ -2,9 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Http\Controllers\Admin\SettingController;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,14 +19,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $email = env('ADMIN_EMAIL', 'admin@demora-furniture.com');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'deomra8@gmail.com',
-            'password' => '12345678',
-        ]);
+        if (User::where('email', $email)->doesntExist()) {
+            $password = env('ADMIN_PASSWORD') ?: Str::random(16);
 
-        \App\Models\Setting::put('quotation_terms', \App\Http\Controllers\Admin\SettingController::DEFAULT_TERMS);
+            User::create([
+                'name' => env('ADMIN_NAME', 'DEMORA Admin'),
+                'email' => $email,
+                'password' => Hash::make($password),
+            ]);
+
+            if (! env('ADMIN_PASSWORD')) {
+                // Never ship a guessable password: with no ADMIN_PASSWORD configured
+                // a random one is generated and only visible in the deploy logs.
+                $this->command?->warn("Admin user {$email} created with a random password; set ADMIN_PASSWORD to choose it.");
+            }
+        }
+
+        Setting::put('quotation_terms', SettingController::DEFAULT_TERMS);
     }
 }
