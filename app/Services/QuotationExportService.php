@@ -191,39 +191,60 @@ class QuotationExportService
         $this->line($slide, 'QUOTATION', 14, false, '8A7A63', SlideAlignment::HORIZONTAL_CENTER, 330, 330);
     }
 
+    /** Inner-slide colours follow the print design the admin picked. */
+    private function palette(array $data): array
+    {
+        $design = $data['design'] ?? 'matrix';
+
+        return match ($design) {
+            'elegant' => ['band' => 'C49A5C', 'accent' => '6D4C2F', 'paper' => 'FDFAF4', 'ink' => '6D4C2F', 'muted' => '8A7A63', 'bandText' => 'FFFFFF'],
+            'minimal' => ['band' => 'FFFFFF', 'accent' => '6D4C2F', 'paper' => 'FBFBF8', 'ink' => '3A2C1C', 'muted' => '6B5B4A', 'bandText' => '6D4C2F'],
+            'basic' => ['band' => '4A3220', 'accent' => '6D4C2F', 'paper' => 'F4EFE6', 'ink' => '4A3220', 'muted' => '6B5B4A', 'bandText' => 'FFFFFF'],
+            'premium' => ['band' => '241A13', 'accent' => 'B8893B', 'paper' => 'F7EFE1', 'ink' => '241A13', 'muted' => '8A7A63', 'bandText' => 'F3E7D2'],
+            'editorial' => ['band' => 'B8893B', 'accent' => '241A13', 'paper' => 'FAF7F1', 'ink' => '241A13', 'muted' => '6B5B4A', 'bandText' => 'FFFFFF'],
+            'invoice' => ['band' => '6D4C2F', 'accent' => 'B8893B', 'paper' => 'FBF8F3', 'ink' => '3A2C1C', 'muted' => '6B5B4A', 'bandText' => 'FFFFFF'],
+            'matrix' => ['band' => '6D4C2F', 'accent' => 'C49A5C', 'paper' => 'FFFDF8', 'ink' => '3A2C1C', 'muted' => '6B5B4A', 'bandText' => 'FFFFFF'],
+            default => ['band' => self::BROWN, 'accent' => self::GOLD, 'paper' => self::CREAM, 'ink' => '3A2C1C', 'muted' => '6B5B4A', 'bandText' => 'FFFFFF'],
+        };
+    }
+
     /** The advantages block as its own slide. */
     private function slideAdvantages($slide, array $data): void
     {
+        $pal = $this->palette($data);
+
         $head = $slide->createRichTextShape()->setWidth(920)->setHeight(40)->setOffsetX(20)->setOffsetY(80);
-        $head->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
-        $this->line($head, 'مميزات التعامل مع شركة ديمورا للأثاث', 16, true, 'FFFFFF', SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+        $head->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['band']));
+        $this->line($head, 'مميزات التعامل مع شركة ديمورا للأثاث', 16, true, $pal['bandText'], SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
 
         $body = $slide->createRichTextShape()->setWidth(920)->setHeight(300)->setOffsetX(20)->setOffsetY(126);
-        $body->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::CREAM));
+        $body->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['paper']));
         foreach ($data['advantages'] as $advantage) {
-            $this->line($body, '- '.$advantage, 13, false, '4A3220');
+            $this->line($body, '- '.$advantage, 13, false, $pal['ink']);
         }
 
         if ($data['closing'] !== '') {
             $closing = $slide->createRichTextShape()->setWidth(920)->setHeight(40)->setOffsetX(20)->setOffsetY(440);
-            $this->line($closing, $data['closing'], 15, true, self::BROWN, SlideAlignment::HORIZONTAL_CENTER);
+            $this->line($closing, $data['closing'], 15, true, $pal['ink'], SlideAlignment::HORIZONTAL_CENTER);
         }
     }
 
     /** Brown banner, gold hairline, logo and footer band shared by every slide. */
     private function slideChrome($slide, array $data, int $page = 1, int $pages = 1): void
     {
+        $pal = $this->palette($data);
+
         $band = $slide->createRichTextShape()->setWidth(960)->setHeight(60)->setOffsetX(0)->setOffsetY(0);
-        $band->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
-        $this->line($band, __('عرض سعر / QUOTATION'), 22, true, 'FFFFFF', SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+        $band->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['band']));
+        $this->line($band, __('عرض سعر / QUOTATION'), 22, true, $pal['bandText'], SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
 
         $hair = $slide->createRichTextShape()->setWidth(960)->setHeight(5)->setOffsetX(0)->setOffsetY(60);
-        $hair->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::GOLD));
+        $hair->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['accent']));
 
         $footer = $slide->createRichTextShape()->setWidth(960)->setHeight(30)->setOffsetX(0)->setOffsetY(498);
-        $footer->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::GOLD));
+        $footer->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['accent']));
         $contact = trim(($data['settings']['company_phone'] ?? '').'  |  '.($data['settings']['company_email'] ?? '').'  |  '.($data['settings']['company_address'] ?? ''));
-        $this->line($footer, $contact.'     ·     '.__('صفحة').' '.$page.' / '.$pages, 9, false, '3A2C1C', SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+        $this->line($footer, $contact.'     ·     '.__('صفحة').' '.$page.' / '.$pages, 9, false, $pal['ink'], SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
 
         $logo = $this->logoFile();
         if ($logo) {
@@ -242,19 +263,21 @@ class QuotationExportService
     private function slideLetterhead($slide, array $data): void
     {
         // The contact details live in the footer band on every slide, so the letterhead stays clean.
+        $pal = $this->palette($data);
+
         $head = $slide->createRichTextShape()->setWidth(600)->setHeight(36)->setOffsetX(320)->setOffsetY(74);
-        $this->line($head, trim(($data['settings']['company_name_ar'] ?? '').' — '.($data['settings']['company_name'] ?? '')), 15, true, self::BROWN);
+        $this->line($head, trim(($data['settings']['company_name_ar'] ?? '').' · '.($data['settings']['company_name'] ?? '')), 15, true, $pal['ink']);
 
         $meta = $slide->createRichTextShape()->setWidth(920)->setHeight(80)->setOffsetX(20)->setOffsetY(118);
-        $meta->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::CREAM));
+        $meta->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['paper']));
 
         $right = $slide->createRichTextShape()->setWidth(440)->setHeight(40)->setOffsetX(490)->setOffsetY(130);
-        $this->line($right, __('رقم العرض').': '.$data['number'], 11, true, '4A3220');
-        $this->line($right, __('تاريخ العرض').': '.$data['issue'].'      '.__('صلاحية العرض').': '.$data['validity'].' '.__('يوم'), 10, false, '4A3220');
+        $this->line($right, __('رقم العرض').': '.$data['number'], 11, true, $pal['ink']);
+        $this->line($right, __('تاريخ العرض').': '.$data['issue'].'      '.__('صلاحية العرض').': '.$data['validity'].' '.__('يوم'), 10, false, $pal['ink']);
 
         $left = $slide->createRichTextShape()->setWidth(440)->setHeight(40)->setOffsetX(35)->setOffsetY(130);
-        $this->line($left, __('السيد / شركة').': '.$data['company'], 11, true, '4A3220');
-        $this->line($left, __('تحية طيبة وبعد،،،'), 9, false, '4A3220');
+        $this->line($left, __('السيد / شركة').': '.$data['company'], 11, true, $pal['ink']);
+        $this->line($left, __('تحية طيبة وبعد،،،'), 9, false, $pal['ink']);
     }
 
     /** A real table: brown header row, bordered cells, photo column filled with drawings. */
@@ -271,6 +294,8 @@ class QuotationExportService
             $paragraph->createTextRun($text)->getFont()->setSize($size)->setBold($bold)->setColor($this->color($color));
         };
 
+        $pal = $this->palette($data);
+
         $table = $slide->createTableShape(count($widths));
         $table->setWidth(array_sum($widths))->setOffsetX(20)->setOffsetY($top);
 
@@ -281,9 +306,9 @@ class QuotationExportService
         foreach ($labels as $i => $label) {
             $cell = $header->getCell($i);
             $cell->setWidth($widths[$i]);
-            $cell->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
-            $this->border($cell, self::GOLD);
-            $put($cell, $label, 10, true, 'FFFFFF', SlideAlignment::HORIZONTAL_CENTER, true);
+            $cell->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['band']));
+            $this->border($cell, $pal['accent']);
+            $put($cell, $label, 10, true, $pal['bandText'], SlideAlignment::HORIZONTAL_CENTER, true);
         }
 
         $photoTop = $top + 34;
@@ -297,16 +322,27 @@ class QuotationExportService
                 $this->border($cells[$i], 'D9C9AE');
             }
 
-            $put($cells[5], (string) ($startIndex + $index + 1), 10, false, '6B5B4A', SlideAlignment::HORIZONTAL_CENTER, true);
-            $put($cells[3], (string) $item->product_name, 10, true, '3A2C1C', SlideAlignment::HORIZONTAL_RIGHT, true);
-            $specLines = collect(preg_split('/\r\n|\r|\n/', (string) $item->specification))
-                ->map(fn ($line) => trim((string) $line))->filter()->take(2);
-            foreach ($specLines as $line) {
-                $put($cells[3], $line, 8, false, '6B5B4A', SlideAlignment::HORIZONTAL_RIGHT, false);
+            // Slide rows have a fixed height, so long text is trimmed instead of spilling over the next row.
+            $name = trim((string) $item->product_name);
+            $nameLimit = $rowHeight >= 56 ? 62 : 40;
+            if (mb_strlen($name) > $nameLimit) {
+                $name = rtrim(mb_substr($name, 0, $nameLimit)).'…';
             }
-            $put($cells[2], (string) $item->quantity, 10, false, '3A2C1C', SlideAlignment::HORIZONTAL_CENTER, true);
-            $put($cells[1], $data['money']($item->unit_price), 10, false, '3A2C1C', SlideAlignment::HORIZONTAL_CENTER, true);
-            $put($cells[0], $data['money']($item->line_total), 11, true, self::BROWN, SlideAlignment::HORIZONTAL_CENTER, true);
+            $specLimit = $rowHeight >= 56 ? 2 : 1;
+            $put($cells[5], (string) ($startIndex + $index + 1), 10, false, $pal['muted'], SlideAlignment::HORIZONTAL_CENTER, true);
+            $put($cells[3], $name, 10, true, $pal['ink'], SlideAlignment::HORIZONTAL_RIGHT, true);
+            $specLines = collect(preg_split('/\r\n|\r|\n/', (string) $item->specification))
+                ->map(function ($line) {
+                    $line = trim((string) $line);
+
+                    return mb_strlen($line) > 78 ? rtrim(mb_substr($line, 0, 78)).'…' : $line;
+                })->filter()->take($specLimit);
+            foreach ($specLines as $line) {
+                $put($cells[3], $line, 8, false, $pal['muted'], SlideAlignment::HORIZONTAL_RIGHT, false);
+            }
+            $put($cells[2], (string) $item->quantity, 10, false, $pal['ink'], SlideAlignment::HORIZONTAL_CENTER, true);
+            $put($cells[1], $data['money']($item->unit_price), 10, false, $pal['ink'], SlideAlignment::HORIZONTAL_CENTER, true);
+            $put($cells[0], $data['money']($item->line_total), 11, true, $pal['ink'], SlideAlignment::HORIZONTAL_CENTER, true);
 
             $photo = $this->itemPhotoFile($item);
             if ($photo) {
@@ -322,8 +358,10 @@ class QuotationExportService
 
     private function slideTotals($slide, array $data): void
     {
+        $pal = $this->palette($data);
+
         $title = $slide->createRichTextShape()->setWidth(450)->setHeight(30)->setOffsetX(490)->setOffsetY(66);
-        $this->line($title, __('الإجمالي'), 15, true, self::BROWN);
+        $this->line($title, __('الإجمالي'), 15, true, $pal['ink']);
 
         $table = $slide->createTableShape(2);
         $table->setWidth(450)->setOffsetX(490)->setOffsetY(102);
@@ -336,13 +374,13 @@ class QuotationExportService
             $left->setWidth(300);
             $right->setWidth(150);
             foreach ([$left, $right] as $cell) {
-                $cell->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($final ? self::BROWN : self::CREAM));
-                $this->border($cell, $final ? self::BROWN : 'E6D9C3');
+                $cell->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($final ? $pal['band'] : $pal['paper']));
+                $this->border($cell, $final ? $pal['accent'] : $pal['accent']);
             }
             $left->getParagraph(0)->getAlignment()->setHorizontal(SlideAlignment::HORIZONTAL_RIGHT);
-            $left->getParagraph(0)->createTextRun($label)->getFont()->setSize($final ? 13 : 11)->setBold($final)->setColor($this->color($final ? 'FFFFFF' : '4A3220'));
+            $left->getParagraph(0)->createTextRun($label)->getFont()->setSize($final ? 13 : 11)->setBold($final)->setColor($this->color($final ? $pal['bandText'] : $pal['ink']));
             $right->getParagraph(0)->getAlignment()->setHorizontal(SlideAlignment::HORIZONTAL_CENTER);
-            $right->getParagraph(0)->createTextRun($data['money']($value))->getFont()->setSize($final ? 14 : 11)->setBold(true)->setColor($this->color($final ? 'FFFFFF' : '4A3220'));
+            $right->getParagraph(0)->createTextRun($data['money']($value))->getFont()->setSize($final ? 14 : 11)->setBold(true)->setColor($this->color($final ? $pal['bandText'] : $pal['ink']));
         }
     }
 
@@ -352,22 +390,24 @@ class QuotationExportService
             return;
         }
 
+        $pal = $this->palette($data);
+
         $head = $slide->createRichTextShape()->setWidth(440)->setHeight(30)->setOffsetX(24)->setOffsetY(66);
-        $head->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::BROWN));
-        $this->line($head, __('الشروط والأحكام'), 13, true, 'FFFFFF', SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+        $head->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['band']));
+        $this->line($head, __('الشروط والأحكام'), 13, true, $pal['bandText'], SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
 
         $body = $slide->createRichTextShape()->setWidth(440)->setHeight(min(360, 20 + $data['terms']->count() * 19))->setOffsetX(24)->setOffsetY(96);
-        $body->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::CREAM));
+        $body->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['paper']));
         foreach ($data['terms'] as $term) {
-            $this->line($body, '• '.$term, 11, false, '4A3220');
+            $this->line($body, '• '.$term, 11, false, $pal['ink']);
         }
 
         $thanks = $slide->createRichTextShape()->setWidth(920)->setHeight(44)->setOffsetX(20)->setOffsetY(268);
-        $thanks->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color(self::CREAM));
-        $this->line($thanks, __('شكراً لتعاملكم معنا — الأسعار بالجنيه المصري وتشمل ضريبة القيمة المضافة المذكورة أعلاه'), 12, true, self::BROWN, SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
+        $thanks->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color($pal['paper']));
+        $this->line($thanks, __('شكراً لتعاملكم معنا — الأسعار بالجنيه المصري وتشمل ضريبة القيمة المضافة المذكورة أعلاه'), 12, true, $pal['ink'], SlideAlignment::HORIZONTAL_CENTER, SlideAlignment::VERTICAL_CENTER);
 
         $sign = $slide->createRichTextShape()->setWidth(920)->setHeight(30)->setOffsetX(20)->setOffsetY(322);
-        $this->line($sign, __('للاستفسار').': '.trim(($data['settings']['company_phone'] ?? '').'  |  '.($data['settings']['company_email'] ?? '')), 10, false, '6B5B4A', SlideAlignment::HORIZONTAL_CENTER);
+        $this->line($sign, __('للاستفسار').': '.trim(($data['settings']['company_phone'] ?? '').'  |  '.($data['settings']['company_email'] ?? '')), 10, false, $pal['muted'], SlideAlignment::HORIZONTAL_CENTER);
     }
 
     /** PHPPresentation colours are ARGB, so a 6-digit hex needs the alpha prefix. */
