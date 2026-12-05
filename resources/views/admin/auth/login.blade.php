@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,16 +22,20 @@
 </head>
 <body class="flex items-center justify-center p-4">
     <main class="w-full max-w-md">
+        <div class="flex items-center justify-center gap-2 mb-3">
+            <a href="{{ route('locale.switch', 'ar') }}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg {{ app()->getLocale() === 'ar' ? 'bg-[#6d4c2f] text-white' : 'text-[#6d4c2f] bg-white/70' }}">ع</a>
+            <a href="{{ route('locale.switch', 'en') }}" class="text-xs font-bold px-2.5 py-1.5 rounded-lg {{ app()->getLocale() === 'en' ? 'bg-[#6d4c2f] text-white' : 'text-[#6d4c2f] bg-white/70' }}">EN</a>
+        </div>
         <div class="glass rounded-3xl p-6 sm:p-10">
             <div class="text-center mb-8">
                 <img src="{{ \App\Models\Setting::value('company_logo') ?: asset('images/demora-logo.png') }}" alt="DEMORA Office Furniture" class="mx-auto h-16 w-auto mb-4 object-contain" onerror="this.style.display='none'">
                 <h1 class="text-2xl font-bold tracking-wide" style="color:#4a3220">DEMORA Quotations</h1>
-                <p class="mt-1 text-sm" style="color:#6b5a49">Sign in to manage products and quotations.</p>
+                <p class="mt-1 text-sm" style="color:#6b5a49">{{ __("Sign in to manage products and quotations.") }}</p>
             </div>
             <form method="POST" action="{{ route('login.submit') }}" class="space-y-5">
                 @csrf
                 <div>
-                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:#6b5a49">Email address</label>
+                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:#6b5a49">{{ __("Email address") }}</label>
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px]" style="color:#a8977f">mail</span>
                         <input id="email" name="email" type="email" required autocomplete="username" value="{{ old('email') }}"
@@ -40,7 +44,7 @@
                     @error('email')<p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="password" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:#6b5a49">Password</label>
+                    <label for="password" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:#6b5a49">{{ __("Password") }}</label>
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px]" style="color:#a8977f">lock</span>
                         <input id="password" name="password" type="password" required autocomplete="current-password"
@@ -52,10 +56,10 @@
                     </div>
                 </div>
                 <label class="flex items-center gap-2 text-sm" style="color:#6b5a49">
-                    <input type="checkbox" name="remember" class="rounded" style="color:#6d4c2f"> Remember me
+                    <input type="checkbox" name="remember" class="rounded" style="color:#6d4c2f"> {{ __("Remember me") }}
                 </label>
                 <button type="submit" class="w-full py-3 rounded-xl text-white font-semibold tracking-wide shadow-lg active:scale-[.99] transition"
-                    style="background:linear-gradient(135deg,#6d4c2f,#4a3220)">Sign in</button>
+                    style="background:linear-gradient(135deg,#6d4c2f,#4a3220)">{{ __("Sign in") }}</button>
             </form>
             <p class="mt-8 pt-5 text-center text-xs border-t" style="color:#8c7a66;border-color:rgba(184,137,59,.25)">DEMORA Office Furniture &middot; Cairo, Egypt</p>
         </div>

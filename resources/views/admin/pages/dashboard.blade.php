@@ -1,19 +1,19 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Dashboard')
+@section('title', __('Dashboard'))
 
 @section('content')
     <div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full flex flex-col gap-8 flex-grow">
         <div class="border-b border-outline-variant pb-6">
-            <h2 class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-2 tracking-tight">Dashboard</h2>
-            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Overview of the DEMORA catalog and quotations.</p>
+            <h2 class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-2 tracking-tight">{{ __("Dashboard") }}</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">{{ __("Overview of the DEMORA catalog and quotations.") }}</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <a href="{{ route('admin.quotations.index') }}" class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant hover:border-primary/50 transition-colors">
                 <div class="flex items-start justify-between">
                     <div>
-                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Quotations</span>
+                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Quotations") }}</span>
                         <div class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">{{ $quotationCount }}</div>
                     </div>
                     <div class="p-2.5 rounded bg-surface-container text-primary"><span class="material-symbols-outlined text-xl">request_quote</span></div>
@@ -22,7 +22,7 @@
             <a href="{{ route('admin.products.index') }}" class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant hover:border-primary/50 transition-colors">
                 <div class="flex items-start justify-between">
                     <div>
-                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Products</span>
+                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Products") }}</span>
                         <div class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">{{ $productCount }}</div>
                     </div>
                     <div class="p-2.5 rounded bg-surface-container text-primary"><span class="material-symbols-outlined text-xl">chair</span></div>
@@ -31,7 +31,7 @@
             <a href="{{ route('admin.companies.index') }}" class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant hover:border-primary/50 transition-colors">
                 <div class="flex items-start justify-between">
                     <div>
-                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Companies</span>
+                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Companies") }}</span>
                         <div class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">{{ $companyCount }}</div>
                     </div>
                     <div class="p-2.5 rounded bg-surface-container text-primary"><span class="material-symbols-outlined text-xl">business</span></div>
@@ -40,7 +40,7 @@
             <a href="{{ route('admin.categories.index') }}" class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant hover:border-primary/50 transition-colors">
                 <div class="flex items-start justify-between">
                     <div>
-                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Categories</span>
+                        <span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Categories") }}</span>
                         <div class="font-headline-lg text-headline-lg font-bold text-on-surface mt-1">{{ $categoryCount }}</div>
                     </div>
                     <div class="p-2.5 rounded bg-surface-container text-primary"><span class="material-symbols-outlined text-xl">category</span></div>
@@ -49,7 +49,7 @@
         </div>
 
         <div class="flex items-center justify-between">
-            <h3 class="font-title-lg text-title-lg text-on-surface">Recent Quotations</h3>
+            <h3 class="font-title-lg text-title-lg text-on-surface">{{ __("Recent Quotations") }}</h3>
             <a href="{{ route('admin.quotations.create') }}" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">add</span>New Quotation</a>
         </div>
 

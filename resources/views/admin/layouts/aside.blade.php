@@ -3,14 +3,14 @@
         ? 'flex items-center gap-3 px-4 py-3 rounded-xl bg-white/70 text-primary font-semibold shadow-sm border border-white/80'
         : 'flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-white/50 hover:text-primary font-medium transition-colors';
     $links = [
-        ['admin.dashboard', 'admin.dashboard', 'dashboard', 'Dashboard'],
-        ['admin.quotations.*', 'admin.quotations.index', 'request_quote', 'Quotations'],
-        ['admin.products.*', 'admin.products.index', 'chair', 'Products'],
-        ['admin.categories.*', 'admin.categories.index', 'category', 'Categories'],
-        ['admin.companies.*', 'admin.companies.index', 'business', 'Companies'],
-        ['admin.settings.profile.*', 'admin.settings.profile.edit', 'account_circle', 'Profile & Logo'],
-        ['admin.settings.site.*', 'admin.settings.site.edit', 'tune', 'Site settings'],
-        ['admin.settings.terms.*', 'admin.settings.terms.edit', 'gavel', 'Terms & Conditions'],
+        ['admin.dashboard', 'admin.dashboard', 'dashboard', __('Dashboard')],
+        ['admin.quotations.*', 'admin.quotations.index', 'request_quote', __('Quotations')],
+        ['admin.products.*', 'admin.products.index', 'chair', __('Products')],
+        ['admin.categories.*', 'admin.categories.index', 'category', __('Categories')],
+        ['admin.companies.*', 'admin.companies.index', 'business', __('Companies')],
+        ['admin.settings.profile.*', 'admin.settings.profile.edit', 'account_circle', __('Profile & Logo')],
+        ['admin.settings.site.*', 'admin.settings.site.edit', 'tune', __('Site settings')],
+        ['admin.settings.terms.*', 'admin.settings.terms.edit', 'gavel', __('Terms & Conditions')],
     ];
 @endphp
 <aside id="sidebar" class="glass fixed left-0 top-0 h-screen w-64 z-40 flex flex-col rounded-none md:rounded-r-3xl border-l-0">

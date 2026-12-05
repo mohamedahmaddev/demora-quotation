@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Behind Render's HTTPS proxy: trust forwarded headers so URLs use https.
         $middleware->trustProxies(at: '*');
+
+        // Arabic-first, with an English switch (session backed).
+        $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

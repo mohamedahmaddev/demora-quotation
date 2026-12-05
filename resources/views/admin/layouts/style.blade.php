@@ -76,4 +76,13 @@
     }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: #d3c4ac; border-radius: 4px; }
+
+    /* Arabic (RTL): mirror the shell so the sidebar sits on the right. */
+    html[dir="rtl"] #sidebar { left: auto; right: 0; border-radius: 24px 0 0 24px; }
+    html[dir="rtl"] main { margin-left: 0; margin-right: 16rem; }
+    @media (max-width: 767px) {
+        html[dir="rtl"] main { margin-right: 0; }
+        html[dir="rtl"] #sidebar { transform: translateX(105%); }
+        html[dir="rtl"] body.nav-open #sidebar { transform: translateX(0); }
+    }
 </style>

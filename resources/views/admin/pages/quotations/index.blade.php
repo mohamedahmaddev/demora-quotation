@@ -1,44 +1,44 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Quotations')
+@section('title', __('Quotations'))
 
 @section('content')
 <div class="px-6 md:px-10 py-8">
     <div class="flex items-center justify-between mb-6">
         <div>
-            <h1 class="font-headline-md text-headline-md text-primary">Quotations</h1>
-            <p class="text-sm text-slate-500 mt-1">Create, track and print customer quotations.</p>
+            <h1 class="font-headline-md text-headline-md text-primary">{{ __("Quotations") }}</h1>
+            <p class="text-sm text-slate-500 mt-1">{{ __("Create, track and print customer quotations.") }}</p>
         </div>
         <a href="{{ route('admin.quotations.create') }}"
             class="bg-[#6d4c2f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#5a3d24] transition-colors shadow-sm flex items-center gap-1.5">
             <span class="material-symbols-outlined text-base">add</span>
-            New Quotation
+            {{ __("New Quotation") }}
         </a>
     </div>
 
     <form method="GET" class="flex flex-wrap gap-3 mb-5">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Search number or company..."
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __("Search number or company...") }}"
             class="bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm w-72 focus:ring-2 focus:ring-blue-100 focus:border-primary-container outline-none">
         <select name="status" class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm">
-            <option value="">All statuses</option>
+            <option value="">{{ __("All statuses") }}</option>
             @foreach(\App\Models\Quotation::STATUSES as $status)
-                <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
+                <option value="{{ $status }}" @selected(request('status') === $status)>{{ __($status) }}</option>
             @endforeach
         </select>
-        <button class="bg-slate-800 text-white text-sm font-medium px-4 py-2 rounded-lg">Filter</button>
+        <button class="bg-slate-800 text-white text-sm font-medium px-4 py-2 rounded-lg">{{ __("Filter") }}</button>
     </form>
 
     <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 overflow-hidden">
         <table class="w-full text-sm">
             <thead>
                 <tr class="text-left text-xs text-slate-500 uppercase tracking-wide border-b border-slate-100 bg-slate-50/60">
-                    <th class="px-5 py-3.5 font-semibold">Number</th>
-                    <th class="px-5 py-3.5 font-semibold">Company</th>
-                    <th class="px-5 py-3.5 font-semibold">Issue Date</th>
-                    <th class="px-5 py-3.5 font-semibold">Items</th>
+                    <th class="px-5 py-3.5 font-semibold">{{ __("Number") }}</th>
+                    <th class="px-5 py-3.5 font-semibold">{{ __("Company") }}</th>
+                    <th class="px-5 py-3.5 font-semibold">{{ __("Issue Date") }}</th>
+                    <th class="px-5 py-3.5 font-semibold">{{ __("Items") }}</th>
                     <th class="px-5 py-3.5 font-semibold">Total ({{ config('app.currency', 'EGP') }})</th>
-                    <th class="px-5 py-3.5 font-semibold">Status</th>
-                    <th class="px-5 py-3.5 font-semibold text-right">Actions</th>
+                    <th class="px-5 py-3.5 font-semibold">{{ __("Status") }}</th>
+                    <th class="px-5 py-3.5 font-semibold text-right">{{ __("Actions") }}</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">

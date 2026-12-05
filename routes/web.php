@@ -12,6 +12,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('login'));
 
+Route::get('/locale/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['ar', 'en'], true), 404);
+    session(['locale' => $locale]);
+    app()->setLocale($locale);
+
+    return redirect()->back();
+})->name('locale.switch');
+
 Route::get('/login', [AdminAuthController::class, 'login'])->name('login');
 Route::post('/submitlogin', [AdminAuthController::class, 'submitLogin'])->name('login.submit');
 
