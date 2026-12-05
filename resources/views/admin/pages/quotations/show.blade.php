@@ -66,8 +66,8 @@
         </div>
     </div>
 
-    <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-6">
-        <table class="w-full text-sm">
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-slate-100 overflow-x-auto mb-6">
+        <table class="w-full text-sm min-w-[640px]">
             <thead>
                 <tr class="text-left text-xs text-slate-500 uppercase tracking-wide border-b border-slate-100 bg-slate-50/60">
                     <th class="px-5 py-3.5 font-semibold w-10">#</th>
@@ -106,7 +106,7 @@
             <div class="flex justify-between w-72"><span class="text-slate-500">{{ __("Subtotal") }}</span><span class="font-semibold">{{ number_format((float) $quotation->subtotal, 2) }}</span></div>
             <div class="flex justify-between w-72"><span class="text-slate-500">{{ __("Discount") }}</span><span class="font-semibold">{{ number_format((float) $quotation->discount, 2) }}</span></div>
             <div class="flex justify-between w-72"><span class="text-slate-500">VAT ({{ (float) $quotation->vat_rate }}%)</span><span class="font-semibold">{{ number_format((float) $quotation->vat_amount, 2) }}</span></div>
-            <div class="flex justify-between w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold">Grand Total ({{ $quotation->currency }})</span><span class="font-bold text-primary">{{ number_format((float) $quotation->total, 2) }}</span></div>
+            <div class="flex justify-between w-72 border-t border-slate-200 pt-2 mt-1"><span class="font-bold">{{ __('Grand Total') }} ({{ $quotation->currency === 'EGP' ? 'ج.م' : $quotation->currency }})</span><span class="font-bold text-primary">{{ number_format((float) $quotation->total, 2) }}</span></div>
         </div>
     </div>
 

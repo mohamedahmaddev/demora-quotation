@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Product Catalog')
+@section('title', __('Product Catalog'))
 
 @section('content')
     <div class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop">
@@ -75,7 +75,7 @@
                                     @error('currency')<p class="mt-1 text-xs text-error">{{ $message }}</p>@enderror
                                 </div>
                                 <div>
-                                    <label for="cost" class="block font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Internal Cost ({{ old('currency') }})</label>
+                                    <label for="cost" class="block font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">{{ __('Internal Cost (:currency)', ['currency' => old('currency', \App\Models\Setting::value('currency', 'ج.م'))]) }}</label>
                                     <input id="cost" name="cost" min="0" step="0.01"
                                         class="w-full p-3 border border-outline-variant rounded text-body-md font-body-md input-focus-glow text-outline"
                                         type="number" value="{{ old('cost') }}" />

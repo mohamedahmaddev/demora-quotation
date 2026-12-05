@@ -12,7 +12,7 @@
                         <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>{{ __('Back to Catalog') }}</a>
                     <div class="mt-3 flex flex-wrap items-center gap-4">
                         <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">{{ $product->name }}</h2>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold {{ $product->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600' }}">{{ $product->is_active ? 'Active' : 'Inactive' }}</span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold {{ $product->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600' }}">{{ $product->is_active ? __('Active') : __('Inactive') }}</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
@@ -81,7 +81,7 @@
                         <div
                             class="flex items-center justify-between mb-stack-lg pb-stack-sm border-b border-outline-variant/50">
                             <h3 class="font-title-lg text-title-lg text-on-surface">{{ __('Product Media') }}</h3>
-                            <span class="font-body-md text-body-md text-on-surface-variant">{{ $product->images->count() }} Images</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant">{{ $product->images->count() }} {{ __('Images') }}</span>
                         </div>
                         <!-- Existing Media Grid -->
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-stack-md mb-stack-md">
@@ -122,7 +122,7 @@
                             class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">{{ __('Pricing & Inventory') }}</h3>
                         <div class="space-y-stack-md">
                             <div>
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Base Price ({{ $product->currency }})</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">{{ __('Base Price') }} ({{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }})</label>
                                 <div class="relative">
                                     <input name="price" required min="0" step="0.01"
                                         class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
@@ -137,7 +137,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Internal Cost ({{ $product->currency }})</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">{{ __('Internal Cost (:currency)', ['currency' => old('currency', $product->currency ?: \App\Models\Setting::value('currency', 'ج.م'))]) }}</label>
                                 <input name="cost" min="0" step="0.01" value="{{ old('cost', $product->cost) }}" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md" type="number" />
                             </div>
                             <div>

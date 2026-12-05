@@ -11,7 +11,7 @@
                 ['label' => __('Quotations'), 'value' => number_format($stats['quotes']), 'note' => __('issued')],
                 ['label' => __('Accepted'), 'value' => number_format($stats['accepted']), 'note' => __('quotations')],
                 ['label' => __('Accepted value'), 'value' => $money($stats['acceptedValue']), 'note' => __('of :total quoted', ['total' => $money($stats['value'])])],
-                ['label' => __('Last quotation'), 'value' => $stats['last'] ? $stats['last']->translatedFormat('d M Y') : '—', 'note' => __('average :v', ['v' => $money($stats['average'])])],
+                ['label' => __('Last quotation'), 'value' => $stats['last'] ? $stats['last']->translatedFormat('j F Y') : '—', 'note' => __('average :v', ['v' => $money($stats['average'])])],
             ];
         @endphp
         @foreach ($kpis as $kpi)
@@ -229,7 +229,7 @@
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Pricing Tier") }}</p>
-                                <p class="text-sm font-medium text-slate-900">{{ $company->pricing_tier ?? '—' }}</p>
+                                <p class="text-sm font-medium text-slate-900">{{ ['std' => __('Standard Commercial Tier (MSRP)'), 'partner' => __('Preferred B2B Partner (-10%)'), 'enterprise' => __('Enterprise VIP Contract (-15%)'), 'strategic' => __('Strategic Key Account (-20%)')][$company->pricing_tier] ?? '—' }}</p>
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Account Tier") }}</p>
@@ -302,7 +302,7 @@
                             </div>
                         @else
                             <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-center">
-                                <p class="text-sm text-slate-600">No additional contact persons registered.</p>
+                                <p class="text-sm text-slate-600">{{ __('No additional contact persons registered.') }}</p>
                             </div>
                         @endif
                     </div>

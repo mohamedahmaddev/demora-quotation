@@ -7,7 +7,7 @@
                         <span class="material-symbols-outlined" style="font-size: 16px;">arrow_back</span>رجوع للكتالوج</a>
                     <div class="mt-3 flex flex-wrap items-center gap-4">
                         <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">مكتب مدير تنفيذي</h2>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">Active</span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">نشط</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
@@ -17,9 +17,9 @@
             </div>
             <!-- Form Layout Grid -->
             <form id="product-delete-form" method="POST" action="http://localhost/products/1" class="hidden" onsubmit="return confirm('Delete this product?')">
-                <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">                <input type="hidden" name="_method" value="DELETE">            </form>
+                <input type="hidden" name="_token" value="LRqXnIDbt982BFbxnFytDSE5yiryCXRZ8zzDsgwE" autocomplete="off">                <input type="hidden" name="_method" value="DELETE">            </form>
             <form id="product-edit-form" method="POST" action="http://localhost/products/1" enctype="multipart/form-data" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter pb-gutter">
-                <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">                <input type="hidden" name="_method" value="PUT">                                <!-- Left Column (Main Info - 8 cols) -->
+                <input type="hidden" name="_token" value="LRqXnIDbt982BFbxnFytDSE5yiryCXRZ8zzDsgwE" autocomplete="off">                <input type="hidden" name="_method" value="PUT">                                <!-- Left Column (Main Info - 8 cols) -->
                 <div class="lg:col-span-8 flex flex-col gap-stack-lg">
                     <!-- Basic Information Card -->
                     <div
@@ -74,7 +74,7 @@
                         <div
                             class="flex items-center justify-between mb-stack-lg pb-stack-sm border-b border-outline-variant/50">
                             <h3 class="font-title-lg text-title-lg text-on-surface">صور المنتج</h3>
-                            <span class="font-body-md text-body-md text-on-surface-variant">0 Images</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant">0 صورة</span>
                         </div>
                         <!-- Existing Media Grid -->
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-stack-md mb-stack-md">
@@ -102,7 +102,7 @@
                             class="font-title-lg text-title-lg text-on-surface mb-stack-lg pb-stack-sm border-b border-outline-variant/50">الأسعار والمخزون</h3>
                         <div class="space-y-stack-md">
                             <div>
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Base Price (EGP)</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">سعر البيع (ج.م)</label>
                                 <div class="relative">
                                     <input name="price" required min="0" step="0.01"
                                         class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
@@ -117,7 +117,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">Internal Cost (EGP)</label>
+                                <label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">التكلفة الداخلية (EGP)</label>
                                 <input name="cost" min="0" step="0.01" value="" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-body-md" type="number" />
                             </div>
                             <div>
@@ -562,7 +562,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="LRqXnIDbt982BFbxnFytDSE5yiryCXRZ8zzDsgwE" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>

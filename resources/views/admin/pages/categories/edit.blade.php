@@ -1,12 +1,12 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Edit Category')
+@section('title', __('Edit Category'))
 
 @section('content')
     <div class="p-6 md:p-10 max-w-[900px] mx-auto w-full flex flex-col gap-8 flex-grow">
         <div class="border-b border-outline-variant pb-6">
             <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2 tracking-tight">{{ __('Edit Category') }}</h2>
-            <p class="font-body-md text-body-md text-on-surface-variant">Update {{ $category->name }}.</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">{{ __('Update') }} {{ $category->name }}.</p>
         </div>
 
         @if ($errors->any())

@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="LRqXnIDbt982BFbxnFytDSE5yiryCXRZ8zzDsgwE" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -350,15 +350,14 @@
                 <h2
                     class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-2 tracking-tight">
                     المنتجات</h2>
-                <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Browse our catalog of premium
-                    corporate office furniture. Filter by category, availability, or search by SKU.</p>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">تصفح الكتالوج، أو صفِّ حسب التصنيف أو التوفر، أو ابحث بكود المنتج.</p>
             </div>
             <form method="GET" action="http://localhost/products" class="flex flex-wrap items-center gap-3">
-                <label class="sr-only" for="product-search">Search products</label>
+                <label class="sr-only" for="product-search">بحث في المنتجات</label>
                 <input id="product-search" name="search" value="" type="search"
                     placeholder="ابحث بالاسم أو الكود"
                     class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                <label class="sr-only" for="product-category">Category</label>
+                <label class="sr-only" for="product-category">القسم</label>
                 <select id="product-category" name="category"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">كل الأقسام</option>
@@ -376,7 +375,7 @@
                                             <option value="5" >وحدات تخزين</option>
                                             <option value="13" >وحدات أرشفة</option>
                                     </select>
-                <label class="sr-only" for="product-status">Stock status</label>
+                <label class="sr-only" for="product-status">المخزون</label>
                 <select id="product-status" name="status"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">كل حالات المخزون</option>
@@ -384,7 +383,7 @@
                     <option value="low_stock" >كمية قليلة</option>
                     <option value="out_of_stock" >غير متوفر</option>
                 </select>
-                <label class="sr-only" for="product-wood">Wood type</label>
+                <label class="sr-only" for="product-wood">نوع الخشب</label>
                 <select id="product-wood" name="wood"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">كل أنواع الخشب</option>
@@ -407,7 +406,7 @@
                                     class="material-symbols-outlined text-6xl">chair</span></div>
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -416,19 +415,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">خزانة ملفات معدنية</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Steel Filing Cabinet</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 3,900.00</p>
+                                ج.م 3,900.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-ST-106</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             وحدات أرشفة · 14
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/10"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/10/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -440,7 +439,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                                                            Low Stock (5)
+                                                            كمية قليلة (5)
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -449,19 +448,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">طاولة اجتماعات</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Meeting Table 120 × 120</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 15,000.00</p>
+                                ج.م 15,000.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-TABLE-003</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             طاولات مجالس إدارة · 5
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/3"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/3/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -473,7 +472,7 @@
                                     class="material-symbols-outlined text-6xl">chair</span></div>
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                                                            Low Stock (4)
+                                                            كمية قليلة (4)
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -482,19 +481,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">طاولة اجتماعات 240 سم</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Boardroom Table 240 cm</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 18,500.00</p>
+                                ج.م 18,500.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-MT-104</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             طاولات مجالس إدارة · 4
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/8"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/8/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -506,7 +505,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -515,19 +514,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">طاولة ضيافة</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Hospitality Table</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 750.00</p>
+                                ج.م 750.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-TABLE-112</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             طاولات مجالس إدارة · 15
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/16"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/16/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -539,7 +538,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                                                            Low Stock (4)
+                                                            كمية قليلة (4)
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -548,19 +547,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">طقم أنتريه استقبال</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Reception Sofa Set</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 20,000.00</p>
+                                ج.م 20,000.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-RC-109</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             أطقم استقبال · 4
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/13"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/13/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -572,7 +571,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                                                            Low Stock (4)
+                                                            كمية قليلة (4)
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -581,19 +580,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">طقم أنتريه استقبال (مربعات)</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Reception Sofa Set (Square)</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 15,000.00</p>
+                                ج.م 15,000.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-RC-108</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             أطقم استقبال · 4
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/12"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/12/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -605,7 +604,7 @@
                                     class="material-symbols-outlined text-6xl">chair</span></div>
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -614,19 +613,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">كرسي انتظار مبطن</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Upholstered Visitor Chair</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 1,600.00</p>
+                                ج.م 1,600.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-CH-103</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             كراسي انتظار · 60
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/5"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/5/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -638,7 +637,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -647,19 +646,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">كرسي انتظار مدير (مربعات)</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Manager Waiting Chair (Square)</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 1,800.00</p>
+                                ج.م 1,800.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-CH-107</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             كراسي انتظار · 12
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/11"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/11/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -671,7 +670,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -680,19 +679,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">كرسي مدير</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Manager Chair</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 4,500.00</p>
+                                ج.م 4,500.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-CH-111</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             كراسي مديرين · 10
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/15"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/15/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -704,7 +703,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -713,19 +712,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">كرسي مدير شبك عالي الظهر</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">High-Back Mesh Manager Chair</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 5,500.00</p>
+                                ج.م 5,500.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-CH-102</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             كراسي مديرين · 17
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/4"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/4/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -737,7 +736,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -746,19 +745,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">كرسي موظفين مريح</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Comfortable Staff Chair</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 4,000.00</p>
+                                ج.م 4,000.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-CHAIR-002</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             كراسي موظفين · 42
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/2"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/2/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -770,7 +769,7 @@
                                     class="material-symbols-outlined text-6xl">chair</span></div>
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                                                            Low Stock (2)
+                                                            كمية قليلة (2)
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -779,19 +778,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">مكتب استقبال</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Reception Desk</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 11,000.00</p>
+                                ج.م 11,000.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-RC-105</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             استقبال · 2
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/9"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/9/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -803,7 +802,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -812,19 +811,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">مكتب مدير</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Manager Desk</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 10,000.00</p>
+                                ج.م 10,000.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-DESK-110</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             مكاتب تنفيذية · 6
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/14"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/14/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -836,7 +835,7 @@
                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -845,19 +844,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">مكتب مدير تنفيذي</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Executive Desk</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 12,000.00</p>
+                                ج.م 12,000.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-DESK-001</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             مكاتب تنفيذية · 8
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/1"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/1/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>
@@ -869,7 +868,7 @@
                                     class="material-symbols-outlined text-6xl">chair</span></div>
                                                 <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider text-primary">
-                                                            In Stock
+                                                            متوفر
                                                     </span>
                     </a>
                     <div class="p-stack-md flex flex-col flex-1">
@@ -878,19 +877,19 @@
                                 style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">مكتب موظف 120 سم</h3>
                                                             <p class="text-xs text-slate-500 mt-0.5">Staff Desk 120 cm</p>
                                                         <p class="font-title-lg text-title-lg text-primary mt-1">
-                                EGP 4,500.00</p>
+                                ج.م 4,500.00</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: DEM-DK-102</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
                             مكاتب موظفين · 25
-                            available</p>
+                            متاحة</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="http://localhost/products/6"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>عرض المنتج</a>
                             <a href="http://localhost/products/6/edit"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="تعديل المنتج"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>

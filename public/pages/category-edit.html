@@ -5,7 +5,7 @@
 <head><base href="/">
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>DEMORA Quotations - Edit Category </title>
+    <title>DEMORA Quotations - تعديل تصنيف </title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="LRqXnIDbt982BFbxnFytDSE5yiryCXRZ8zzDsgwE" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -328,7 +328,7 @@
             onclick="document.body.classList.add('nav-open');document.getElementById('nav-backdrop').classList.remove('hidden')">
             <span class="material-symbols-outlined">menu</span>
         </button>
-        <div class="hidden md:block font-semibold text-primary truncate min-w-0 text-sm md:text-base">Edit Category</div>
+        <div class="hidden md:block font-semibold text-primary truncate min-w-0 text-sm md:text-base">تعديل تصنيف</div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
         <a href="http://localhost/locale/en"
@@ -345,12 +345,12 @@
             <div class="p-6 md:p-10 max-w-[900px] mx-auto w-full flex flex-col gap-8 flex-grow">
         <div class="border-b border-outline-variant pb-6">
             <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2 tracking-tight">تعديل تصنيف</h2>
-            <p class="font-body-md text-body-md text-on-surface-variant">Update كراسي مكتبية.</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">تحديث كراسي مكتبية.</p>
         </div>
 
         
         <form method="POST" action="http://localhost/categories/1" enctype="multipart/form-data" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
-            <input type="hidden" name="_token" value="oiHrDRP6GouTFhavgPaKYmSK3qNmx0MSGytduM7q" autocomplete="off">            <input type="hidden" name="_method" value="PUT">            <div>
+            <input type="hidden" name="_token" value="LRqXnIDbt982BFbxnFytDSE5yiryCXRZ8zzDsgwE" autocomplete="off">            <input type="hidden" name="_method" value="PUT">            <div>
                 <label for="name" class="font-label-md text-label-md text-on-surface-variant block mb-1">الاسم<span class="text-error">*</span></label>
                 <input id="name" name="name" required maxlength="255" value="كراسي مكتبية" class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" />
             </div>

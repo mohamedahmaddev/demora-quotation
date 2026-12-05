@@ -11,15 +11,14 @@
                 <h2
                     class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-on-surface mb-2 tracking-tight">
                     {{ __('Products') }}</h2>
-                <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Browse our catalog of premium
-                    corporate office furniture. Filter by category, availability, or search by SKU.</p>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">{{ __('Browse the catalogue, filter by category or availability, or search by product code.') }}</p>
             </div>
             <form method="GET" action="{{ route('admin.products.index') }}" class="flex flex-wrap items-center gap-3">
-                <label class="sr-only" for="product-search">Search products</label>
+                <label class="sr-only" for="product-search">{{ __('Search products') }}</label>
                 <input id="product-search" name="search" value="{{ request('search') }}" type="search"
                     placeholder="{{ __("Search name or SKU") }}"
                     class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                <label class="sr-only" for="product-category">Category</label>
+                <label class="sr-only" for="product-category">{{ __('Category') }}</label>
                 <select id="product-category" name="category"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">{{ __("All Categories") }}</option>
@@ -27,7 +26,7 @@
                         <option value="{{ $category->id }}" @selected((string) request('category') === (string) $category->id)>{{ $category->name }}</option>
                     @endforeach
                 </select>
-                <label class="sr-only" for="product-status">Stock status</label>
+                <label class="sr-only" for="product-status">{{ __('Stock Level') }}</label>
                 <select id="product-status" name="status"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">{{ __("All stock levels") }}</option>
@@ -35,7 +34,7 @@
                     <option value="low_stock" @selected(request('status') === 'low_stock')>{{ __("Low Stock") }}</option>
                     <option value="out_of_stock" @selected(request('status') === 'out_of_stock')>{{ __("Out of Stock") }}</option>
                 </select>
-                <label class="sr-only" for="product-wood">Wood type</label>
+                <label class="sr-only" for="product-wood">{{ __('Wood type') }}</label>
                 <select id="product-wood" name="wood"
                     class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                     <option value="">{{ __("All wood types") }}</option>
@@ -69,13 +68,13 @@
                         <span
                             class="absolute top-3 left-3 inline-flex items-center px-2 py-1 rounded-full bg-surface/90 border border-outline-variant text-[10px] font-semibold uppercase tracking-wider {{ !$product->is_active ? 'text-outline' : ($product->stock_quantity === 0 ? 'text-error' : ($product->stock_quantity <= 5 ? 'text-secondary' : 'text-primary')) }}">
                             @if (!$product->is_active)
-                                Inactive
+                                {{ __('Inactive') }}
                             @elseif ($product->stock_quantity === 0)
-                                Out of Stock
+                                {{ __('Out of Stock') }}
                             @elseif ($product->stock_quantity <= 5)
-                                Low Stock ({{ $product->stock_quantity }})
+                                {{ __('Low Stock') }} ({{ $product->stock_quantity }})
                             @else
-                                In Stock
+                                {{ __('In Stock') }}
                             @endif
                         </span>
                     </a>
@@ -87,19 +86,19 @@
                                 <p class="text-xs text-slate-500 mt-0.5">{{ $product->name_en }}</p>
                             @endif
                             <p class="font-title-lg text-title-lg text-primary mt-1">
-                                {{ $product->currency }} {{ number_format((float) $product->price, 2) }}</p>
+                                {{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }} {{ number_format((float) $product->price, 2) }}</p>
                         </div>
                         <p class="font-label-md text-label-md text-outline mb-2">SKU: {{ $product->sku }}</p>
                         <p class="font-body-md text-body-md text-on-surface-variant mb-4">
-                            {{ $product->category ?: 'Uncategorized' }} · {{ number_format($product->stock_quantity) }}
-                            available</p>
+                            {{ $product->category ?: __('Uncategorized') }} · {{ number_format($product->stock_quantity) }}
+                            {{ __('available') }}</p>
                         <div class="mt-auto flex items-center gap-2 pt-2 border-t border-outline-variant/30">
                             <a href="{{ route('admin.products.show', $product) }}"
                                 class="flex-1 bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary border border-primary/20 font-label-md text-label-md py-2 rounded-DEFAULT transition-colors flex justify-center items-center gap-2"><span
                                     class="material-symbols-outlined text-[16px]">visibility</span>{{ __("View Product") }}</a>
                             <a href="{{ route('admin.products.edit', $product) }}"
                                 class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-DEFAULT border border-transparent hover:border-outline-variant transition-all"
-                                title="Edit product"><span class="material-symbols-outlined">edit</span></a>
+                                title="{{ __('Edit product') }}"><span class="material-symbols-outlined">edit</span></a>
                         </div>
                     </div>
                 </article>

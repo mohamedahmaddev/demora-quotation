@@ -46,7 +46,7 @@
                             <tr class="border-b border-outline-variant/50">
                                 <td class="py-3 px-4"><a href="{{ route('admin.products.show', $product) }}" class="text-primary hover:underline">{{ $product->name }}</a></td>
                                 <td class="py-3 px-4 font-mono text-sm text-on-surface-variant">{{ $product->sku }}</td>
-                                <td class="py-3 px-4 text-on-surface">{{ number_format((float) $product->price, 2) }} {{ $product->currency }}</td>
+                                <td class="py-3 px-4 text-on-surface">{{ number_format((float) $product->price, 2) }} {{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }}</td>
                             </tr>
                         @empty
                             <tr><td colspan="3" class="py-8 px-4 text-center text-on-surface-variant">No products in this category yet.</td></tr>

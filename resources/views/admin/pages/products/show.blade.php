@@ -18,12 +18,12 @@
                         <tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
                             <td class="py-3.5 px-4 font-semibold text-on-surface">{{ $product->sku }}</td>
                             <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->category_name ?: 'Uncategorized' }}</td>
-                            <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->finish ?: 'Not specified' }}</td>
-                            <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->material ?: 'Not specified' }}</td>
+                            <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->finish ?: __('Not specified') }}</td>
+                            <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->material ?: __('Not specified') }}</td>
                             <td class="py-3.5 px-4"><span
                                     class="inline-flex items-center gap-1.5 font-semibold text-xs {{ $product->stock_quantity > 0 ? 'text-tertiary' : 'text-error' }}"><span
                                         class="w-2 h-2 rounded-full {{ $product->stock_quantity > 0 ? 'bg-tertiary' : 'bg-error' }}"></span>{{ number_format($product->stock_quantity) }}
-                                    units</span></td>
+                                    {{ __('units') }}</span></td>
                             <td class="py-3.5 px-4 text-right font-medium text-on-surface">
                                 ${{ number_format((float) $product->price, 2) }}</td>
                         </tr>
@@ -31,7 +31,7 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                     <span class="font-label-md text-label-md uppercase text-outline">{{ __('UPC:') }}</span>
-                    <span class="font-medium text-on-surface">{{ $product->upc ?: 'Not provided' }}</span>
+                    <span class="font-medium text-on-surface">{{ $product->upc ?: __('Not provided') }}</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <span class="font-label-md text-label-md uppercase text-outline">{{ __('Category:') }}</span>
@@ -40,7 +40,7 @@
                 <div class="flex items-center gap-1.5">
                     <span class="font-label-md text-label-md uppercase text-outline">{{ __('Supplier:') }}</span>
                     <span
-                        class="font-medium text-primary">{{ $product->supplier ?: ($product->brand ?: 'Not provided') }}</span>
+                        class="font-medium text-primary">{{ $product->supplier ?: ($product->brand ?: __('Not provided')) }}</span>
                 </div>
                 @if ($product->brand)
                     <div class="flex items-center gap-1.5"><span
@@ -141,11 +141,11 @@
                                 <tr class="bg-surface-container-low">
                                     <td class="py-3 px-4 font-semibold text-on-surface w-1/3">{{ __('Material') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
-                                        {{ $product->material ?: 'Not specified' }}</td>
+                                        {{ $product->material ?: __('Not specified') }}</td>
                                 </tr>
                                 <tr class="bg-surface-container-lowest">
                                     <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Color / Finish') }}</td>
-                                    <td class="py-3 px-4 text-on-surface-variant">{{ $product->finish ?: 'Not specified' }}
+                                    <td class="py-3 px-4 text-on-surface-variant">{{ $product->finish ?: __('Not specified') }}
                                     </td>
                                 </tr>
                                 <tr class="bg-surface-container-low">
@@ -170,17 +170,17 @@
                                 <tr class="bg-surface-container-low">
                                     <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Kinematic Tilt Range') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
-                                        {{ $product->lead_time ?: 'Not specified' }}</td>
+                                        {{ $product->lead_time ?: __('Not specified') }}</td>
                                 </tr>
                                 <tr class="bg-surface-container-lowest">
                                     <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Supplier') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">
-                                        {{ $product->supplier ?: 'Not specified' }}</td>
+                                        {{ $product->supplier ?: __('Not specified') }}</td>
                                 </tr>
                                 <tr class="bg-surface-container-low">
                                     <td class="py-3 px-4 font-semibold text-on-surface">{{ __('Environmental Standards') }}</td>
                                     <td class="py-3 px-4 text-on-surface-variant">UPC:
-                                        {{ $product->upc ?: 'Not provided' }}</td>
+                                        {{ $product->upc ?: __('Not provided') }}</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -225,14 +225,14 @@
                                 <td class="py-3.5 px-4 font-semibold text-on-surface">{{ $product->sku }}</td>
                                 <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->width ?: '—' }} ×
                                     {{ $product->height ?: '—' }} × {{ $product->depth ?: '—' }} in</td>
-                                <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->finish ?: 'Not specified' }}
+                                <td class="py-3.5 px-4 text-on-surface-variant">{{ $product->finish ?: __('Not specified') }}
                                 </td>
                                 <td class="py-3.5 px-4 text-on-surface-variant">
-                                    {{ $product->material ?: 'Not specified' }}</td>
+                                    {{ $product->material ?: __('Not specified') }}</td>
                                 <td class="py-3.5 px-4"><span
                                         class="inline-flex items-center gap-1.5 font-semibold text-xs {{ $product->stock_quantity > 0 ? 'text-tertiary' : 'text-error' }}"><span
                                             class="w-2 h-2 rounded-full {{ $product->stock_quantity > 0 ? 'bg-tertiary' : 'bg-error' }}"></span>{{ number_format($product->stock_quantity) }}
-                                        units</span></td>
+                                        {{ __('units') }}</span></td>
                                 <td class="py-3.5 px-4 text-right font-medium text-on-surface">
                                     ${{ number_format((float) $product->price, 2) }}</td>
                             </tr>
@@ -256,20 +256,20 @@
                 <div class="p-4 rounded-xl bg-surface-container-low space-y-3">
                     <div class="flex items-baseline justify-between">
                         <span class="font-label-md text-label-md uppercase text-outline">{{ __('List MSRP (Single)') }}</span>
-                        <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ $product->currency }}
+                        <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }}
                             {{ number_format((float) $product->price, 2) }}</span>
                     </div>
                 </div>
                 <div class="p-4 rounded-xl bg-secondary-fixed/40 space-y-2">
                     @if ($product->cost !== null)
                         <div class="flex items-center justify-between text-xs"><span
-                                class="font-label-md text-label-md uppercase text-on-secondary-fixed-variant">{{ __('Unit Cost') }}</span><span class="font-bold text-on-secondary-fixed">{{ $product->currency }}
+                                class="font-label-md text-label-md uppercase text-on-secondary-fixed-variant">{{ __('Unit Cost') }}</span><span class="font-bold text-on-secondary-fixed">{{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }}
                                 {{ number_format((float) $product->cost, 2) }}</span></div>
                         @if ($marginPercent !== null)
                             <div class="flex items-center justify-between text-xs"><span
                                     class="text-on-secondary-fixed-variant">{{ __('Gross Margin') }}</span><span
                                     class="font-bold text-tertiary">{{ number_format($marginPercent, 1) }}%
-                                    ({{ $product->currency }}
+                                    ({{ $product->currency === 'EGP' ? 'ج.م' : $product->currency }}
                                     {{ number_format((float) $product->price - (float) $product->cost, 2) }})</span></div>
                             <div class="w-full h-1.5 rounded-full bg-secondary-fixed overflow-hidden mt-1">
                                 <div class="h-full bg-tertiary rounded-full"
