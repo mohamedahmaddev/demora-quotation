@@ -14,6 +14,10 @@
         }
         return asset('storage/'.$path);
     };
+    $siteSettings = \App\Http\Controllers\Admin\SettingController::all();
+    $design = request('design') ?: \App\Http\Controllers\Admin\SettingController::design();
+    if (! array_key_exists($design, \App\Http\Controllers\Admin\SettingController::DESIGNS)) { $design = 'classic'; }
+    $currency = $siteSettings['currency'];
     $brown = '#6d4c2f';
     $brownDark = '#5a3d24';
     $gold = '#c49a5c';
@@ -112,18 +116,24 @@
             font-size: 14px;
         }
     </style>
+    @include('quotations.partials.design-'.$design)
 </head>
 <body>
 @unless($pdf)
 <div class="no-print" style="position:sticky;top:0;background:#4a3220;color:#fff;padding:10px 16px;direction:ltr;display:flex;gap:10px;align-items:center;font-family:sans-serif;">
     <button onclick="window.print()" style="background:#c49a5c;border:none;color:#fff;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:700;">طباعة / Print</button>
     <a href="{{ route('admin.quotations.pdf', $quotation) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
+    <span style="color:#c9b48d;font-size:12px;">التصميم:</span>
+    @foreach(\App\Http\Controllers\Admin\SettingController::DESIGNS as $key => $label)
+        <a href="{{ route('admin.quotations.print', $quotation) }}?design={{ $key }}"
+           style="font-size:12px;padding:4px 10px;border-radius:999px;text-decoration:none;{{ $design === $key ? 'background:#c49a5c;color:#fff;font-weight:700;' : 'color:#e8dcc6;border:1px solid rgba(255,255,255,.25);' }}">{{ $label }}</a>
+    @endforeach
     <a href="{{ route('admin.quotations.show', $quotation) }}" style="color:#cbd5e1;text-decoration:none;margin-left:auto;">&larr; Back to quotation</a>
 </div>
 @endunless
 
 {{-- Top gold/brown strip --}}
-<table width="100%" cellpadding="0" cellspacing="0">
+<table class="top-strip" width="100%" cellpadding="0" cellspacing="0">
     <tr>
         <td style="height:8px;background-color:{{ $gold }};" width="15%"></td>
         <td style="height:8px;background-color:{{ $brown }};"></td>
@@ -190,8 +200,8 @@
             <th width="14%">صورة المنتج</th>
             <th width="37%">اسم المنتج و التفاصيل</th>
             <th width="9%">الكمية</th>
-            <th width="16%">سعر الوحدة<br>(ج.م)</th>
-            <th width="19%">الإجمالي<br>(ج.م)</th>
+            <th width="16%">سعر الوحدة<br>({{ $currency }})</th>
+            <th width="19%">الإجمالي<br>({{ $currency }})</th>
         </tr>
     </thead>
     <tbody>
@@ -266,7 +276,7 @@
     <tr>
         <td width="45%">
             <div style="font-weight:800;font-size:16px;color:{{ $brownDark }};">مع خالص التقدير والاحترام ،،،</div>
-            <div style="font-weight:700;margin-top:8px;">إدارة شركة ديمورا للأثاث المكتبي</div>
+            <div style="font-weight:700;margin-top:8px;">إدارة {{ $siteSettings['company_name_ar'] }}</div>
             <div style="margin-top:40px;border-bottom:1px solid #b6a68c;width:60%;"></div>
             <div style="color:#8a7a63;margin-top:4px;">التوقيع</div>
         </td>
@@ -278,7 +288,7 @@
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;">
     <tr>
         <td class="footer-band">
-            <span dir="ltr">01026347050 - 01029601740 &nbsp;|&nbsp; demorafurniture123@gmail.com</span> &nbsp;|&nbsp; مصر - القاهرة
+            <span dir="ltr">{{ $siteSettings['company_phone'] }} &nbsp;|&nbsp; {{ $siteSettings['company_email'] }}</span> &nbsp;|&nbsp; {{ $siteSettings['company_address'] }}
         </td>
     </tr>
     <tr>

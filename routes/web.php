@@ -35,6 +35,10 @@ Route::middleware('auth')->as('admin.')->group(function () {
     Route::put('/settings/password', [ProfileController::class, 'updatePassword'])->name('settings.password.update');
     Route::put('/settings/branding', [ProfileController::class, 'updateBranding'])->name('settings.branding.update');
 
+    Route::get('/settings/site', [SettingController::class, 'site'])->name('settings.site.edit');
+    Route::put('/settings/site', [SettingController::class, 'updateSite'])->name('settings.site.update');
+
+    // Kept so old links keep working; both now open the single site settings page.
     Route::get('/settings/terms', [SettingController::class, 'edit'])->name('settings.terms.edit');
     Route::put('/settings/terms', [SettingController::class, 'update'])->name('settings.terms.update');
 });

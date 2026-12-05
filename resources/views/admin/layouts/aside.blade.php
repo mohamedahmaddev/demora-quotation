@@ -9,6 +9,7 @@
         ['admin.categories.*', 'admin.categories.index', 'category', 'Categories'],
         ['admin.companies.*', 'admin.companies.index', 'business', 'Companies'],
         ['admin.settings.profile.*', 'admin.settings.profile.edit', 'account_circle', 'Profile & Logo'],
+        ['admin.settings.site.*', 'admin.settings.site.edit', 'tune', 'إعدادات الموقع / Site settings'],
         ['admin.settings.terms.*', 'admin.settings.terms.edit', 'gavel', 'Terms & Conditions'],
     ];
 @endphp

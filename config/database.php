@@ -97,6 +97,13 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Neon serves connections through pgbouncer, which keeps server-side
+            // prepared statements alive across client connections. When a migration
+            // adds a column, those cached plans fail with "cached plan must not change
+            // result type". Emulating prepares client-side avoids server-side plans.
+            'options' => extension_loaded('pdo_pgsql') ? array_filter([
+                PDO::ATTR_EMULATE_PREPARES => (bool) env('DB_EMULATE_PREPARES', true),
+            ]) : [],
         ],
 
         'sqlsrv' => [
