@@ -12,20 +12,17 @@
 {{-- Premium dark cover --}}
 <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;page-break-after:always;">
     <tr>
-        <td align="center" valign="middle" style="height:272mm;background-color:{{ $ink }};padding:0;">
-            <table width="94%" cellpadding="0" cellspacing="0" style="width:94%;border:1px solid {{ $goldLine }};">
-              <tr><td align="center" style="padding:16mm 8mm;">
-                <img src="{{ $creamLogo }}" style="width:74mm;" alt="DEMORA">
-                <div style="height:1px;background-color:{{ $goldLine }};width:60mm;margin:9mm auto 0 auto;"></div>
-                <div style="font-size:46px;font-weight:800;color:#f3e7d2;margin-top:9mm;letter-spacing:2px;">عرض سعر</div>
-                <div style="font-size:15px;letter-spacing:11px;color:{{ $goldLine }};margin-top:4mm;">QUOTATION</div>
-                <div style="height:1px;background-color:{{ $goldLine }};width:60mm;margin:9mm auto 0 auto;"></div>
-                <div style="color:#d8c7ad;font-size:12px;margin-top:9mm;">{{ $quotation->quotation_number }} &nbsp;·&nbsp; {{ $quotation->issue_date->format('d / m / Y') }}</div>
-              </td></tr>
+        <td align="center" valign="middle" style="height:272mm;background-color:{{ $ink }};">
+            <table width="168mm" cellpadding="0" cellspacing="0" style="width:168mm;">
+                <tr>
+                    <td align="center" style="border-top:1px solid {{ $goldLine }};border-bottom:1px solid {{ $goldLine }};padding:20mm 6mm;">
+                        <img src="{{ $creamLogo }}" style="width:74mm;" alt="DEMORA">
+                        <div style="font-size:42px;font-weight:800;color:#f6ecdb;margin-top:14mm;line-height:1.4;">عرض سعر</div>
+                        <div style="font-size:13px;letter-spacing:8px;color:{{ $goldLine }};margin-top:12mm;line-height:1.2;">QUOTATION</div>
+                        <div style="font-size:12px;color:#cbb79b;margin-top:11mm;" dir="ltr">{{ $quotation->quotation_number }} &nbsp;·&nbsp; {{ $quotation->issue_date->format('d / m / Y') }}</div>
+                    </td>
+                </tr>
             </table>
-            <div style="color:#a08b6f;font-size:11px;margin-top:10mm;">
-                {{ $siteSettings['company_name'] ?? '' }} &nbsp;|&nbsp; {{ $siteSettings['company_phone'] ?? '' }} &nbsp;|&nbsp; {{ $siteSettings['company_email'] ?? '' }}
-            </div>
         </td>
     </tr>
 </table>

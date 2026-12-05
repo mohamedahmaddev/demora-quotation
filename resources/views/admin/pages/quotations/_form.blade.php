@@ -66,8 +66,18 @@
                 </div>
                 <div>
                     <label class="{{ $labelClass }}">{{ __("Issue Date") }} <span class="text-red-500">*</span></label>
-                    <input type="date" name="issue_date" id="issue_date" lang="ar-EG" dir="ltr" required value="{{ old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')) }}" class="{{ $inputClass }}">
-                    <div class="text-[10px] text-slate-400 mt-0.5" id="issue_date_hint" dir="ltr"></div>
+                    <div class="relative">
+                        <input type="text" id="issue_date_text" dir="ltr" inputmode="numeric" placeholder="dd/mm/yyyy" autocomplete="off"
+                            value="{{ old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')) ? \Carbon\Carbon::parse(old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')))->format('d/m/Y') : '' }}"
+                            class="{{ $inputClass }} pe-9">
+                        <button type="button" id="issue_date_pick" aria-label="{{ __('Pick a date') }}"
+                            class="absolute inset-y-0 end-1 my-auto h-8 w-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+                        </button>
+                        <input type="date" name="issue_date" id="issue_date" required
+                            value="{{ old('issue_date', $editing ? $quotation->issue_date->format('Y-m-d') : now()->format('Y-m-d')) }}"
+                            style="position:absolute;inset-inline-end:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;">
+                    </div>
                     @error('issue_date') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
@@ -275,15 +285,33 @@ function recalc() {
     document.getElementById('t-total').textContent = fmt(total);
 }
 
+/* Day-first date field: what he types and sees is dd/mm/yyyy; the form still submits Y-m-d. */
 const issueDate = document.getElementById('issue_date');
-function showDateHint() {
-    const el = document.getElementById('issue_date_hint');
-    if (!el || !issueDate || !issueDate.value) return;
-    const [y, m, d] = issueDate.value.split('-');
-    el.textContent = `${d} / ${m} / ${y}`;
+const issueDateText = document.getElementById('issue_date_text');
+const isoToText = v => { const [y, m, d] = (v || '').split('-'); return (d && m && y) ? `${d}/${m}/${y}` : ''; };
+const textToIso = v => {
+    const m = (v || '').match(/^\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})\s*$/);
+    if (!m) return null;
+    let [, d, mo, y] = m;
+    if (y.length === 2) y = '20' + y;
+    return `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+};
+if (issueDateText && issueDate) {
+    issueDateText.value = isoToText(issueDate.value);
+    issueDateText.addEventListener('input', () => {
+        const iso = textToIso(issueDateText.value);
+        if (iso) issueDate.value = iso;
+    });
+    issueDateText.addEventListener('blur', () => {
+        const iso = textToIso(issueDateText.value);
+        if (iso) { issueDate.value = iso; issueDateText.value = isoToText(iso); }
+    });
+    issueDate.addEventListener('change', () => { issueDateText.value = isoToText(issueDate.value); });
+    document.getElementById('issue_date_pick')?.addEventListener('click', () => {
+        if (typeof issueDate.showPicker === 'function') { try { issueDate.showPicker(); return; } catch (e) {} }
+        issueDate.click();
+    });
 }
-issueDate?.addEventListener('change', showDateHint);
-showDateHint();
 
 document.getElementById('toggle-more')?.addEventListener('click', function () {
     document.getElementById('more-fields').classList.toggle('hidden');

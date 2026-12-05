@@ -9,31 +9,28 @@
     $money = fn ($n) => number_format((float) $n, 0);
     $ink = '#241a13';
 @endphp
-<table width="186mm" cellpadding="0" cellspacing="0" style="width:186mm;page-break-after:always;">
+<table width="186mm" cellpadding="0" cellspacing="0" style="width:186mm;">
+    <tr><td width="186mm" style="padding:0;"><img src="{{ $coverLandscape }}" style="width:186mm;height:104mm;"></td></tr>
     <tr>
-        <td width="186mm" style="width:186mm;height:104mm;background-image:url('{{ $coverLandscape }}');background-image-resize:5;background-repeat:no-repeat;background-position:center center;padding:0;">
-            <table width="100%" cellpadding="0" cellspacing="0">
-                <tr><td style="padding:9mm 10mm 0 10mm;"><img src="{{ $whiteLogo }}" style="width:58mm;"></td></tr>
-                <tr><td style="padding:26mm 10mm 0 10mm;">
-                    <div style="font-size:58px;font-weight:800;color:#ffffff;line-height:1;">عرض سعر</div>
-                    <div style="font-size:13px;letter-spacing:9px;color:#f3e7d2;margin-top:4mm;">QUOTATION</div>
-                </td></tr>
-            </table>
+        <td style="background-color:{{ $ink }};padding:9mm 10mm;">
+            <img src="{{ $whiteLogo }}" style="width:56mm;">
+            <div style="font-size:44px;font-weight:800;color:#ffffff;line-height:1.35;margin-top:5mm;">عرض سعر</div>
+            <div style="font-size:12px;letter-spacing:8px;color:#b8893b;margin-top:4mm;">QUOTATION</div>
         </td>
     </tr>
     <tr>
-        <td style="background-color:{{ $ink }};padding:7mm 10mm;">
-            <table width="100%" cellpadding="0" cellspacing="0">
+        <td style="background-color:#f6f1e8;padding:8mm 10mm;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
                 <tr>
                     <td valign="bottom">
                         <div style="font-size:9px;letter-spacing:2px;color:#b8893b;">CUSTOMER</div>
-                        <div style="font-size:26px;font-weight:800;color:#ffffff;line-height:1.2;">{{ $quotation->company->name }}</div>
-                        @if ($quotation->project_name)<div style="font-size:11px;color:#d8c7ad;margin-top:1mm;">{{ $quotation->project_name }}</div>@endif
+                        <div style="font-size:24px;font-weight:800;color:{{ $ink }};line-height:1.2;">{{ $quotation->company->name }}</div>
+                        @if ($quotation->project_name)<div style="font-size:11px;color:#6b5b4a;margin-top:1mm;">{{ $quotation->project_name }}</div>@endif
                     </td>
                     <td valign="bottom" style="text-align:left;">
                         <div style="font-size:9px;letter-spacing:2px;color:#b8893b;">QUOTATION NO.</div>
-                        <div style="font-size:20px;font-weight:800;color:#ffffff;" dir="ltr">{{ $quotation->quotation_number }}</div>
-                        <div style="font-size:10px;color:#d8c7ad;" dir="ltr">{{ $quotation->issue_date->format('d / m / Y') }}</div>
+                        <div style="font-size:18px;font-weight:800;color:{{ $ink }};" dir="ltr">{{ $quotation->quotation_number }}</div>
+                        <div style="font-size:10px;color:#6b5b4a;" dir="ltr">{{ $quotation->issue_date->format('d / m / Y') }}</div>
                     </td>
                 </tr>
             </table>
@@ -41,7 +38,7 @@
     </tr>
     <tr>
         <td style="padding:7mm 10mm 0 10mm;">
-            <table width="100%" cellpadding="0" cellspacing="0">
+            <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
                 <tr>
                     <td width="25%" style="border-top:2px solid {{ $ink }};padding-top:3mm;">
                         <div style="font-size:8px;letter-spacing:2px;color:#b8893b;">VALIDITY</div>
@@ -65,9 +62,11 @@
     </tr>
 </table>
 
+
+{{-- Products as cards --}}
 @foreach ($items as $i => $item)
     @php $img = $itemImage($item->image_path); @endphp
-    <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;margin-bottom:4mm;border:1px solid #e8dcc6;">
+    <table width="186mm" cellpadding="0" cellspacing="0" style="width:186mm;margin-bottom:4mm;border:1px solid #e8dcc6;">
         <tr>
             <td width="34mm" style="padding:3mm;vertical-align:top;background-color:#faf7f1;">
                 @if ($img)<img src="{{ $img }}" style="width:28mm;height:auto;">@else<div style="width:28mm;height:22mm;background-color:#f0e9dd;"></div>@endif
@@ -88,9 +87,9 @@
     </table>
 @endforeach
 
-<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:4mm;">
+<table width="186mm" cellpadding="0" cellspacing="0" style="width:186mm;margin-top:4mm;">
     <tr><td style="background-color:{{ $ink }};padding:6mm 8mm;">
-        <table width="100%" cellpadding="0" cellspacing="0">
+        <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
             <tr>
                 <td style="color:#d8c7ad;font-size:10px;">الإجمالي قبل الخصم<div style="color:#ffffff;font-size:14px;font-weight:700;margin-top:1mm;">{{ $money($quotation->subtotal) }}</div></td>
                 <td style="color:#d8c7ad;font-size:10px;">الخصم<div style="color:#ffffff;font-size:14px;font-weight:700;margin-top:1mm;">{{ $money($quotation->discount) }}</div></td>
@@ -102,7 +101,7 @@
 </table>
 
 @if ($advLines)
-<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:6mm;"><tr><td>
+<table width="186mm" cellpadding="0" cellspacing="0" style="width:186mm;margin-top:6mm;"><tr><td>
     <div style="font-size:9px;letter-spacing:3px;color:#b8893b;margin-bottom:2mm;">WHY DEMORA &nbsp;·&nbsp; مميزات التعامل</div>
     @foreach ($advLines as $line)
         <div style="font-size:11px;color:#3a2c1c;border-bottom:1px solid #efe6d8;padding:2mm 0;">{{ $line }}</div>

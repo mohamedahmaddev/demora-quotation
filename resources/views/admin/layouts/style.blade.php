@@ -73,16 +73,17 @@
         #items-body tr { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: 1rem; margin-bottom: .9rem;
             background: rgba(255,255,255,.6); border: 1px solid rgba(184,137,59,.25); border-radius: 1rem; position: relative; }
         #items-body td { padding: 0 !important; }
-        #items-body td:nth-child(1) { display: none; }
-        #items-body td:nth-child(2) { display: none; }
-        #items-body td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; }
-        #items-body td:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
-        #items-body td:nth-child(5) { grid-column: 1; }
-        #items-body td:nth-child(6) { grid-column: 2; }
-        #items-body td:nth-child(5)::before { content: 'Qty'; display:block; font-size:.7rem; color:#8c7a66; margin-bottom:.15rem; }
-        #items-body td:nth-child(6)::before { content: 'Unit price'; display:block; font-size:.7rem; color:#8c7a66; margin-bottom:.15rem; }
-        #items-body td:nth-child(7) { grid-column: 1 / -1; text-align: right; font-size: 1rem; color:#4a3220; }
-        #items-body td:nth-child(7)::before { content: 'Line total: '; font-weight: 400; color:#8c7a66; font-size:.8rem; }
+        #items-body td:nth-child(1), #items-body td:nth-child(2), #items-body .cell-product { display: none; }
+        #items-body .cell-name { grid-column: 1 / -1; grid-row: 1; }
+        #items-body .cell-qty { grid-column: 1; grid-row: 2; }
+        #items-body .cell-price { grid-column: 2; grid-row: 2; }
+        #items-body .cell-total { grid-column: 1 / -1; grid-row: 3; text-align: start; font-size: 1rem; color:#4a3220; }
+        #items-body .cell-qty::before { content: 'Qty'; display:block; font-size:.7rem; color:#8c7a66; margin-bottom:.15rem; }
+        #items-body .cell-price::before { content: 'Unit price'; display:block; font-size:.7rem; color:#8c7a66; margin-bottom:.15rem; }
+        #items-body .cell-total::before { content: 'Line total: '; font-weight: 400; color:#8c7a66; font-size:.8rem; }
+        html[dir="rtl"] #items-body .cell-qty::before { content: 'الكمية'; }
+        html[dir="rtl"] #items-body .cell-price::before { content: 'سعر الوحدة'; }
+        html[dir="rtl"] #items-body .cell-total::before { content: 'إجمالي البند: '; }
         #items-body td:nth-child(8) { position: absolute; top: .4rem; inset-inline-end: .4rem; inset-inline-start: auto; right: auto; }
         html[dir="rtl"] #items-body td:nth-child(5)::before { content: 'الكمية'; }
         html[dir="rtl"] #items-body td:nth-child(6)::before { content: 'سعر الوحدة'; }
