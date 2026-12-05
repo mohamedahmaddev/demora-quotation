@@ -51,6 +51,7 @@ class QuotationController extends Controller
 
         return redirect()
             ->route('admin.quotations.show', $quotation)
+            ->with('wa_ready', $request->input('then') === 'whatsapp')
             ->with('success', __('Quotation :number created. You can download it as PDF, Word or PowerPoint below.', ['number' => $quotation->quotation_number]));
     }
 

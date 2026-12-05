@@ -199,6 +199,11 @@
                 <button type="submit" class="bg-[#6d4c2f] text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-[#5a3d24] transition-colors shadow-sm">
                     {{ $editing ? __("Save Changes") : __("Create Quotation") }}
                 </button>
+                @unless($editing)
+                <button type="submit" name="then" value="whatsapp" class="bg-[#25D366] text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-[#1ebe5a] transition-colors shadow-sm">
+                    {{ __("Create and send on WhatsApp") }}
+                </button>
+                @endunless
             </div>
         </div>
     </form>

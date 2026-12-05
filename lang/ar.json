@@ -482,5 +482,12 @@
     "Out of stock": "نفد المخزن",
     "Latest quotations": "أحدث العروض",
     "Unnamed item": "بند بدون اسم",
-    "Expiring soon": "قربت صلاحيتها تنتهي"
+    "Expiring soon": "قربت صلاحيتها تنتهي",
+    "Send on WhatsApp": "ابعت على واتساب",
+    "DEMORA quotation :number": "عرض سعر ديمورا رقم :number",
+    "Preparing PDF...": "جاري تجهيز الـPDF...",
+    "PDF downloaded. WhatsApp Web is open: choose the customer and attach the file.": "اتحمّل الـPDF وفتحنا واتساب ويب: اختار العميل وارفق الملف.",
+    "Could not prepare the PDF. Try again.": "مقدرناش نجهّز الـPDF. جرّب تاني.",
+    "Create and send on WhatsApp": "إنشاء وإرسال على واتساب",
+    "The quotation is saved. Tap \"Send on WhatsApp\" to attach the PDF and pick the customer.": "تم حفظ عرض السعر. اضغط «ابعت على واتساب» عشان يتجهز الـPDF وتختار العميل."
 }

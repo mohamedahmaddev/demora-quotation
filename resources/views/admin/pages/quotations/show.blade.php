@@ -31,6 +31,13 @@
         </div>
     
     <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="wa-share" data-pdf="{{ route('admin.quotations.pdf', $quotation) }}" data-name="{{ $quotation->quotation_number }}.pdf"
+                data-text="{{ __('DEMORA quotation :number', ['number' => $quotation->quotation_number]) }}{{ in_array($quotation->status, ['sent','accepted']) ? ' - '.$quotation->publicUrl() : '' }}"
+                data-busy="{{ __('Preparing PDF...') }}" data-fallback="{{ __('PDF downloaded. WhatsApp Web is open: choose the customer and attach the file.') }}" data-failed="{{ __('Could not prepare the PDF. Try again.') }}"
+                class="bg-[#25D366] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#1ebe5a] flex items-center gap-1.5 {{ session('wa_ready') ? 'ring-4 ring-[#25D366]/40 animate-pulse' : '' }}">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5-1.6A9.9 9.9 0 1 0 12.04 2Zm5.8 14c-.25.7-1.4 1.3-1.95 1.35-.5.05-1.1.07-1.75-.12-.4-.13-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.75-4.2-.14-.2-1.1-1.5-1.1-2.8s.7-2 .95-2.25c.25-.27.55-.33.73-.33h.52c.17 0 .4-.06.6.45.25.6.85 2.1.92 2.25.07.15.12.33.02.52-.1.2-.15.33-.3.5-.15.18-.3.38-.45.5-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.1 1.3 2.4 1.45.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.8 2.02.95.3.15.5.22.57.35.07.12.07.72-.18 1.4Z"/></svg>
+                {{ __('Send on WhatsApp') }}
+            </button>
             <a href="{{ route('admin.quotations.print', $quotation) }}" target="_blank"
                 class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-50 flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-base">print</span> {{ __('Print') }}
@@ -54,6 +61,9 @@
         </div>
     </div>
 
+    @if(session('wa_ready'))
+    <div class="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-800">{{ __('The quotation is saved. Tap "Send on WhatsApp" to attach the PDF and pick the customer.') }}</div>
+    @endif
     <div class="mb-6 p-4 rounded-xl bg-white border border-slate-200">
         <div class="text-xs font-semibold text-slate-500 mb-2">{{ __('Public link for the customer') }}</div>
         <div class="flex flex-wrap items-center gap-2">
@@ -118,4 +128,32 @@
 
     <a href="{{ route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary">&larr; All quotations</a>
 </div>
+<div id="wa-toast" class="hidden fixed bottom-4 inset-x-4 md:inset-x-auto md:right-6 md:w-96 z-50 bg-slate-900 text-white text-sm rounded-xl px-4 py-3 shadow-lg"></div>
+<script>
+(function () {
+    var b = document.getElementById('wa-share'); if (!b) return;
+    var toast = document.getElementById('wa-toast');
+    function say(m) { toast.textContent = m; toast.classList.remove('hidden'); setTimeout(function(){ toast.classList.add('hidden'); }, 7000); }
+    b.addEventListener('click', async function () {
+        var label = b.innerHTML; b.disabled = true; b.textContent = b.dataset.busy;
+        try {
+            var r = await fetch(b.dataset.pdf, { credentials: 'same-origin' });
+            if (!r.ok) throw new Error('pdf');
+            var blob = await r.blob();
+            var file = new File([blob], b.dataset.name, { type: 'application/pdf' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try { await navigator.share({ files: [file], text: b.dataset.text }); }
+                catch (e) { if (e.name !== 'AbortError') throw e; }
+            } else {
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob); a.download = b.dataset.name;
+                document.body.appendChild(a); a.click(); a.remove();
+                window.open('https://web.whatsapp.com/', '_blank', 'noopener');
+                say(b.dataset.fallback);
+            }
+        } catch (e) { say(b.dataset.failed); }
+        b.disabled = false; b.innerHTML = label;
+    });
+})();
+</script>
 @endsection
