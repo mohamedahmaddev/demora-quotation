@@ -52,6 +52,26 @@ class Quotation extends Model
         });
     }
 
+    /** Last day the offer is valid: issue date plus validity days. */
+    public function validUntil(): \Illuminate\Support\Carbon
+    {
+        return \Illuminate\Support\Carbon::parse($this->issue_date)->startOfDay()->addDays((int) $this->validity_days);
+    }
+
+    /**
+     * What an anonymous visitor may see: "open" (sent or accepted and in date),
+     * "expired" (in a viewable status but past its date) or "unavailable"
+     * (draft or rejected, never shared by link).
+     */
+    public function publicState(): string
+    {
+        if (! in_array($this->status, ['sent', 'accepted'], true)) {
+            return 'unavailable';
+        }
+
+        return now()->startOfDay()->gt($this->validUntil()) ? 'expired' : 'open';
+    }
+
     public function publicUrl(): string
     {
         $url = route('quotations.public.show', $this->public_token);

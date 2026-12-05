@@ -112,4 +112,38 @@ class PublicQuotationTest extends TestCase
         $this->get('/analytics')->assertRedirect('/login');
         $this->get('/products')->assertRedirect('/login');
     }
+
+    public function test_expired_draft_and_rejected_links_show_a_notice_only(): void
+    {
+        $q = $this->quotation();
+        $name = (string) $q->items->first()->product_name;
+        $t = $q->public_token;
+
+        // valid
+        $this->get('/q/'.$t)->assertOk()->assertSee($name, false);
+
+        // expired: issued 40 days ago, valid 30
+        $q->update(['issue_date' => now()->subDays(40)->toDateString(), 'validity_days' => 30]);
+        foreach (['', '/pdf', '/word', '/powerpoint'] as $suffix) {
+            $r = $this->get('/q/'.$t.$suffix);
+            $r->assertOk()->assertSee('انتهت صلاحية عرض السعر', false)->assertSee($q->quotation_number, false)->assertDontSee($name, false);
+            $this->assertStringNotContainsString('application/pdf', (string) $r->headers->get('Content-Type'));
+            $this->assertStringNotContainsString('PK', substr((string) $r->getContent(), 0, 2));
+        }
+
+        // extending the validity brings it back
+        $q->update(['validity_days' => 60]);
+        $this->get('/q/'.$t)->assertOk()->assertSee($name, false);
+
+        foreach (['draft', 'rejected'] as $status) {
+            $q->update(['status' => $status]);
+            foreach (['', '/pdf', '/word', '/powerpoint'] as $suffix) {
+                $this->get('/q/'.$t.$suffix)->assertOk()->assertSee('عرض السعر غير متاح', false)->assertDontSee($name, false);
+            }
+        }
+
+        $q->update(['status' => 'accepted']);
+        $this->get('/q/'.$t)->assertOk()->assertSee($name, false);
+        $this->get('/q/'.$t.'x')->assertNotFound();
+    }
 }
