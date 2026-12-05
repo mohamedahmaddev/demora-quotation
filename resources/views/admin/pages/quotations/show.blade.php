@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="px-6 md:px-10 py-8 max-w-5xl">
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
             <div class="flex items-center gap-3">
                 <h1 class="font-headline-md text-headline-md text-primary">{{ $quotation->quotation_number }}</h1>
@@ -15,26 +15,22 @@
                         'rejected' => 'bg-red-50 text-red-700',
                         default => 'bg-slate-100 text-slate-600',
                     };
+                    $statusLabel = [
+                        'accepted' => __('Accepted'),
+                        'sent' => __('Sent'),
+                        'rejected' => __('Rejected'),
+                        'draft' => __('Draft'),
+                        'expired' => __('Expired'),
+                    ][$quotation->status] ?? $quotation->status;
                 @endphp
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ ucfirst($quotation->status) }}</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ $statusLabel }}</span>
             </div>
             <p class="text-sm text-slate-500 mt-1">
                 {{ $quotation->company->name }} &middot; {{ __('Issued') }} {{ $quotation->issue_date->translatedFormat('d M Y') }} &middot; {{ __('Valid') }} {{ $quotation->validity_days }} {{ __('days') }} ({{ __('until') }} {{ $quotation->valid_until->translatedFormat('d M Y') }})
             </p>
         </div>
-        <div class="mb-6 p-4 rounded-xl bg-white border border-slate-200">
-        <div class="text-xs font-semibold text-slate-500 mb-2">{{ __('Public link for the customer') }}</div>
-        <div class="flex flex-wrap items-center gap-2">
-            <input id="public-link" readonly value="{{ $quotation->publicUrl() }}"
-                class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700" dir="ltr">
-            <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('public-link').value); this.textContent='{{ __('Copied') }}'"
-                class="bg-[#6d4c2f] text-white text-xs font-semibold px-3 py-2 rounded-lg">{{ __('Copy link') }}</button>
-            <a href="{{ $quotation->publicUrl() }}" target="_blank"
-                class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg">{{ __('Open') }}</a>
-        </div>
-    </div>
-
-    <div class="flex items-center gap-2">
+    
+    <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('admin.quotations.print', $quotation) }}" target="_blank"
                 class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-50 flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-base">print</span> {{ __('Print') }}
@@ -53,8 +49,20 @@
             </a>
             <a href="{{ route('admin.quotations.edit', $quotation) }}"
                 class="bg-[#6d4c2f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#5a3d24] flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-base">edit</span> Edit
+                <span class="material-symbols-outlined text-base">edit</span> {{ __('Edit') }}
             </a>
+        </div>
+    </div>
+
+    <div class="mb-6 p-4 rounded-xl bg-white border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500 mb-2">{{ __('Public link for the customer') }}</div>
+        <div class="flex flex-wrap items-center gap-2">
+            <input id="public-link" readonly value="{{ $quotation->publicUrl() }}"
+                class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700" dir="ltr">
+            <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('public-link').value); this.textContent='{{ __('Copied') }}'"
+                class="bg-[#6d4c2f] text-white text-xs font-semibold px-3 py-2 rounded-lg">{{ __('Copy link') }}</button>
+            <a href="{{ $quotation->publicUrl() }}" target="_blank"
+                class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg">{{ __('Open') }}</a>
         </div>
     </div>
 

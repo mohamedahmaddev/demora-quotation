@@ -50,7 +50,7 @@ class QuotationController extends Controller
 
         return redirect()
             ->route('admin.quotations.show', $quotation)
-            ->with('success', "Quotation {$quotation->quotation_number} created successfully.");
+            ->with('success', __('Quotation :number created. You can download it as PDF, Word or PowerPoint below.', ['number' => $quotation->quotation_number]));
     }
 
     public function show(Quotation $quotation): View
@@ -73,7 +73,7 @@ class QuotationController extends Controller
 
         return redirect()
             ->route('admin.quotations.show', $quotation)
-            ->with('success', "Quotation {$quotation->quotation_number} updated successfully.");
+            ->with('success', __('Quotation :number updated.', ['number' => $quotation->quotation_number]));
     }
 
     public function destroy(Quotation $quotation): RedirectResponse
@@ -83,7 +83,7 @@ class QuotationController extends Controller
 
         return redirect()
             ->route('admin.quotations.index')
-            ->with('success', "Quotation {$number} deleted.");
+            ->with('success', __('Quotation :number deleted.', ['number' => $number]));
     }
 
     /**

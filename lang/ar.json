@@ -133,5 +133,9 @@
   "Public link for the customer": "لينك العرض للعميل",
   "Copy link": "نسخ اللينك",
   "Copied": "تم النسخ",
-  "Open": "فتح"
+  "Open": "فتح",
+  "Quotation :number created. You can download it as PDF, Word or PowerPoint below.": "تم إنشاء عرض السعر :number. يمكنك تحميله PDF أو Word أو PowerPoint من هنا.",
+  "Quotation :number updated.": "تم تحديث عرض السعر :number.",
+  "Quotation :number deleted.": "تم حذف عرض السعر :number.",
+  "Expired": "منتهي"
 }
