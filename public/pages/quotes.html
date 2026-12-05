@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="fU1ZzebzFiQCIdW16keptEw4b8dhW3mzIy9be7mR" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="L1FUegcgWleWpxc0BFVfoapPTaNw3EhimMAoGH42" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -353,8 +353,8 @@
         }
         main table tbody tr.month-row td { display: inline; border: 0; padding: 0 !important; font-size: 12px; }
         main table tbody tr:not(.month-row) {
-            display: block; background: #fff; border: 1px solid #eadfce; border-radius: 14px;
-            padding: 10px 12px; margin-bottom: 10px;
+            display: flex; flex-direction: column; background: #fff; border: 1px solid #eadfce; border-radius: 14px;
+            padding: 10px 12px 8px; margin-bottom: 10px;
         }
         main table tbody tr:not(.month-row) td {
             display: block; border: 0; padding: 3px 0 !important; text-align: start;
@@ -362,7 +362,7 @@
         main table tbody tr:not(.month-row) td::before {
             content: attr(data-label); display: block; color: #8a7a66; font-size: 10px; font-weight: 600; margin-bottom: 1px;
         }
-        main table tbody tr:not(.month-row) td:last-child { border-top: 1px solid #f1e7d8; margin-top: 6px; padding-top: 8px !important; text-align: end; }
+        main table tbody tr:not(.month-row) td:last-child { border-top: 1px solid #f1e7d8; margin-top: 2px; padding-top: 6px !important; text-align: end; }
         main table tbody tr:not(.month-row) td:last-child::before { content: none; }
         main table tbody tr:not(.month-row) td:last-child .q-actions { justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
         main table tbody tr:not(.month-row) td:last-child .q-actions a,
@@ -441,7 +441,7 @@
                             <a href="http://localhost/quotations/1/pdf" title="PDF" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">picture_as_pdf</span><span class="md:hidden">PDF</span></a>
                             <a href="http://localhost/quotations/1/edit" title="تعديل" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span><span class="md:hidden">تعديل</span></a>
                             <form method="POST" action="http://localhost/quotations/1" onsubmit="return confirm('Delete Q-2026-0001?');">
-                                <input type="hidden" name="_token" value="fU1ZzebzFiQCIdW16keptEw4b8dhW3mzIy9be7mR" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                <button title="حذف" class="p-1.5 text-slate-400 hover:text-red-600"><span class="material-symbols-outlined text-lg">delete</span><span class="md:hidden">حذف</span></button>
+                                <input type="hidden" name="_token" value="L1FUegcgWleWpxc0BFVfoapPTaNw3EhimMAoGH42" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                <button title="حذف" class="p-1.5 text-slate-400 hover:text-red-600"><span class="material-symbols-outlined text-lg">delete</span><span class="md:hidden">حذف</span></button>
                             </form>
                         </div>
                     </td>

@@ -6,10 +6,10 @@
         @media (max-width: 767px) {
             main table thead { display: none; }
             main table, main table tbody { display: block; width: 100%; }
-            main table tbody tr { display: block; background: #fff; border: 1px solid #eadfce; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+            main table tbody tr { display: flex; flex-direction: column; background: #fff; border: 1px solid #eadfce; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
             main table tbody tr td { display: block; border: 0; padding: 3px 0 !important; text-align: start; }
             main table tbody tr td::before { content: attr(data-label); display: block; color: #8a7a66; font-size: 10px; font-weight: 600; margin-bottom: 1px; }
-            main table tbody tr td:last-child { border-top: 1px solid #f1e7d8; margin-top: 8px; padding-top: 8px !important; text-align: start; }
+            main table tbody tr td:last-child { border-top: 1px solid #f1e7d8; margin-top: 2px; padding-top: 6px !important; text-align: start; }
             main table tbody tr td:last-child::before { content: none; }
             main table tbody tr td:last-child > div { justify-content: flex-start; }
         }

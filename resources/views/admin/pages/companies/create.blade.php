@@ -1,4 +1,4 @@
-@section('title', 'MES Dashboard')
+@section('title', __('Companies'))
 @extends('admin.layouts.app')
 
 @section('content')
@@ -6,40 +6,33 @@
         <section class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
                 <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-1.5">
-                    <a class="hover:text-blue-900 transition-colors" href="#">Customers</a>
+                    <a class="hover:text-blue-900 transition-colors" href="#">{{ __('Customers') }}</a>
                     <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewbox="0 0 20 20">
                         <path clip-rule="evenodd"
                             d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
                             fill-rule="evenodd"></path>
                     </svg>
-                    <a class="hover:text-blue-900 transition-colors" href="#">Companies</a>
+                    <a class="hover:text-blue-900 transition-colors" href="#">{{ __('Companies') }}</a>
                     <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewbox="0 0 20 20">
                         <path clip-rule="evenodd"
                             d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
                             fill-rule="evenodd"></path>
                     </svg>
-                    <span class="text-slate-800 font-semibold">Add New Company</span>
+                    <span class="text-slate-800 font-semibold">{{ __('Add New Company') }}</span>
                 </nav>
-                <h2 class="text-2xl font-bold tracking-tight text-slate-900">Create Company</h2>
-                <p class="text-sm text-slate-500 mt-0.5">Register a new corporate account, procurement department, and
-                    commercial billing details for quotation dispatch.</p>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900">{{ __('Create Company') }}</h2>
+                <p class="text-sm text-slate-500 mt-0.5">{{ __('Register a new corporate account, procurement department, and commercial billing details for quotation dispatch.') }}</p>
             </div>
             <!-- Action Buttons -->
             <div class="flex items-center gap-3 shrink-0">
                 <a href="{{ route('admin.companies.index') }}"
-                    class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition shadow-sm">
-                    Cancel
-                </a>
+                    class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition shadow-sm">{{ __('Cancel') }}</a>
                 <button
                     class="px-4 py-2 text-sm font-medium text-blue-900 bg-white border border-blue-900 rounded-lg hover:bg-blue-50 transition shadow-sm"
-                    type="submit" form="company-form">
-                    Save &amp; Create Quotation
-                </button>
+                    type="submit" form="company-form">{{ __('Save & Create Quotation') }}</button>
                 <button
                     class="px-5 py-2 text-sm font-medium text-white bg-blue-900 rounded-lg hover:bg-blue-950 transition shadow-sm"
-                    type="submit" form="company-form">
-                    Save Company
-                </button>
+                    type="submit" form="company-form">{{ __('Save Company') }}</button>
             </div>
         </section>
         <!-- Form Grid (8 cols Main + 4 cols Side) -->
@@ -50,50 +43,41 @@
                 <!-- Card 1: Company Profile & Identification -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Company Profile &amp; Identification</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Primary business name, industry classification, and public
-                            details.</p>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __('Company Profile & Identification') }}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">{{ __('Primary business name, industry classification, and public details.') }}</p>
                     </div>
                     <div class="p-6 space-y-5">
                         <!-- Legal Name & DBA -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Company Legal Name
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Company Legal Name') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="e.g. Nile Design Solutions" type="text" name="name" value="{{ old('name', 'Nile Design Solutions') }}" />
+                                    placeholder="{{ __('e.g. Nile Design Solutions') }}" type="text" name="name" value="{{ old('name') }}" />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    DBA / Trade Name
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('DBA / Trade Name') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="e.g. Nile Design" type="text" name="dba" value="{{ old('dba', 'Nile Design') }}" />
+                                    placeholder="{{ __('e.g. Nile Design') }}" type="text" name="dba" value="{{ old('dba') }}" />
                             </div>
                         </div>
                         <!-- Industry & Website -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Industry / Sector
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Industry / Sector') }}</label>
                                 <select
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-900 focus:border-transparent bg-white transition" name="industry">
-                                    <option value="">Select industry classification</option>
-                                    <option value="arch" {{ old('industry', 'arch') == 'arch' ? 'selected' : '' }}>Architecture &amp; Real Estate</option>
-                                    <option value="fin" {{ old('industry', 'arch') == 'fin' ? 'selected' : '' }}>Financial Services</option>
-                                    <option value="health" {{ old('industry', 'arch') == 'health' ? 'selected' : '' }}>Healthcare &amp; Biotech</option>
-                                    <option value="legal" {{ old('industry', 'arch') == 'legal' ? 'selected' : '' }}>Legal &amp; Consulting</option>
-                                    <option value="tech" {{ old('industry', 'arch') == 'tech' ? 'selected' : '' }}>Technology / Software</option>
+                                    <option value="">{{ __('Select industry classification') }}</option>
+                                    <option value="arch" {{ old('industry') == 'arch' ? 'selected' : '' }}>{{ __('Architecture & Real Estate') }}</option>
+                                    <option value="fin" {{ old('industry') == 'fin' ? 'selected' : '' }}>{{ __('Financial Services') }}</option>
+                                    <option value="health" {{ old('industry') == 'health' ? 'selected' : '' }}>{{ __('Healthcare & Biotech') }}</option>
+                                    <option value="legal" {{ old('industry') == 'legal' ? 'selected' : '' }}>{{ __('Legal & Consulting') }}</option>
+                                    <option value="tech" {{ old('industry') == 'tech' ? 'selected' : '' }}>{{ __('Technology / Software') }}</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Company Website
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Company Website') }}</label>
                                 <div class="relative rounded-lg shadow-xs">
                                     <span
                                         class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-xs">
@@ -105,28 +89,24 @@
                                     </span>
                                     <input
                                         class="w-full pl-9 pr-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                        placeholder="https://example.com" type="url" name="website" value="{{ old('website', 'https://www.niledesign.com.eg') }}" />
+                                        placeholder="{{ __('https://example.com') }}" type="url" name="website" value="{{ old('website') }}" />
                                 </div>
                             </div>
                         </div>
                         <!-- Number of Employees -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                Number of Employees / Office Capacity
-                            </label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Number of Employees / Office Capacity') }}</label>
                             <select
                                 class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-900 focus:border-transparent bg-white transition" name="employees">
-                                <option value="1-50" {{ old('employees', '50-150') == '1-50' ? 'selected' : '' }}>1 - 50 employees (Boutique Office)</option>
-                                <option value="50-150" {{ old('employees', '50-150') == '50-150' ? 'selected' : '' }}>50 - 150 employees (Mid-Size Regional HQ)</option>
-                                <option value="150-500" {{ old('employees', '50-150') == '150-500' ? 'selected' : '' }}>150 - 500 employees (Large Commercial Facility)</option>
-                                <option value="500+" {{ old('employees', '50-150') == '500+' ? 'selected' : '' }}>500+ employees (Enterprise Multi-Floor)</option>
+                                <option value="1-50" {{ old('employees') == '1-50' ? 'selected' : '' }}>{{ __('1 - 50 employees (Boutique Office)') }}</option>
+                                <option value="50-150" {{ old('employees') == '50-150' ? 'selected' : '' }}>{{ __('50 - 150 employees (Mid-Size Regional HQ)') }}</option>
+                                <option value="150-500" {{ old('employees') == '150-500' ? 'selected' : '' }}>{{ __('150 - 500 employees (Large Commercial Facility)') }}</option>
+                                <option value="500+" {{ old('employees') == '500+' ? 'selected' : '' }}>{{ __('500+ employees (Enterprise Multi-Floor)') }}</option>
                             </select>
                         </div>
                         <!-- Logo Upload Zone -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                Company Logo / Visual Asset
-                            </label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Company Logo / Visual Asset') }}</label>
                             <div class="relative">
                                 <input id="company-logo-input" type="file" name="logo" accept=".png,.jpg,.jpeg,.webp,.svg,image/*" class="hidden" />
                                 <label for="company-logo-input"
@@ -140,10 +120,8 @@
                                         </svg>
                                     </div>
                                     <p class="text-xs font-semibold text-slate-800">
-                                        <span class="text-blue-900 hover:underline">Click to upload</span> or drag and drop logo
-                                    </p>
-                                    <p class="text-[11px] text-slate-400 mt-1">SVG, PNG, JPG or WebP (High-res for branded
-                                        proposal PDFs, max 5MB)</p>
+                                        <span class="text-blue-900 hover:underline">{{ __('Click to upload') }}</span>{{ __('or drag and drop logo') }}</p>
+                                    <p class="text-[11px] text-slate-400 mt-1">{{ __('SVG, PNG, JPG or WebP (High-res for branded proposal PDFs, max 5MB)') }}</p>
                                 </label>
                                 <div id="company-logo-preview" class="hidden mt-3 rounded-lg border border-slate-200 bg-white p-2">
                                     <img id="company-logo-image" src="" alt="Company logo preview" class="max-h-24 mx-auto object-contain rounded-md" />
@@ -155,69 +133,56 @@
                 <!-- Card 2: Primary Business & Billing Address -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Primary Business &amp; Billing Address</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Commercial invoice address and shipping destination
-                            settings.</p>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __('Primary Business & Billing Address') }}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">{{ __('Commercial invoice address and shipping destination settings.') }}</p>
                     </div>
                     <div class="p-6 space-y-4">
                         <!-- Street Address -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                Street Address
-                            </label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Street Address') }}</label>
                             <input
                                 class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                placeholder="12 Tahrir Street, Dokki" type="text" name="address" value="{{ old('address', '12 Tahrir Street, Dokki') }}" />
+                                placeholder="{{ __('12 Tahrir Street, Dokki') }}" type="text" name="address" value="{{ old('address') }}" />
                         </div>
                         <!-- Address Line 2 -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                Address Line 2 (Optional)
-                            </label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Address Line 2 (Optional)') }}</label>
                             <input
                                 class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                placeholder="Building 3, Floor 5" type="text" name="address_line_2" value="{{ old('address_line_2', 'Building 3, Floor 5') }}" />
+                                placeholder="{{ __('Building 3, Floor 5') }}" type="text" name="address_line_2" value="{{ old('address_line_2', 'Building 3, Floor 5') }}" />
                         </div>
                         <!-- City, State, Zip -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    City
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('City') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="Cairo" type="text" name="city" value="{{ old('city', 'Cairo') }}" />
+                                    placeholder="{{ __('Cairo') }}" type="text" name="city" value="{{ old('city') }}" />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    State / Province
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('State / Province') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="Giza" type="text" name="state" value="{{ old('state', 'Giza') }}" />
+                                    placeholder="{{ __('Giza') }}" type="text" name="state" value="{{ old('state') }}" />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Postal Code
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Postal Code') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="12611" type="text" name="postal_code" value="{{ old('postal_code', '12611') }}" />
+                                    placeholder="12611" type="text" name="postal_code" value="{{ old('postal_code') }}" />
                             </div>
                         </div>
                         <!-- Country -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                Country
-                            </label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Country') }}</label>
                             <select
                                 class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-900 focus:border-transparent bg-white transition" name="country">
-                                <option value="EG" {{ old('country', 'EG') == 'EG' ? 'selected' : '' }}>Egypt</option>
-                                <option value="US" {{ old('country', 'EG') == 'US' ? 'selected' : '' }}>United States</option>
-                                <option value="CA" {{ old('country', 'EG') == 'CA' ? 'selected' : '' }}>Canada</option>
-                                <option value="UK" {{ old('country', 'EG') == 'UK' ? 'selected' : '' }}>United Kingdom</option>
-                                <option value="DE" {{ old('country', 'EG') == 'DE' ? 'selected' : '' }}>Germany</option>
-                                <option value="AU" {{ old('country', 'EG') == 'AU' ? 'selected' : '' }}>Australia</option>
+                                <option value="EG" {{ old('country') == 'EG' ? 'selected' : '' }}>{{ __('Egypt') }}</option>
+                                <option value="US" {{ old('country') == 'US' ? 'selected' : '' }}>{{ __('United States') }}</option>
+                                <option value="CA" {{ old('country') == 'CA' ? 'selected' : '' }}>{{ __('Canada') }}</option>
+                                <option value="UK" {{ old('country') == 'UK' ? 'selected' : '' }}>{{ __('United Kingdom') }}</option>
+                                <option value="DE" {{ old('country') == 'DE' ? 'selected' : '' }}>{{ __('Germany') }}</option>
+                                <option value="AU" {{ old('country') == 'AU' ? 'selected' : '' }}>{{ __('Australia') }}</option>
                             </select>
                         </div>
                         <!-- Delivery Address Checkbox -->
@@ -227,8 +192,7 @@
                                 <input {{ old('same_delivery_address', true) ? 'checked' : '' }}
                                     class="rounded border-slate-300 text-blue-900 focus:ring-blue-900 h-4 w-4 transition"
                                     type="checkbox" name="same_delivery_address" value="1" />
-                                <span class="text-xs text-slate-700 font-medium">Showroom delivery &amp; installation
-                                    address is identical to billing address</span>
+                                <span class="text-xs text-slate-700 font-medium">{{ __('Showroom delivery & installation address is identical to billing address') }}</span>
                             </label>
                         </div>
                     </div>
@@ -237,39 +201,31 @@
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100 flex items-center justify-between">
                         <div>
-                            <h3 class="text-base font-semibold text-slate-900">Primary Contact Person</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Procurement manager or workspace lead receiving quote
-                                notifications.</p>
+                            <h3 class="text-base font-semibold text-slate-900">{{ __('Primary Contact Person') }}</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">{{ __('Procurement manager or workspace lead receiving quote notifications.') }}</p>
                         </div>
-                        <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">Procurement
-                            &amp; Facilities</span>
+                        <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md">{{ __('Procurement & Facilities') }}</span>
                     </div>
                     <div class="p-6 space-y-4">
                         <!-- Name & Job Title -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Contact Full Name
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Contact Full Name') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="e.g. Ahmed Hassan" type="text" name="contact_name" value="{{ old('contact_name', 'Ahmed Hassan') }}" />
+                                    placeholder="{{ __('e.g. Ahmed Hassan') }}" type="text" name="contact_name" value="{{ old('contact_name') }}" />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Job Title
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Job Title') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="Procurement Manager" type="text" name="contact_title" value="{{ old('contact_title', 'Procurement Manager') }}" />
+                                    placeholder="{{ __('Procurement Manager') }}" type="text" name="contact_title" value="{{ old('contact_title') }}" />
                             </div>
                         </div>
                         <!-- Email & Phone -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Business Email
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Business Email') }}</label>
                                 <div class="relative rounded-lg shadow-xs">
                                     <span
                                         class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -281,13 +237,11 @@
                                     </span>
                                     <input
                                         class="w-full pl-9 pr-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                        placeholder="a.hassan@niledesign.com.eg" type="email" name="contact_email" value="{{ old('contact_email', 'a.hassan@niledesign.com.eg') }}" />
+                                        placeholder="{{ __('a.hassan@niledesign.com.eg') }}" type="email" name="contact_email" value="{{ old('contact_email') }}" />
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Phone Number
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Phone Number') }}</label>
                                 <div class="relative rounded-lg shadow-xs">
                                     <span
                                         class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -299,7 +253,7 @@
                                     </span>
                                     <input
                                         class="w-full pl-9 pr-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                        placeholder="+20 10 1234 5678" type="tel" name="contact_phone" value="{{ old('contact_phone', '+20 10 1234 5678') }}" />
+                                        placeholder="+20 10 1234 5678" type="tel" name="contact_phone" value="{{ old('contact_phone') }}" />
                                 </div>
                             </div>
                         </div>
@@ -313,22 +267,20 @@
                                     <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"
                                         stroke-width="2">
                                     </path>
-                                </svg>
-                                Add Contact Person
-                            </button>
+                                </svg>{{ __('Add Contact Person') }}</button>
                         </div>
                         <div id="additional-contact-persons" class="space-y-4"></div>
                         <template id="contact-person-template">
                             <div class="contact-person-fields border-t border-slate-100 pt-4 space-y-4">
                                 <div class="flex items-center justify-between">
-                                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-600">Additional Contact Person</h4>
-                                    <button type="button" class="remove-contact-person text-xs font-semibold text-red-600 hover:text-red-800">Remove</button>
+                                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-600">{{ __('Additional Contact Person') }}</h4>
+                                    <button type="button" class="remove-contact-person text-xs font-semibold text-red-600 hover:text-red-800">{{ __('Remove') }}</button>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="Full Name" type="text" data-field="name">
-                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="Job Title" type="text" data-field="title">
-                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="Business Email" type="email" data-field="email">
-                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="Phone Number" type="tel" data-field="phone">
+                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="{{ __('Full Name') }}" type="text" data-field="name">
+                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="{{ __('Job Title') }}" type="text" data-field="title">
+                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="{{ __('Business Email') }}" type="email" data-field="email">
+                                    <input class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm" placeholder="{{ __('Phone Number') }}" type="tel" data-field="phone">
                                 </div>
                             </div>
                         </template>
@@ -337,61 +289,50 @@
                 <!-- Card 4: Financial & Quotation Terms -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Financial &amp; Quotation Terms</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Commercial discount pricing, default net days, and credit
-                            authorizations.</p>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __('Financial & Quotation Terms') }}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">{{ __('Commercial discount pricing, default net days, and credit authorizations.') }}</p>
                     </div>
                     <div class="p-6 space-y-4">
                         <!-- Tax ID & Default Payment Terms -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Tax / VAT Registration Number
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Tax / VAT Registration Number') }}</label>
                                 <input
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                    placeholder="e.g. Egyptian Tax ID 123-456-789" type="text" name="tax_id" value="{{ old('tax_id', '123-456-789') }}" />
+                                    placeholder="{{ __('e.g. Egyptian Tax ID 123-456-789') }}" type="text" name="tax_id" value="{{ old('tax_id') }}" />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Default Payment Terms
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Default Payment Terms') }}</label>
                                 <select
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-900 focus:border-transparent bg-white transition" name="payment_terms">
-                                    <option value="net30" {{ old('payment_terms', 'net30') == 'net30' ? 'selected' : '' }}>Net 30 Days</option>
-                                    <option value="net60" {{ old('payment_terms', 'net30') == 'net60' ? 'selected' : '' }}>Net 60 Days</option>
-                                    <option value="net15" {{ old('payment_terms', 'net30') == 'net15' ? 'selected' : '' }}>Net 15 Days</option>
-                                    <option value="advance50" {{ old('payment_terms', 'net30') == 'advance50' ? 'selected' : '' }}>50% Advance / 50% on Delivery</option>
-                                    <option value="prepaid" {{ old('payment_terms', 'net30') == 'prepaid' ? 'selected' : '' }}>100% Pre-payment</option>
+                                    <option value="net30" {{ old('payment_terms') == 'net30' ? 'selected' : '' }}>{{ __('Net 30 Days') }}</option>
+                                    <option value="net60" {{ old('payment_terms') == 'net60' ? 'selected' : '' }}>{{ __('Net 60 Days') }}</option>
+                                    <option value="net15" {{ old('payment_terms') == 'net15' ? 'selected' : '' }}>{{ __('Net 15 Days') }}</option>
+                                    <option value="advance50" {{ old('payment_terms') == 'advance50' ? 'selected' : '' }}>{{ __('50% Advance / 50% on Delivery') }}</option>
+                                    <option value="prepaid" {{ old('payment_terms') == 'prepaid' ? 'selected' : '' }}>{{ __('100% Pre-payment') }}</option>
                                 </select>
                             </div>
                         </div>
                         <!-- Credit Limit & Pricing Tier -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Commercial Credit Limit (EGP)
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Commercial Credit Limit (EGP)') }}</label>
                                 <div class="relative rounded-lg shadow-xs">
                                     <span
-                                        class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-sm font-semibold">
-                                        EGP
-                                    </span>
+                                        class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-sm font-semibold">{{ __('EGP') }}</span>
                                     <input
                                         class="w-full pl-8 pr-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 font-medium focus:ring-2 focus:ring-blue-900 focus:border-transparent transition"
-                                        type="text" value="{{ old('credit_limit', '15000000') }}" name="credit_limit" />
+                                        type="text" value="{{ old('credit_limit') }}" name="credit_limit" />
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                    Price Agreement / Tier
-                                </label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Price Agreement / Tier') }}</label>
                                 <select
                                     class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-blue-900 focus:border-transparent bg-white transition" name="pricing_tier">
-                                    <option value="std" {{ old('pricing_tier', 'partner') == 'std' ? 'selected' : '' }}>Standard Commercial Tier (MSRP)</option>
-                                    <option value="partner" {{ old('pricing_tier', 'partner') == 'partner' ? 'selected' : '' }}>Preferred B2B Partner (-10%)</option>
-                                    <option value="enterprise" {{ old('pricing_tier', 'partner') == 'enterprise' ? 'selected' : '' }}>Enterprise VIP Contract (-15%)</option>
-                                    <option value="strategic" {{ old('pricing_tier', 'partner') == 'strategic' ? 'selected' : '' }}>Strategic Key Account (-20%)</option>
+                                    <option value="std" {{ old('pricing_tier') == 'std' ? 'selected' : '' }}>{{ __('Standard Commercial Tier (MSRP)') }}</option>
+                                    <option value="partner" {{ old('pricing_tier') == 'partner' ? 'selected' : '' }}>{{ __('Preferred B2B Partner (-10%)') }}</option>
+                                    <option value="enterprise" {{ old('pricing_tier') == 'enterprise' ? 'selected' : '' }}>{{ __('Enterprise VIP Contract (-15%)') }}</option>
+                                    <option value="strategic" {{ old('pricing_tier') == 'strategic' ? 'selected' : '' }}>{{ __('Strategic Key Account (-20%)') }}</option>
                                 </select>
                             </div>
                         </div>
@@ -404,14 +345,14 @@
                 <!-- Card: Account Status & Tier -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-5 border-b border-slate-100">
-                        <h3 class="text-sm font-semibold text-slate-900">Account Status &amp; Tier</h3>
+                        <h3 class="text-sm font-semibold text-slate-900">{{ __('Account Status & Tier') }}</h3>
                     </div>
                     <div class="p-5 space-y-5">
                         <!-- Active Toggle -->
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-sm font-semibold text-slate-900">Active Account</p>
-                                <p class="text-xs text-slate-500">Enable quotations and commercial orders</p>
+                                <p class="text-sm font-semibold text-slate-900">{{ __('Active Account') }}</p>
+                                <p class="text-xs text-slate-500">{{ __('Enable quotations and commercial orders') }}</p>
                             </div>
                             <!-- Toggle switch turned ON -->
                             <button aria-checked="true"
@@ -423,27 +364,23 @@
                         </div>
                         <!-- Classification -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                Account Classification
-                            </label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Account Classification') }}</label>
                             <select
                                 class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:ring-2 focus:ring-blue-900 bg-white transition" name="account_tier">
-                                <option value="t1" {{ old('account_tier', 't1') == 't1' ? 'selected' : '' }}>Tier 1 — Enterprise Key Account</option>
-                                <option value="t2" {{ old('account_tier', 't1') == 't2' ? 'selected' : '' }}>Tier 2 — Growth Mid-Market Account</option>
-                                <option value="t3" {{ old('account_tier', 't1') == 't3' ? 'selected' : '' }}>Tier 3 — Regional Small Business</option>
+                                <option value="t1" {{ old('account_tier') == 't1' ? 'selected' : '' }}>{{ __('Tier 1 — Enterprise Key Account') }}</option>
+                                <option value="t2" {{ old('account_tier') == 't2' ? 'selected' : '' }}>{{ __('Tier 2 — Growth Mid-Market Account') }}</option>
+                                <option value="t3" {{ old('account_tier') == 't3' ? 'selected' : '' }}>{{ __('Tier 3 — Regional Small Business') }}</option>
                             </select>
                         </div>
                         <!-- Assigned Rep -->
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                                Assigned Account Manager
-                            </label>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">{{ __('Assigned Account Manager') }}</label>
                             <div class="relative">
                                 <select
                                     class="w-full pl-3 pr-8 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:ring-2 focus:ring-blue-900 bg-white transition" name="account_manager">
-                                    <option value="alex" {{ old('account_manager', 'alex') == 'alex' ? 'selected' : '' }}>Alex Carter (Senior Account Exec)</option>
-                                    <option value="marcus" {{ old('account_manager', 'alex') == 'marcus' ? 'selected' : '' }}>Marcus Chen (Commercial Specialist)</option>
-                                    <option value="sarah" {{ old('account_manager', 'alex') == 'sarah' ? 'selected' : '' }}>Sarah Connor (Workplace Consultant)</option>
+                                    <option value="alex" {{ old('account_manager') == 'alex' ? 'selected' : '' }}>{{ __('Alex Carter (Senior Account Exec)') }}</option>
+                                    <option value="marcus" {{ old('account_manager') == 'marcus' ? 'selected' : '' }}>{{ __('Marcus Chen (Commercial Specialist)') }}</option>
+                                    <option value="sarah" {{ old('account_manager') == 'sarah' ? 'selected' : '' }}>{{ __('Sarah Connor (Workplace Consultant)') }}</option>
                                 </select>
                             </div>
                         </div>
@@ -452,16 +389,15 @@
                 <!-- Card: Commercial & Interior Fit-Out Notes -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-                        <h3 class="text-sm font-semibold text-slate-900">Commercial &amp; Fit-Out Notes</h3>
-                        <span class="text-[10px] text-slate-400 font-medium">Internal</span>
+                        <h3 class="text-sm font-semibold text-slate-900">{{ __('Commercial & Fit-Out Notes') }}</h3>
+                        <span class="text-[10px] text-slate-400 font-medium">{{ __('Internal') }}</span>
                     </div>
                     <div class="p-5">
                         <textarea
                             class="w-full p-3 border border-slate-300 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-900 focus:border-transparent transition leading-relaxed"
-                            placeholder="Add specific interior architectural requirements, design preferences, or building delivery restrictions..."
-                            rows="4" name="fitout_notes">{{ old('fitout_notes', 'Prefers ergonomic sit-stand workstations and walnut conference tables. Requires UL/BIFMA certified furniture specs for compliance.') }}</textarea>
-                        <p class="text-[11px] text-slate-400 mt-2">Visible to sales managers and quoting design
-                            specialists.</p>
+                            placeholder="{{ __('Add specific interior architectural requirements, design preferences, or building delivery restrictions...') }}"
+                            rows="4" name="fitout_notes">{{ old('fitout_notes') }}</textarea>
+                        <p class="text-[11px] text-slate-400 mt-2">{{ __('Visible to sales managers and quoting design specialists.') }}</p>
                     </div>
                 </div>
                 <!-- Card: Quick Workflow Tip -->
@@ -474,27 +410,22 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="text-xs font-bold text-blue-950 uppercase tracking-wider">Quick Workflow Tip</h4>
-                            <p class="text-xs text-blue-900/80 mt-1 leading-relaxed">
-                                Once saved, this company will immediately become available in the Quotation Builder dropdown
-                                for instant proposal generation.
-                            </p>
+                            <h4 class="text-xs font-bold text-blue-950 uppercase tracking-wider">{{ __('Quick Workflow Tip') }}</h4>
+                            <p class="text-xs text-blue-900/80 mt-1 leading-relaxed">{{ __('Once saved, this company will immediately become available in the Quotation Builder dropdown for instant proposal generation.') }}</p>
                         </div>
                     </div>
                 </div>
                 <!-- Card: Summary Publishing Action Box -->
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
                     <div class="flex items-center justify-between text-xs text-slate-600">
-                        <span>Created By:</span>
-                        <span class="font-semibold text-slate-900">Admin User</span>
+                        <span>{{ __('Created By:') }}</span>
+                        <span class="font-semibold text-slate-900">{{ __('Admin User') }}</span>
                     </div>
                     <div class="flex items-center justify-between text-xs text-slate-600">
-                        <span>Status:</span>
+                        <span>{{ __('Status:') }}</span>
                         <span
                             class="inline-flex items-center gap-1.5 font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[11px]">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            Ready for Activation
-                        </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>{{ __('Ready for Activation') }}</span>
                     </div>
                     <div class="pt-2">
                         <button
@@ -503,9 +434,7 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
                                 <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                                 </path>
-                            </svg>
-                            Confirm &amp; Register Company
-                        </button>
+                            </svg>{{ __('Confirm & Register Company') }}</button>
                     </div>
                 </div>
             </div>

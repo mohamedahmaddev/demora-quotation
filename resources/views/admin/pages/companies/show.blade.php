@@ -323,13 +323,13 @@
                                 <span
                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 rounded-full border border-emerald-200">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                    Active
+                                    {{ __('Active') }}
                                 </span>
                             @else
                                 <span
                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-50 rounded-full border border-slate-200">
                                     <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-                                    Inactive
+                                    {{ __('Inactive') }}
                                 </span>
                             @endif
                         </div>

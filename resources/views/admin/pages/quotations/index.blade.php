@@ -14,8 +14,8 @@
         }
         main table tbody tr.month-row td { display: inline; border: 0; padding: 0 !important; font-size: 12px; }
         main table tbody tr:not(.month-row) {
-            display: block; background: #fff; border: 1px solid #eadfce; border-radius: 14px;
-            padding: 10px 12px; margin-bottom: 10px;
+            display: flex; flex-direction: column; background: #fff; border: 1px solid #eadfce; border-radius: 14px;
+            padding: 10px 12px 8px; margin-bottom: 10px;
         }
         main table tbody tr:not(.month-row) td {
             display: block; border: 0; padding: 3px 0 !important; text-align: start;
@@ -23,7 +23,7 @@
         main table tbody tr:not(.month-row) td::before {
             content: attr(data-label); display: block; color: #8a7a66; font-size: 10px; font-weight: 600; margin-bottom: 1px;
         }
-        main table tbody tr:not(.month-row) td:last-child { border-top: 1px solid #f1e7d8; margin-top: 6px; padding-top: 8px !important; text-align: end; }
+        main table tbody tr:not(.month-row) td:last-child { border-top: 1px solid #f1e7d8; margin-top: 2px; padding-top: 6px !important; text-align: end; }
         main table tbody tr:not(.month-row) td:last-child::before { content: none; }
         main table tbody tr:not(.month-row) td:last-child .q-actions { justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
         main table tbody tr:not(.month-row) td:last-child .q-actions a,
