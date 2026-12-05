@@ -13,7 +13,7 @@
             'unit_price' => (float) $i->unit_price,
             'image' => $i->image_path ? asset('storage/'.$i->image_path) : null,
         ])->values()
-        : [['product_id' => '', 'product_name' => '', 'specification' => '', 'quantity' => 1, 'unit_price' => '', 'image' => null]]);
+        : []);
     $inputClass = 'w-full bg-white/90 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-100 focus:border-[#b8893b] outline-none';
     $labelClass = 'block text-[11px] font-semibold text-slate-500 mb-1';
 @endphp
@@ -168,6 +168,7 @@
                     </thead>
                     <tbody id="items-body"></tbody>
                 </table>
+                <p id="items-empty" class="text-xs text-slate-400 text-center py-6">{{ __("No lines yet. Pick a product from the catalogue, or tap Add Item for a custom line.") }}</p>
             </div>
         </div>
 
@@ -233,7 +234,7 @@ function addRow(item = {}) {
                 value="${(item.product_name ?? '').replace(/"/g, '&quot;')}"
                 class="item-name w-full bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-sm mb-1.5">
             <textarea name="items[${idx}][specification]" rows="2" maxlength="1000" placeholder="{{ __("Specification (printed under the name)") }}"
-                class="item-spec w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600">${item.specification ?? ''}</textarea>
+                class="item-spec w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 resize-none overflow-hidden">${item.specification ?? ''}</textarea>
         </td>
         <td class="cell-qty py-3 pe-2">
             <input type="number" name="items[${idx}][quantity]" required min="1" step="1" value="${item.quantity ?? 1}"
@@ -249,7 +250,22 @@ function addRow(item = {}) {
         </td>`;
     itemsBody.appendChild(tr);
     wireRow(tr);
+    autoGrow(tr.querySelector('.item-spec'));
     recalc();
+    syncEmptyState();
+}
+
+/* A description is the part the customer reads, so the box grows to the whole text. */
+function autoGrow(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+}
+
+function syncEmptyState() {
+    const empty = document.getElementById('items-empty');
+    if (!empty) return;
+    empty.classList.toggle('hidden', itemsBody.children.length > 0);
 }
 
 function wireRow(tr) {
@@ -267,10 +283,13 @@ function wireRow(tr) {
         recalc();
     });
     tr.querySelectorAll('.item-qty, .item-price').forEach(el => el.addEventListener('input', recalc));
+    const spec = tr.querySelector('.item-spec');
+    spec?.addEventListener('input', () => autoGrow(spec));
     tr.querySelector('.remove-row').addEventListener('click', function () {
         tr.remove();
         renumber();
         recalc();
+        syncEmptyState();
     });
 }
 
@@ -472,6 +491,7 @@ if (vatToggle) {
 
 if (itemsBody) {
     INITIAL_ITEMS.forEach(item => addRow(item));
+    syncEmptyState();
 }
 </script>
 @endsection
