@@ -4,7 +4,7 @@
             onclick="document.body.classList.add('nav-open');document.getElementById('nav-backdrop').classList.remove('hidden')">
             <span class="material-symbols-outlined">menu</span>
         </button>
-        <div class="font-semibold text-primary truncate">@yield('title')</div>
+        <div class="font-semibold text-primary truncate min-w-0">@yield('title')</div>
     </div>
     <div class="flex items-center gap-2">
         <a href="{{ route('locale.switch', 'ar') }}" title="العربية"
@@ -14,7 +14,7 @@
         <a href="{{ route('admin.quotations.create') }}"
             class="bg-primary-container text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-primary transition-colors shadow-sm flex items-center gap-1.5 whitespace-nowrap">
             <span class="material-symbols-outlined text-base">add</span>
-            <span>{{ __('New Quotation') }}</span>
+            <span class="hidden sm:inline">{{ __('New Quotation') }}</span>
         </a>
     </div>
 </header>

@@ -48,7 +48,7 @@
                         <a href="{{ route('admin.quotations.show', $quotation) }}" class="hover:underline">{{ $quotation->quotation_number }}</a>
                     </td>
                     <td class="px-5 py-3.5">{{ $quotation->company->name }}</td>
-                    <td class="px-5 py-3.5 text-slate-600">{{ $quotation->issue_date->format('d M Y') }}</td>
+                    <td class="px-5 py-3.5 text-slate-600">{{ $quotation->issue_date->translatedFormat('d M Y') }}</td>
                     <td class="px-5 py-3.5 text-slate-600">{{ $quotation->items_count }}</td>
                     <td class="px-5 py-3.5 font-semibold">{{ number_format((float) $quotation->total, 2) }}</td>
                     <td class="px-5 py-3.5">

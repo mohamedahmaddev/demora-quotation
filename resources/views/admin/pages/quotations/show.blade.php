@@ -19,7 +19,7 @@
                 <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ ucfirst($quotation->status) }}</span>
             </div>
             <p class="text-sm text-slate-500 mt-1">
-                {{ $quotation->company->name }} &middot; Issued {{ $quotation->issue_date->format('d M Y') }} &middot; Valid {{ $quotation->validity_days }} days (until {{ $quotation->valid_until->format('d M Y') }})
+                {{ $quotation->company->name }} &middot; Issued {{ $quotation->issue_date->translatedFormat('d M Y') }} &middot; Valid {{ $quotation->validity_days }} days (until {{ $quotation->valid_until->translatedFormat('d M Y') }})
             </p>
         </div>
         <div class="flex items-center gap-2">
