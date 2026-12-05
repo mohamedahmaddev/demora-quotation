@@ -50,17 +50,17 @@
 
         <div class="flex items-center justify-between">
             <h3 class="font-title-lg text-title-lg text-on-surface">{{ __("Recent Quotations") }}</h3>
-            <a href="{{ route('admin.quotations.create') }}" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">add</span>New Quotation</a>
+            <a href="{{ route('admin.quotations.create') }}" class="inline-flex items-center gap-2 rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary"><span class="material-symbols-outlined text-base">add</span>{{ __("New Quotation") }}</a>
         </div>
 
         <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
             <table class="w-full text-left">
                 <thead>
                     <tr class="border-b border-outline-variant bg-surface-container-low">
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Number</th>
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Company</th>
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Date</th>
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Total</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Number") }</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Company") }</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Date") }</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Total") }</th>
                         <th class="py-3 px-4"></th>
                     </tr>
                 </thead>
@@ -71,7 +71,7 @@
                             <td class="py-3 px-4 text-on-surface">{{ $quotation->company?->name }}</td>
                             <td class="py-3 px-4 text-on-surface-variant">{{ $quotation->created_at->format('Y-m-d') }}</td>
                             <td class="py-3 px-4 text-on-surface">{{ number_format((float) $quotation->total, 2) }} EGP</td>
-                            <td class="py-3 px-4 text-right"><a href="{{ route('admin.quotations.show', $quotation) }}" class="text-primary text-sm font-semibold hover:underline">View</a></td>
+                            <td class="py-3 px-4 text-right"><a href="{{ route('admin.quotations.show', $quotation) }}" class="text-primary text-sm font-semibold hover:underline">{{ __("View") }}</a></td>
                         </tr>
                     @empty
                         <tr><td colspan="5" class="py-10 px-4 text-center text-on-surface-variant">No quotations yet. <a href="{{ route('admin.quotations.create') }}" class="text-primary font-semibold">Create the first one</a>.</td></tr>

@@ -17,16 +17,27 @@
 
     /* Glass surfaces: every card / panel / table wrapper in the app */
     .bg-surface-container-lowest, .bg-white:not(button):not(input):not(select):not(textarea):not(kbd) {
-        background-color: rgba(255,255,255,.58) !important;
-        -webkit-backdrop-filter: blur(16px) saturate(1.3);
-        backdrop-filter: blur(16px) saturate(1.3);
+        position: relative;
+        background-color: rgba(255,255,255,.34) !important;
+        background-image: linear-gradient(157deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.16) 38%, rgba(255,255,255,.30) 72%, rgba(255,255,255,.52) 100%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(1.7);
+        backdrop-filter: blur(24px) saturate(1.7);
+        border-color: rgba(255,255,255,.85) !important;
+        box-shadow: 0 12px 38px rgba(74,50,32,.13), inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.30) !important;
     }
     .glass {
-        background: rgba(255,255,255,.58);
-        -webkit-backdrop-filter: blur(18px) saturate(1.3);
-        backdrop-filter: blur(18px) saturate(1.3);
-        border: 1px solid rgba(255,255,255,.7);
-        box-shadow: 0 8px 32px rgba(74,50,32,.10), inset 0 1px 0 rgba(255,255,255,.6);
+        position: relative;
+        background: linear-gradient(158deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.20) 42%, rgba(255,255,255,.38) 100%);
+        -webkit-backdrop-filter: blur(26px) saturate(1.8);
+        backdrop-filter: blur(26px) saturate(1.8);
+        border: 1px solid rgba(255,255,255,.9);
+        box-shadow: 0 20px 55px rgba(74,50,32,.17), inset 0 1px 0 rgba(255,255,255,1), inset 0 -22px 46px rgba(255,255,255,.16);
+    }
+    /* Diagonal sheen across glass panels */
+    .glass::after, main .bg-surface-container-lowest::after {
+        content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+        background: linear-gradient(115deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 70%, rgba(255,255,255,.22) 100%);
+        opacity: .85;
     }
     main .border-outline-variant, main .border-slate-100, main .border-slate-200 { border-color: rgba(184,137,59,.22) !important; }
     main .rounded-lg, main .rounded-xl { border-radius: 1rem !important; }

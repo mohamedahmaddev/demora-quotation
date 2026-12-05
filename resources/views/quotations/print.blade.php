@@ -162,17 +162,22 @@
 {{-- Customer + quotation meta --}}
 <table width="100%" cellpadding="6" cellspacing="0" style="margin-top:12px;">
     <tr>
-        <td width="52%">
-            <div class="info-box">
-                <div style="font-weight:800;font-size:14px;color:{{ $brownDark }};">
-                    السيد / شركة : {{ $quotation->company->name }}
-                </div>
-                <div style="font-weight:700;margin-top:6px;">تحية طيبة وبعد ،،،</div>
-                <div style="margin-top:4px;">يسعدنا أن نقدم لسيادتكم عرض السعر التالي على منتجاتنا المتميزة</div>
-            </div>
+        <td width="52%" style="padding:0 0 0 6px;">
+            <table class="info-box" width="100%" cellpadding="10" cellspacing="0"
+                   style="background-color:{{ $cream }};border:1px solid #e6d9c3;border-radius:8px;">
+                <tr>
+                    <td>
+                        <div style="font-weight:800;font-size:14px;color:{{ $brownDark }};">السيد / شركة : {{ $quotation->company->name }}</div>
+                        <div style="font-weight:700;margin-top:6px;">تحية طيبة وبعد ،،،</div>
+                        <div style="margin-top:4px;">يسعدنا أن نقدم لسيادتكم عرض السعر التالي على منتجاتنا المتميزة</div>
+                    </td>
+                </tr>
+            </table>
         </td>
-        <td width="48%">
-            <div class="info-box">
+        <td width="48%" style="padding:0 6px 0 0;">
+            <table class="info-box" width="100%" cellpadding="10" cellspacing="0"
+                   style="background-color:{{ $cream }};border:1px solid #e6d9c3;border-radius:8px;">
+                <tr><td>
                 <table width="100%" cellpadding="2" cellspacing="0">
                     <tr>
                         <td style="font-weight:700;color:{{ $brownDark }};">رقم العرض:</td>
@@ -187,7 +192,8 @@
                         <td style="font-weight:800;">{{ $quotation->validity_days }} يوم من تاريخ الإصدار</td>
                     </tr>
                 </table>
-            </div>
+                </td></tr>
+            </table>
         </td>
     </tr>
 </table>
