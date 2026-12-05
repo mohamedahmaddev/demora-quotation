@@ -11,11 +11,13 @@ cd /var/www/html
 set_env() {
     key="$1"; value="$2"
     [ -n "$value" ] || return 0
+    # Quote the value so spaces, # and & survive Laravel's dotenv parser.
+    esc=$(printf '%s' "$value" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/\$/\\$/g')
+    line="${key}=\"${esc}\""
     if grep -q "^${key}=" .env; then
-        awk -v k="$key" -v v="$value" 'BEGIN{FS=OFS="="} $1==k{print k"="v; next} {print}' .env > .env.tmp && mv .env.tmp .env
-    else
-        printf '%s=%s\n' "$key" "$value" >> .env
+        grep -v "^${key}=" .env > .env.tmp && mv .env.tmp .env
     fi
+    printf '%s\n' "$line" >> .env
 }
 
 set_env APP_ENV "${APP_ENV:-production}"
