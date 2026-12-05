@@ -17,6 +17,10 @@ class BuilderPageTest extends TestCase
         $this->actingAs(User::factory()->create());
 
         $this->get('/quotations/create')->assertOk();
+        $this->get('/locale/ar')->assertRedirect();
+        $this->get('/dashboard')->assertOk()->assertSee('لوحة التحكم', false);
+        $this->get('/locale/en')->assertRedirect();
+        $this->get('/dashboard')->assertOk()->assertSee('Dashboard', false);
 
         $company = Company::create([
             'name' => 'شركة تجريبية',

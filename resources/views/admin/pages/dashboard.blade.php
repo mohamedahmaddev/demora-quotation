@@ -57,10 +57,10 @@
             <table class="w-full text-left">
                 <thead>
                     <tr class="border-b border-outline-variant bg-surface-container-low">
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Number") }</th>
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Company") }</th>
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Date") }</th>
-                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{ __("Total") }</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Number") }}</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Company") }}</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Date") }}</th>
+                        <th class="py-3 px-4 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">{{ __("Total") }}</th>
                         <th class="py-3 px-4"></th>
                     </tr>
                 </thead>
