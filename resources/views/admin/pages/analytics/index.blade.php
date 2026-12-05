@@ -1,0 +1,268 @@
+@extends('admin.layouts.app')
+
+@section('title', __('Analytics'))
+
+@section('content')
+@php
+    $currency = \App\Models\Setting::value('currency', 'ج.م');
+    $money = fn ($v) => number_format((float) $v, 0) . ' ' . $currency;
+    $card = 'background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 10px 30px -18px rgba(109,76,47,.45);backdrop-filter:blur(14px);';
+    $th = 'padding:10px 12px;font-size:12px;color:#8a7a66;text-align:inherit;font-weight:600;border-bottom:1px solid rgba(109,76,47,.12);white-space:nowrap;';
+    $td = 'padding:10px 12px;font-size:13px;color:#3f3128;border-bottom:1px solid rgba(109,76,47,.07);';
+    $badge = function ($d) {
+        if ($d === null) {
+            return ['جديد', '#0f766e', 'rgba(15,118,110,.10)'];
+        }
+        if ($d >= 0) {
+            return ['▲ ' . number_format($d, 1) . '%', '#15803d', 'rgba(21,128,61,.10)'];
+        }
+        return ['▼ ' . number_format(abs($d), 1) . '%', '#b91c1c', 'rgba(185,28,28,.10)'];
+    };
+    $maxProductQty = max(1, (float) $topProducts->max('qty'));
+    $maxCategoryRevenue = max(1, (float) $topCategories->max('revenue'));
+    $maxTrend = max(1, (float) $months->max('amount'));
+    $statusLabels = ['draft' => __('Draft'), 'sent' => __('Sent'), 'accepted' => __('Accepted'), 'rejected' => __('Rejected')];
+@endphp
+
+<div class="px-4 md:px-10 py-8">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+            <h1 class="font-headline-md text-headline-md text-primary">{{ __('Analytics') }}</h1>
+            <p class="text-sm text-slate-500 mt-1">{{ __('Sales figures count accepted quotations only.') }}</p>
+        </div>
+        <div class="text-xs" style="color:#8a7a66">
+            {{ $from->translatedFormat('d M Y') }} — {{ $to->translatedFormat('d M Y') }}
+        </div>
+    </div>
+
+    <form method="GET" class="flex flex-wrap gap-3 mb-6 p-4" style="{{ $card }}">
+        <label class="text-xs font-semibold" style="color:#6d4c2f">
+            {{ __('From') }}
+            <input type="date" name="from" value="{{ $from->format('Y-m-d') }}" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+        </label>
+        <label class="text-xs font-semibold" style="color:#6d4c2f">
+            {{ __('To') }}
+            <input type="date" name="to" value="{{ $to->format('Y-m-d') }}" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+        </label>
+        <label class="text-xs font-semibold" style="color:#6d4c2f">
+            {{ __('Category') }}
+            <select name="category" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+                <option value="">{{ __('All') }}</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" @selected((int) $filters['category'] === $category->id)>{{ $category->name }}</option>
+                @endforeach
+            </select>
+        </label>
+        <label class="text-xs font-semibold" style="color:#6d4c2f">
+            {{ __('Wood type') }}
+            <select name="wood" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+                <option value="">{{ __('All') }}</option>
+                @foreach ($woodOptions as $wood)
+                    <option value="{{ $wood }}" @selected($filters['wood'] === $wood)>{{ $wood }}</option>
+                @endforeach
+            </select>
+        </label>
+        <label class="text-xs font-semibold" style="color:#6d4c2f">
+            {{ __('Company') }}
+            <select name="company" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+                <option value="">{{ __('All') }}</option>
+                @foreach ($companies as $company)
+                    <option value="{{ $company->id }}" @selected((int) $filters['company'] === $company->id)>{{ $company->name }}</option>
+                @endforeach
+            </select>
+        </label>
+        <button class="self-end text-sm font-semibold px-4 py-2 rounded-lg text-white" style="background:#6d4c2f">{{ __('Apply') }}</button>
+        <a href="{{ route('admin.analytics.index') }}" class="self-end text-sm px-3 py-2 rounded-lg" style="color:#6d4c2f;border:1px solid #dccbb3">{{ __('Reset') }}</a>
+    </form>
+
+    @php
+        $kpis = [
+            [__('Accepted sales'), $money($current['revenue']), $deltaRevenue, $money($previous['revenue'])],
+            [__('Units sold'), number_format($current['qty']), $deltaQty, number_format($previous['qty'])],
+            [__('Accepted quotations'), number_format($current['quotes']), $deltaQuotes, number_format($previous['quotes'])],
+            [__('Average quotation'), $money($current['average']), $deltaAverage, $money($previous['average'])],
+        ];
+    @endphp
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        @foreach ($kpis as [$label, $value, $change, $before])
+            @php [$text, $color, $bg] = $badge($change); @endphp
+            <div class="p-4" style="{{ $card }}">
+                <div class="text-xs font-semibold" style="color:#8a7a66">{{ $label }}</div>
+                <div class="text-2xl font-bold mt-2" style="color:#4a3220">{{ $value }}</div>
+                <div class="flex items-center gap-2 mt-2">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="color:{{ $color }};background:{{ $bg }}">{{ $text }}</span>
+                    <span class="text-[11px]" style="color:#a08f7b">{{ __('vs') }} {{ $before }}</span>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="p-4 mb-6" style="{{ $card }}">
+        <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Quotation pipeline in this period') }}</div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            @foreach ($statusLabels as $key => $label)
+                @php $row = $statuses->get($key); @endphp
+                <div class="rounded-xl p-3" style="background:rgba(255,255,255,.6);border:1px solid rgba(109,76,47,.10)">
+                    <div class="text-xs font-semibold" style="color:#8a7a66">{{ $label }}</div>
+                    <div class="text-xl font-bold" style="color:#4a3220">{{ number_format((int) ($row->n ?? 0)) }}</div>
+                    <div class="text-[11px]" style="color:#a08f7b">{{ $money($row->amount ?? 0) }}</div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 mb-6">
+        <div class="lg:col-span-2 p-4 overflow-x-auto" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Best-selling products') }}</div>
+            <table class="w-full">
+                <thead>
+                    <tr>
+                        <th style="{{ $th }}">{{ __('Product') }}</th>
+                        <th style="{{ $th }}">{{ __('Category') }}</th>
+                        <th style="{{ $th }}">{{ __('Units') }}</th>
+                        <th style="{{ $th }}">{{ __('Revenue') }}</th>
+                        <th style="{{ $th }}">{{ __('Share') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($topProducts as $row)
+                        <tr>
+                            <td style="{{ $td }}">
+                                <div class="font-semibold">{{ $row->name }}</div>
+                                <div class="text-[11px]" style="color:#a08f7b">{{ $row->name_en ?: $row->sku }}</div>
+                            </td>
+                            <td style="{{ $td }}">{{ $row->category ?: '—' }}</td>
+                            <td style="{{ $td }} font-bold">{{ number_format((int) $row->qty) }}</td>
+                            <td style="{{ $td }}">{{ $money($row->revenue) }}</td>
+                            <td style="{{ $td }} w-28">
+                                <div style="height:6px;border-radius:99px;background:rgba(109,76,47,.12)">
+                                    <div style="height:6px;border-radius:99px;width:{{ max(3, round(((float) $row->qty / $maxProductQty) * 100)) }}%;background:linear-gradient(90deg,#b8893b,#6d4c2f)"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" style="{{ $td }}">{{ __('No accepted quotations in this period yet.') }}</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-4" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Accepted sales by month') }}</div>
+            <div class="flex items-end justify-between gap-2" style="height:150px">
+                @foreach ($months as $month)
+                    <div class="flex-1 flex flex-col items-center justify-end h-full">
+                        <div class="text-[10px] font-semibold" style="color:#8a7a66">{{ $month['amount'] > 0 ? number_format($month['amount'] / 1000, 0) . 'k' : '' }}</div>
+                        <div style="width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#c49a5c,#6d4c2f);height:{{ max(2, round(($month['amount'] / $maxTrend) * 110)) }}px"></div>
+                        <div class="text-[10px] mt-1 text-center" style="color:#a08f7b">{{ $month['label'] }}</div>
+                    </div>
+                @endforeach
+            </div>
+            <p class="text-[11px] mt-2" style="color:#a08f7b">{{ __('Thousands of :currency', ['currency' => $currency]) }}</p>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="p-4" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Sales by category') }}</div>
+            <table class="w-full">
+                <thead><tr><th style="{{ $th }}">{{ __('Category') }}</th><th style="{{ $th }}">{{ __('Units') }}</th><th style="{{ $th }}">{{ __('Revenue') }}</th></tr></thead>
+                <tbody>
+                    @forelse ($topCategories as $row)
+                        <tr>
+                            <td style="{{ $td }}">
+                                <div class="font-semibold">{{ $row->name }}</div>
+                                <div class="mt-1" style="height:5px;border-radius:99px;background:rgba(109,76,47,.10)">
+                                    <div style="height:5px;border-radius:99px;width:{{ max(3, round(((float) $row->revenue / $maxCategoryRevenue) * 100)) }}%;background:#b8893b"></div>
+                                </div>
+                            </td>
+                            <td style="{{ $td }}">{{ number_format((int) $row->qty) }}</td>
+                            <td style="{{ $td }}">{{ $money($row->revenue) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" style="{{ $td }}">—</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-4" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Best-selling chair types') }}</div>
+            <table class="w-full">
+                <thead><tr><th style="{{ $th }}">{{ __('Chair type') }}</th><th style="{{ $th }}">{{ __('Units') }}</th><th style="{{ $th }}">{{ __('Revenue') }}</th></tr></thead>
+                <tbody>
+                    @forelse ($chairTypes as $row)
+                        <tr>
+                            <td style="{{ $td }}">
+                                <div class="font-semibold">{{ $row->name }}</div>
+                                <div class="text-[11px]" style="color:#a08f7b">{{ $row->name_en }}</div>
+                            </td>
+                            <td style="{{ $td }} font-bold">{{ number_format((int) $row->qty) }}</td>
+                            <td style="{{ $td }}">{{ $money($row->revenue) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" style="{{ $td }}">{{ __('No chair sales in this period.') }}</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="p-4" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Sales by wood type') }}</div>
+            <table class="w-full">
+                <thead><tr><th style="{{ $th }}">{{ __('Wood type') }}</th><th style="{{ $th }}">{{ __('Units') }}</th><th style="{{ $th }}">{{ __('Revenue') }}</th></tr></thead>
+                <tbody>
+                    @forelse ($woodTypes as $row)
+                        <tr>
+                            <td style="{{ $td }} font-semibold">{{ $row->name }}</td>
+                            <td style="{{ $td }}">{{ number_format((int) $row->qty) }}</td>
+                            <td style="{{ $td }}">{{ $money($row->revenue) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" style="{{ $td }}">—</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-4" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Top customers') }}</div>
+            <table class="w-full">
+                <thead><tr><th style="{{ $th }}">{{ __('Company') }}</th><th style="{{ $th }}">{{ __('Quotations') }}</th><th style="{{ $th }}">{{ __('Revenue') }}</th></tr></thead>
+                <tbody>
+                    @forelse ($topCompanies as $row)
+                        <tr>
+                            <td style="{{ $td }} font-semibold">{{ $row->name }}</td>
+                            <td style="{{ $td }}">{{ number_format((int) $row->quotes) }}</td>
+                            <td style="{{ $td }}">{{ $money($row->revenue) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" style="{{ $td }}">—</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="p-4" style="{{ $card }}">
+        <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Low stock') }}</div>
+        <table class="w-full">
+            <thead><tr><th style="{{ $th }}">{{ __('Product') }}</th><th style="{{ $th }}">{{ __('SKU') }}</th><th style="{{ $th }}">{{ __('In stock') }}</th></tr></thead>
+            <tbody>
+                @forelse ($lowStock as $product)
+                    <tr>
+                        <td style="{{ $td }}">{{ $product->name }} <span class="text-[11px]" style="color:#a08f7b">{{ $product->name_en }}</span></td>
+                        <td style="{{ $td }}">{{ $product->sku }}</td>
+                        <td style="{{ $td }} font-bold" style="color:{{ $product->stock_quantity === 0 ? '#b91c1c' : '#b45309' }}">{{ number_format((int) $product->stock_quantity) }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="3" style="{{ $td }}">{{ __('Every product is above the low-stock threshold.') }}</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+@endsection

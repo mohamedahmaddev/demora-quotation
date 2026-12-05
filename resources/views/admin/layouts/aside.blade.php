@@ -4,6 +4,7 @@
         : 'flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-white/50 hover:text-primary font-medium transition-colors';
     $links = [
         ['admin.dashboard', 'admin.dashboard', 'dashboard', __('Dashboard')],
+        ['admin.analytics.*', 'admin.analytics.index', 'insights', __('Analytics')],
         ['admin.quotations.*', 'admin.quotations.index', 'request_quote', __('Quotations')],
         ['admin.products.*', 'admin.products.index', 'chair', __('Products')],
         ['admin.categories.*', 'admin.categories.index', 'category', __('Categories')],

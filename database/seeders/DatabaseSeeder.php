@@ -14,6 +14,9 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
+    /** Terms text that shipped before Dec 5; replaced on deploy, unlike an admin edit. */
+    private const LEGACY_TERMS = "مدة التوريد: من 7 إلى 14 يوم عمل حسب توفر المنتجات.\nطريقة الدفع: 50% مقدماً و50% عند التسليم.\nسريان العرض: 30 يوماً من تاريخ الإصدار.\nالضمان: حسب كل منتج.\nيتم تطبيق ضريبة القيمة المضافة وفقاً للقوانين السارية.\nالالتزام بالمواصفات المتفق عليها في هذا العرض.";
+
     /**
      * Seed the application's database.
      */
@@ -37,6 +40,12 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        Setting::put('quotation_terms', SettingController::DEFAULT_TERMS);
+        // Replace the old built-in terms text on deploy, but never overwrite an admin edit.
+        $stored = Setting::value('quotation_terms');
+        if (! $stored || $stored === self::LEGACY_TERMS) {
+            Setting::put('quotation_terms', SettingController::DEFAULT_TERMS);
+        }
+
+        $this->call(CatalogueSeeder::class);
     }
 }

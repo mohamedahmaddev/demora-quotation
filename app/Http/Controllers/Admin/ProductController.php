@@ -18,7 +18,7 @@ class ProductController extends Controller
     public function index(Request $request): View
     {
         return view('admin.pages.products.index', [
-            'products' => $this->products->paginate($request->only('search', 'category', 'status')),
+            'products' => $this->products->paginate($request->only('search', 'category', 'status', 'wood')),
             'categories' => $this->products->categories(),
         ]);
     }

@@ -27,6 +27,9 @@ class ProductService
                     ? $query->where('category_id', (int) $category)
                     : $query->where('category', $category);
             })
+            ->when($filters['wood'] ?? null, function ($query, string $wood) {
+                $query->where('wood_type', $wood);
+            })
             ->when($filters['status'] ?? null, function ($query, string $status) {
                 match ($status) {
                     'in_stock' => $query->where('stock_quantity', '>', 5),

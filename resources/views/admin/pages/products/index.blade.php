@@ -35,9 +35,17 @@
                     <option value="low_stock" @selected(request('status') === 'low_stock')>{{ __("Low Stock") }}</option>
                     <option value="out_of_stock" @selected(request('status') === 'out_of_stock')>{{ __("Out of Stock") }}</option>
                 </select>
+                <label class="sr-only" for="product-wood">Wood type</label>
+                <select id="product-wood" name="wood"
+                    class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="">{{ __("All wood types") }}</option>
+                    @foreach (\App\Models\Product::query()->whereNotNull('wood_type')->distinct()->orderBy('wood_type')->pluck('wood_type') as $wood)
+                        <option value="{{ $wood }}" @selected(request('wood') === $wood)>{{ $wood }}</option>
+                    @endforeach
+                </select>
                 <button
                     class="rounded-DEFAULT bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary">{{ __("Filter") }}</button>
-                @if (request()->filled('search') || request()->filled('category') || request()->filled('status'))
+                @if (request()->filled('search') || request()->filled('category') || request()->filled('status') || request()->filled('wood'))
                     <a href="{{ route('admin.products.index') }}"
                         class="text-sm text-on-surface-variant hover:text-primary">{{ __("Clear") }}</a>
                 @endif
