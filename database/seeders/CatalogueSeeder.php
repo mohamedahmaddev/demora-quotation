@@ -107,7 +107,7 @@ class CatalogueSeeder extends Seeder
             'price' => 1800, 'stock' => 12, 'width' => null, 'depth' => null, 'height' => null,
             'material' => 'فوم وجلد مستورد', 'finish' => 'شاسيه معدني بأربع أرجل',
             'description' => "القاعدة والظهر مصنوعان من الفوم\nمكسوان بالجلد المستورد\nمثبتان على شاسيه معدني مزود بأربع أرجل",
-            'image' => null,
+            'image' => 'waiting-chair-manager.png',
         ],
         [
             'sku' => 'DEM-RC-108', 'category' => 'reception', 'wood_type' => null,
@@ -115,7 +115,7 @@ class CatalogueSeeder extends Seeder
             'price' => 15000, 'stock' => 4, 'width' => null, 'depth' => null, 'height' => null,
             'material' => 'تنجيد عالي الكثافة', 'finish' => 'قماش تنجيد',
             'description' => "يتكون من كنبة وكرسيين فوتيه\nالتنجيد عالي الكثافة",
-            'image' => null,
+            'image' => 'reception-set-square.png',
         ],
         [
             'sku' => 'DEM-RC-109', 'category' => 'reception', 'wood_type' => null,
@@ -123,7 +123,7 @@ class CatalogueSeeder extends Seeder
             'price' => 20000, 'stock' => 4, 'width' => null, 'depth' => null, 'height' => null,
             'material' => 'جلد مستورد وفيبر', 'finish' => 'تنجيد عالي الكثافة',
             'description' => "يتكون من كنبة بثلاثة مقاعد وكرسيين فوتيه\nكل كرسي مزود بمساند ذراع من الفيبر المريح\nمكسوة بالجلد المستورد\nمزود بتنجيد عالي الكثافة وقاعدة مريحة",
-            'image' => null,
+            'image' => 'reception-set.png',
         ],
         [
             'sku' => 'DEM-DESK-110', 'category' => 'desks', 'wood_type' => 'MDF',
@@ -131,7 +131,7 @@ class CatalogueSeeder extends Seeder
             'price' => 10000, 'stock' => 6, 'width' => 180, 'depth' => 70, 'height' => 76,
             'material' => 'خشب MDF عالي الجودة', 'finish' => 'سطح MDF',
             'description' => "خشب MDF عالي الجودة\nمقاس: 180 × 70 سم\nسايد جانبي بمقاس 120 × 40 سم\nالسايد يتكون من 3 أدراج بكالون مركزي لقفلها وضلفة تخزين ورف",
-            'image' => null,
+            'image' => 'manager-desk.png',
         ],
         [
             'sku' => 'DEM-CH-111', 'category' => 'chairs', 'wood_type' => null,
@@ -139,7 +139,7 @@ class CatalogueSeeder extends Seeder
             'price' => 4500, 'stock' => 10, 'width' => null, 'depth' => null, 'height' => null,
             'material' => 'شبك طبي (Mesh) ونجمة معدنية', 'finish' => 'باكام هيدروليكي وعجلات',
             'description' => "القاعدة والظهر مصنوعان من الشبك الطبي (Mesh)\nداعم قطني ثابت ومسند رأس ثابت\nمساند ذراع متحركة\nماكينة بذراعين تميل الظهر حتى وضعية الشازلونج بزاوية 180 درجة\nباكام هيدروليكي للتحكم في الارتفاع\nنجمة معدنية مزودة بعجلات",
-            'image' => null,
+            'image' => 'manager-chair-mesh.png',
         ],
         [
             'sku' => 'DEM-TABLE-112', 'category' => 'meeting-tables', 'wood_type' => 'MDF',
@@ -147,7 +147,7 @@ class CatalogueSeeder extends Seeder
             'price' => 750, 'stock' => 15, 'width' => 60, 'depth' => 45, 'height' => 75,
             'material' => 'خشب MDF عالي الجودة', 'finish' => 'سطح MDF',
             'description' => "مقاس: 60 × 45 سم\nمصنوعة من خشب MDF عالي الجودة",
-            'image' => null,
+            'image' => 'hospitality-table.png',
         ],
     ];
 

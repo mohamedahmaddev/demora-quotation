@@ -161,34 +161,23 @@
 {{-- Cover page, laid out like Mohamed's own quotations --}}
 <table width="100%" cellpadding="0" cellspacing="0" style="page-break-after:always;">
     <tr>
-        <td align="center" style="padding:0;">
-            <img src="{{ $coverSrc }}" style="width:100%;" alt="">
-        </td>
-    </tr>
-    <tr>
-        <td align="center" style="padding:24px 0 4px 0;">
-            <img src="{{ $logoSrc }}" style="width:300px;" alt="DEMORA Office Furniture">
-        </td>
-    </tr>
-    <tr>
-        <td align="center">
-            <div style="font-size:40px;font-weight:800;color:{{ $brown }};">عرض سعر</div>
-            <div style="font-size:20px;letter-spacing:8px;color:#8a7a63;margin-top:6px;">QUOTATION</div>
-            <div style="height:3px;width:140px;background-color:{{ $gold }};margin:14px auto 0 auto;"></div>
-        </td>
-    </tr>
-    <tr>
-        <td style="height:46mm;"></td>
-    </tr>
-    <tr>
-        <td style="padding-top:24px;">
-            <table width="100%" cellpadding="0" cellspacing="0">
+        <td align="center" valign="middle"
+            style="height:258mm;background-image:url('{{ $coverSrc }}');background-image-resize:5;background-repeat:no-repeat;background-position:center center;">
+            <table cellpadding="0" cellspacing="0" style="background-color:#ffffff;">
                 <tr>
-                    <td style="background-color:{{ $brown }};color:#ffffff;text-align:center;padding:14px;font-weight:800;font-size:16px;">
-                        سرعة في التوريد &nbsp;|&nbsp; خبرة في التنفيذ
+                    <td align="center" style="padding:24px 34px;">
+                        <img src="{{ $logoSrc }}" style="width:250px;" alt="DEMORA Office Furniture">
+                        <div style="font-size:38px;font-weight:800;color:{{ $brown }};margin-top:12px;">عرض سعر</div>
+                        <div style="font-size:19px;letter-spacing:8px;color:#8a7a63;margin-top:6px;">QUOTATION</div>
+                        <div style="height:3px;width:130px;background-color:{{ $gold }};margin:12px auto 0 auto;"></div>
                     </td>
                 </tr>
             </table>
+        </td>
+    </tr>
+    <tr>
+        <td style="background-color:{{ $brown }};color:#ffffff;text-align:center;padding:13px;font-weight:800;font-size:16px;">
+            سرعة في التوريد &nbsp;|&nbsp; خبرة في التنفيذ
         </td>
     </tr>
 </table>
