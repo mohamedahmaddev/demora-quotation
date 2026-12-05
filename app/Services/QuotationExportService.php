@@ -480,16 +480,15 @@ class QuotationExportService
         if ($design !== 'matrix') {
             $designCover = public_path('images/cover-'.$design.'.jpg');
             if (is_file($designCover)) {
-                $section->addImage($designCover, ['width' => 595, 'height' => 842]);
-                $section->addPageBreak();
+                $section->addImage($designCover, ['width' => 592, 'height' => 838]);
+                // No page break: the content section that follows starts a new page.
 
                 return;
             }
         }
         $page = public_path('images/quotation-cover-page.jpg');
         if (is_file($page)) {
-            $section->addImage($page, ['width' => 595, 'height' => 842]);
-            $section->addPageBreak();
+            $section->addImage($page, ['width' => 592, 'height' => 838]);
 
             return;
         }
