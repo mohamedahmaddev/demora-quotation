@@ -2,6 +2,19 @@
 @extends('admin.layouts.app')
 
 @section('content')
+    <style>
+        @media (max-width: 767px) {
+            main table thead { display: none; }
+            main table, main table tbody { display: block; width: 100%; }
+            main table tbody tr { display: block; background: #fff; border: 1px solid #eadfce; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+            main table tbody tr td { display: block; border: 0; padding: 3px 0 !important; text-align: start; }
+            main table tbody tr td::before { content: attr(data-label); display: block; color: #8a7a66; font-size: 10px; font-weight: 600; margin-bottom: 1px; }
+            main table tbody tr td:last-child { border-top: 1px solid #f1e7d8; margin-top: 8px; padding-top: 8px !important; text-align: start; }
+            main table tbody tr td:last-child::before { content: none; }
+            main table tbody tr td:last-child > div { justify-content: flex-start; }
+        }
+    </style>
+
     <div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full flex flex-col gap-8 flex-grow">
         <!-- Header Section -->
         <section class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -13,17 +26,17 @@
                             d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
                             fill-rule="evenodd"></path>
                     </svg>
-                    <span class="text-slate-800 font-semibold">Companies</span>
+                    <span class="text-slate-800 font-semibold">{{ __("Companies") }}</span>
                 </nav>
                 <h2 class="text-2xl font-bold tracking-tight text-slate-900">{{ __("Companies Management") }}</h2>
-                <p class="text-sm text-slate-500 mt-0.5">Manage all registered corporate accounts and their contact information.</p>
+                <p class="text-sm text-slate-500 mt-0.5">{{ __("Manage all registered corporate accounts and their contact information.") }}</p>
             </div>
             <a href="{{ route('admin.companies.create') }}"
                 class="px-5 py-2.5 text-sm font-medium text-white bg-blue-900 rounded-lg hover:bg-blue-950 transition shadow-sm flex items-center gap-2 shrink-0 self-start">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
                     <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
                 </svg>
-                Add New Company
+                {{ __("Add New Company") }}
             </a>
         </section>
 
@@ -77,7 +90,7 @@
                     <tbody>
                         @forelse ($companies as $company)
                             <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
-                                <td class="px-6 py-4">
+                                <td data-label="{{ __('Company Name') }}" class="px-6 py-4">
                                     <div class="flex items-center gap-3">
                                         @if ($company->logo)
                                             <img src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}"
@@ -94,50 +107,50 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4">
+                                <td data-label="{{ __('Contact') }}" class="px-6 py-4">
                                     <div class="text-sm text-slate-900">
                                         <p class="font-medium">{{ $company->contact_name }}</p>
                                         <p class="text-xs text-slate-500">{{ $company->contact_email }}</p>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4">
+                                <td data-label="{{ __('Location') }}" class="px-6 py-4">
                                     <div class="text-sm text-slate-600">
                                         <p>{{ $company->city }}, {{ $company->state }}</p>
                                         <p class="text-xs text-slate-500">{{ $company->country }}</p>
                                     </div>
                                 </td>
-                                <td class="px-6 py-4">
+                                <td data-label="{{ __('Account Status') }}" class="px-6 py-4">
                                     @if ($company->is_active)
                                         <span
                                             class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-emerald-700 bg-emerald-50 rounded-full border border-emerald-200">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                            Active
+                                            {{ __("Active") }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-50 rounded-full border border-slate-200">
                                             <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                                            Inactive
+                                            {{ __("Inactive") }}
                                         </span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 text-center">
+                                <td data-label="{{ __('Actions') }}" class="px-6 py-4 text-center">
                                     <div class="flex items-center justify-center gap-2">
                                         <a href="{{ route('admin.companies.show', $company->id) }}"
                                             class="px-3 py-1.5 text-xs font-medium text-blue-900 hover:text-white bg-blue-50 hover:bg-blue-900 rounded-lg transition">
-                                            View
+                                            {{ __("View") }}
                                         </a>
                                         <a href="{{ route('admin.companies.edit', $company->id) }}"
                                             class="px-3 py-1.5 text-xs font-medium text-slate-700 hover:text-white bg-slate-100 hover:bg-slate-700 rounded-lg transition">
-                                            Edit
+                                            {{ __("Edit") }}
                                         </a>
                                         <form action="{{ route('admin.companies.destroy', $company->id) }}" method="POST"
-                                            class="inline" onsubmit="return confirm('Are you sure you want to delete this company?');">
+                                            class="inline" onsubmit="return confirm('{{ __('Delete this company? Its quotations stay, but they lose the customer.') }}');">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
                                                 class="px-3 py-1.5 text-xs font-medium text-red-700 hover:text-white bg-red-50 hover:bg-red-600 rounded-lg transition">
-                                                Delete
+                                                {{ __("Delete") }}
                                             </button>
                                         </form>
                                     </div>

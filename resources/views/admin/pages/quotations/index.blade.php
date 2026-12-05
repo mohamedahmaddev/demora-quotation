@@ -25,6 +25,13 @@
         }
         main table tbody tr:not(.month-row) td:last-child { border-top: 1px solid #f1e7d8; margin-top: 6px; padding-top: 8px !important; text-align: end; }
         main table tbody tr:not(.month-row) td:last-child::before { content: none; }
+        main table tbody tr:not(.month-row) td:last-child .q-actions { justify-content: flex-start; flex-wrap: wrap; gap: 6px; }
+        main table tbody tr:not(.month-row) td:last-child .q-actions a,
+        main table tbody tr:not(.month-row) td:last-child .q-actions button {
+            display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px; border: 1px solid #eadfce;
+            border-radius: 999px; color: #6d4c2f; font-size: 11px; font-weight: 600; background: #fdfaf4;
+        }
+        main table tbody tr:not(.month-row) td:last-child .q-actions .material-symbols-outlined { display: none; }
     }
 </style>
 
@@ -101,14 +108,14 @@
                         <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ __($quotation->status) }}</span>
                     </td>
                     <td data-label="{{ __('Actions') }}" class="px-5 py-3.5">
-                        <div class="flex items-center justify-end gap-1">
-                            <a href="{{ route('admin.quotations.show', $quotation) }}" title="View" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">visibility</span></a>
-                            <a href="{{ route('admin.quotations.print', $quotation) }}" title="Print view" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">print</span></a>
-                            <a href="{{ route('admin.quotations.pdf', $quotation) }}" title="PDF" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">picture_as_pdf</span></a>
-                            <a href="{{ route('admin.quotations.edit', $quotation) }}" title="Edit" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span></a>
+                        <div class="q-actions flex items-center justify-end gap-1">
+                            <a href="{{ route('admin.quotations.show', $quotation) }}" title="{{ __('View') }}" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">visibility</span><span class="md:hidden">{{ __('View') }}</span></a>
+                            <a href="{{ route('admin.quotations.print', $quotation) }}" title="{{ __('Print') }}" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">print</span><span class="md:hidden">{{ __('Print') }}</span></a>
+                            <a href="{{ route('admin.quotations.pdf', $quotation) }}" title="PDF" target="_blank" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">picture_as_pdf</span><span class="md:hidden">PDF</span></a>
+                            <a href="{{ route('admin.quotations.edit', $quotation) }}" title="{{ __('Edit') }}" class="p-1.5 text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-lg">edit</span><span class="md:hidden">{{ __('Edit') }}</span></a>
                             <form method="POST" action="{{ route('admin.quotations.destroy', $quotation) }}" onsubmit="return confirm('Delete {{ $quotation->quotation_number }}?');">
                                 @csrf @method('DELETE')
-                                <button title="Delete" class="p-1.5 text-slate-400 hover:text-red-600"><span class="material-symbols-outlined text-lg">delete</span></button>
+                                <button title="{{ __('Delete') }}" class="p-1.5 text-slate-400 hover:text-red-600"><span class="material-symbols-outlined text-lg">delete</span><span class="md:hidden">{{ __('Delete') }}</span></button>
                             </form>
                         </div>
                     </td>
