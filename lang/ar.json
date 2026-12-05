@@ -123,5 +123,11 @@
   "All wood types": "كل أنواع الخشب",
   "No accepted quotations yet": "لا توجد عروض مقبولة بعد",
   "Mark a quotation as accepted and its sales appear here.": "علّم عرض السعر كمقبول وتظهر مبيعاته هنا.",
-  "No comparison period yet": "لا توجد فترة سابقة للمقارنة"
+  "No comparison period yet": "لا توجد فترة سابقة للمقارنة",
+  "Word": "Word",
+  "PowerPoint": "PowerPoint",
+  "Issued": "تاريخ الإصدار",
+  "Valid": "صالحة",
+  "days": "يوم",
+  "until": "حتى"
 }

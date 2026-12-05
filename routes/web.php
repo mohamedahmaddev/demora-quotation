@@ -38,6 +38,8 @@ Route::middleware('auth')->as('admin.')->group(function () {
 
     Route::get('/quotations/{quotation}/print', [QuotationController::class, 'printView'])->name('quotations.print');
     Route::get('/quotations/{quotation}/pdf', [QuotationController::class, 'pdf'])->name('quotations.pdf');
+    Route::get('/quotations/{quotation}/word', [QuotationController::class, 'word'])->name('quotations.word');
+    Route::get('/quotations/{quotation}/powerpoint', [QuotationController::class, 'powerpoint'])->name('quotations.powerpoint');
     Route::resource('/quotations', QuotationController::class)->names('quotations');
 
     Route::get('/settings/profile', [ProfileController::class, 'edit'])->name('settings.profile.edit');

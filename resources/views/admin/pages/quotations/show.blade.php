@@ -19,17 +19,25 @@
                 <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ ucfirst($quotation->status) }}</span>
             </div>
             <p class="text-sm text-slate-500 mt-1">
-                {{ $quotation->company->name }} &middot; Issued {{ $quotation->issue_date->translatedFormat('d M Y') }} &middot; Valid {{ $quotation->validity_days }} days (until {{ $quotation->valid_until->translatedFormat('d M Y') }})
+                {{ $quotation->company->name }} &middot; {{ __('Issued') }} {{ $quotation->issue_date->translatedFormat('d M Y') }} &middot; {{ __('Valid') }} {{ $quotation->validity_days }} {{ __('days') }} ({{ __('until') }} {{ $quotation->valid_until->translatedFormat('d M Y') }})
             </p>
         </div>
         <div class="flex items-center gap-2">
             <a href="{{ route('admin.quotations.print', $quotation) }}" target="_blank"
                 class="bg-white border border-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-slate-50 flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-base">print</span> Print
+                <span class="material-symbols-outlined text-base">print</span> {{ __('Print') }}
             </a>
             <a href="{{ route('admin.quotations.pdf', $quotation) }}" target="_blank"
                 class="bg-[#6d4c2f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#5a3d24] flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-base">picture_as_pdf</span> PDF
+            </a>
+            <a href="{{ route('admin.quotations.word', $quotation) }}"
+                class="bg-[#8a6a45] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#6d4c2f] flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">description</span> {{ __('Word') }}
+            </a>
+            <a href="{{ route('admin.quotations.powerpoint', $quotation) }}"
+                class="bg-[#a9762f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#8a6227] flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">slideshow</span> {{ __('PowerPoint') }}
             </a>
             <a href="{{ route('admin.quotations.edit', $quotation) }}"
                 class="bg-[#6d4c2f] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#5a3d24] flex items-center gap-1.5">

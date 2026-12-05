@@ -129,6 +129,26 @@ class QuotationController extends Controller
         ]);
     }
 
+    public function word(Quotation $quotation, \App\Services\QuotationExportService $exports)
+    {
+        [$content, $filename] = $exports->word($quotation);
+
+        return response($content, 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+        ]);
+    }
+
+    public function powerpoint(Quotation $quotation, \App\Services\QuotationExportService $exports)
+    {
+        [$content, $filename] = $exports->powerpoint($quotation);
+
+        return response($content, 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+        ]);
+    }
+
     protected function printData(Quotation $quotation): array
     {
         $quotation->load('items', 'company');
