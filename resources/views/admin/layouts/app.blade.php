@@ -28,7 +28,7 @@
     @include('admin.layouts.aside')
     <div id="nav-backdrop" class="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm hidden md:hidden" onclick="document.body.classList.remove('nav-open');this.classList.add('hidden')"></div>
 
-    <main class="md:ml-64 flex flex-col min-h-screen min-w-0">
+    <main class="md:me-64 flex flex-col min-h-screen min-w-0">
         @include('admin.layouts.header')
 
         @yield('content')

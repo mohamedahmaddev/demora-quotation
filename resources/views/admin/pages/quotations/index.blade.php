@@ -36,7 +36,7 @@
                     <th class="px-5 py-3.5 font-semibold">{{ __("Company") }}</th>
                     <th class="px-5 py-3.5 font-semibold">{{ __("Issue Date") }}</th>
                     <th class="px-5 py-3.5 font-semibold">{{ __("Items") }}</th>
-                    <th class="px-5 py-3.5 font-semibold">Total ({{ config('app.currency', 'EGP') }})</th>
+                    <th class="px-5 py-3.5 font-semibold">{{ __('Total') }} ({{ \App\Models\Setting::value('currency', 'ج.م') }})</th>
                     <th class="px-5 py-3.5 font-semibold">{{ __("Status") }}</th>
                     <th class="px-5 py-3.5 font-semibold text-right">{{ __("Actions") }}</th>
                 </tr>
@@ -61,7 +61,7 @@
                         <a href="{{ route('admin.quotations.show', $quotation) }}" class="hover:underline">{{ $quotation->quotation_number }}</a>
                     </td>
                     <td class="px-5 py-3.5">{{ $quotation->company->name }}</td>
-                    <td class="px-5 py-3.5 text-slate-600">{{ $quotation->issue_date->translatedFormat('d M Y') }}</td>
+                    <td class="px-5 py-3.5 text-slate-600">{{ $quotation->issue_date->translatedFormat('j F Y') }}</td>
                     <td class="px-5 py-3.5 text-slate-600">{{ $quotation->items_count }}</td>
                     <td class="px-5 py-3.5 font-semibold">{{ number_format((float) $quotation->total, 2) }}</td>
                     <td class="px-5 py-3.5">
@@ -73,7 +73,7 @@
                                 default => 'bg-slate-100 text-slate-600',
                             };
                         @endphp
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ ucfirst($quotation->status) }}</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ $badge }}">{{ __($quotation->status) }}</span>
                     </td>
                     <td class="px-5 py-3.5">
                         <div class="flex items-center justify-end gap-1">

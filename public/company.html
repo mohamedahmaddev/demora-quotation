@@ -313,7 +313,7 @@
             <div class="text-xs text-slate-500 truncate">admin@demora-furniture.com</div>
         </div>
         <form method="POST" action="http://localhost/logout">
-            <input type="hidden" name="_token" value="csfN1x17gYvHo3CZjBYp8SRFL3tU1zJy8347nu90" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
+            <input type="hidden" name="_token" value="MqxQ1bYtDbovrTC5gLMpYiFQm6LRBx3I4lYNhJW2" autocomplete="off">            <button type="submit" title="Sign out" class="p-2 rounded-lg text-slate-500 hover:bg-white/60 hover:text-primary">
                 <span class="material-symbols-outlined">logout</span>
             </button>
         </form>
@@ -321,7 +321,7 @@
 </aside>
     <div id="nav-backdrop" class="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm hidden md:hidden" onclick="document.body.classList.remove('nav-open');this.classList.add('hidden')"></div>
 
-    <main class="md:ml-64 flex flex-col min-h-screen min-w-0">
+    <main class="md:me-64 flex flex-col min-h-screen min-w-0">
         <header class="glass sticky top-0 z-30 flex items-center justify-between gap-2 px-3 md:px-10 h-16 rounded-none border-t-0 border-x-0">
     <div class="flex items-center gap-2 min-w-0 flex-1">
         <button class="md:hidden p-2 -ms-1 text-primary rounded-lg hover:bg-white/60 shrink-0" aria-label="Menu"
@@ -398,7 +398,7 @@
         <section class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
                 <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-1.5">
-                    <a class="hover:text-blue-900 transition-colors" href="http://localhost/companies">Companies</a>
+                    <a class="hover:text-blue-900 transition-colors" href="http://localhost/companies">الشركات</a>
                     <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewbox="0 0 20 20">
                         <path clip-rule="evenodd"
                             d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
@@ -424,7 +424,7 @@
                 </a>
                 <form action="http://localhost/companies/1" method="POST" class="inline"
                     onsubmit="return confirm('Are you sure you want to delete this company?');"><br />
-                    <input type="hidden" name="_token" value="csfN1x17gYvHo3CZjBYp8SRFL3tU1zJy8347nu90" autocomplete="off">                    <input type="hidden" name="_method" value="DELETE">                    <button type="submit"
+                    <input type="hidden" name="_token" value="MqxQ1bYtDbovrTC5gLMpYiFQm6LRBx3I4lYNhJW2" autocomplete="off">                    <input type="hidden" name="_method" value="DELETE">                    <button type="submit"
                         class="px-4 py-2 text-sm font-medium text-red-700 bg-white border border-red-300 rounded-lg hover:bg-red-50 transition shadow-sm">
                         Delete Company
                     </button>
@@ -444,32 +444,32 @@
                 <!-- Card 1: Company Profile -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Company Profile</h3>
+                        <h3 class="text-base font-semibold text-slate-900">بيانات الشركة</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Legal Name</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">الاسم القانوني</p>
                                 <p class="text-sm font-medium text-slate-900">MATRIX SPORTS CLUB</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Trade Name (DBA)</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">الاسم التجاري</p>
                                 <p class="text-sm font-medium text-slate-900">—</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Industry</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">النشاط</p>
                                 <p class="text-sm font-medium text-slate-900">—</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Website</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">الموقع الإلكتروني</p>
                                                                     <p class="text-sm font-medium text-slate-900">—</p>
                                                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Employees</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">عدد الموظفين</p>
                                 <p class="text-sm font-medium text-slate-900">—</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Tax ID / VAT</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">الرقم الضريبي</p>
                                 <p class="text-sm font-medium text-slate-900">—</p>
                             </div>
                         </div>
@@ -479,32 +479,32 @@
                 <!-- Card 2: Business Address -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Business Address</h3>
+                        <h3 class="text-base font-semibold text-slate-900">عنوان العمل</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Street Address</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">العنوان</p>
                                 <p class="text-sm font-medium text-slate-900">القاهرة</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Address Line 2</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">تكميل العنوان</p>
                                 <p class="text-sm font-medium text-slate-900">—</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">City</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">المدينة</p>
                                 <p class="text-sm font-medium text-slate-900">القاهرة</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">State/Province</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">المحافظة</p>
                                 <p class="text-sm font-medium text-slate-900">القاهرة</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Postal Code</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">الرمز البريدي</p>
                                 <p class="text-sm font-medium text-slate-900">11765</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Country</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">الدولة</p>
                                 <p class="text-sm font-medium text-slate-900">EG</p>
                             </div>
                         </div>
@@ -514,26 +514,26 @@
                 <!-- Card 3: Financial Terms -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Financial & Quotation Terms</h3>
+                        <h3 class="text-base font-semibold text-slate-900">الشروط المالية وشروط العرض</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Payment Terms</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">شروط السداد</p>
                                 <p class="text-sm font-medium text-slate-900">Net30</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Credit Limit</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">حد الائتمان</p>
                                 <p class="text-sm font-medium text-slate-900">
                                                                             —
                                                                     </p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Pricing Tier</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">فئة التسعير</p>
                                 <p class="text-sm font-medium text-slate-900">std</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Account Tier</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">فئة الحساب</p>
                                 <p class="text-sm font-medium text-slate-900">t3</p>
                             </div>
                         </div>
@@ -543,28 +543,28 @@
                 <!-- Card 4: Contact Persons -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Contact Persons</h3>
+                        <h3 class="text-base font-semibold text-slate-900">مسؤولو التواصل</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <!-- Primary Contact -->
                         <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-blue-900 mb-3">Primary Contact</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-blue-900 mb-3">مسؤول التواصل الأساسي</p>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Name</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">الاسم</p>
                                     <p class="text-sm font-medium text-slate-900">Mr. Ahmed Hussein</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Job Title</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">المسمى الوظيفي</p>
                                     <p class="text-sm font-medium text-slate-900">—</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Email</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">البريد الإلكتروني</p>
                                     <a href="mailto:a@example.com"
                                         class="text-sm font-medium text-blue-900 hover:underline">a@example.com</a>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Phone</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">الهاتف</p>
                                     <p class="text-sm font-medium text-slate-900">—</p>
                                 </div>
                             </div>
@@ -583,11 +583,11 @@
                 <!-- Card: Account Status -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Account Status</h3>
+                        <h3 class="text-base font-semibold text-slate-900">حالة الحساب</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Status</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">الحالة</p>
                                                             <span
                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 rounded-full border border-emerald-200">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -595,15 +595,15 @@
                                 </span>
                                                     </div>
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Account Manager</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">مسؤول الحساب</p>
                             <p class="text-sm font-medium text-slate-900">—</p>
                         </div>
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Created</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">تاريخ الإنشاء</p>
                             <p class="text-sm font-medium text-slate-900">Dec 05, 2026</p>
                         </div>
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Last Updated</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">آخر تحديث</p>
                             <p class="text-sm font-medium text-slate-900">Dec 05, 2026 08:49</p>
                         </div>
                     </div>

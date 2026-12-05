@@ -69,7 +69,7 @@
         <section class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
                 <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-1.5">
-                    <a class="hover:text-blue-900 transition-colors" href="{{ route('admin.companies.index') }}">Companies</a>
+                    <a class="hover:text-blue-900 transition-colors" href="{{ route('admin.companies.index') }}">{{ __("Companies") }}</a>
                     <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewbox="0 0 20 20">
                         <path clip-rule="evenodd"
                             d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
@@ -134,24 +134,24 @@
                 <!-- Card 1: Company Profile -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Company Profile</h3>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __("Company Profile") }}</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Legal Name</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Legal Name") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->name }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Trade Name (DBA)</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Trade Name (DBA)") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->dba ?? '—' }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Industry</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Industry") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->industry ?? '—' }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Website</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Website") }}</p>
                                 @if ($company->website)
                                     <a href="{{ $company->website }}" target="_blank"
                                         class="text-sm font-medium text-blue-900 hover:underline">{{ $company->website }}</a>
@@ -160,11 +160,11 @@
                                 @endif
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Employees</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Employees") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->employees ?? '—' }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Tax ID / VAT</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Tax ID / VAT") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->tax_id ?? '—' }}</p>
                             </div>
                         </div>
@@ -174,32 +174,32 @@
                 <!-- Card 2: Business Address -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Business Address</h3>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __("Business Address") }}</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Street Address</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Street Address") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->address }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Address Line 2</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Address Line 2") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->address_line_2 ?? '—' }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">City</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("City") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->city }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">State/Province</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("State/Province") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->state }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Postal Code</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Postal Code") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->postal_code }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Country</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Country") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->country }}</p>
                             </div>
                         </div>
@@ -209,16 +209,16 @@
                 <!-- Card 3: Financial Terms -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Financial & Quotation Terms</h3>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __("Financial & Quotation Terms") }}</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Payment Terms</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Payment Terms") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ ucfirst(str_replace('_', ' ', $company->payment_terms ?? 'N/A')) }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Credit Limit</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Credit Limit") }}</p>
                                 <p class="text-sm font-medium text-slate-900">
                                     @if ($company->credit_limit)
                                         EGP {{ number_format($company->credit_limit, 2) }}
@@ -228,11 +228,11 @@
                                 </p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Pricing Tier</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Pricing Tier") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->pricing_tier ?? '—' }}</p>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Account Tier</p>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">{{ __("Account Tier") }}</p>
                                 <p class="text-sm font-medium text-slate-900">{{ $company->account_tier ?? '—' }}</p>
                             </div>
                         </div>
@@ -242,28 +242,28 @@
                 <!-- Card 4: Contact Persons -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Contact Persons</h3>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __("Contact Persons") }}</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <!-- Primary Contact -->
                         <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                            <p class="text-xs font-semibold uppercase tracking-wider text-blue-900 mb-3">Primary Contact</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-blue-900 mb-3">{{ __("Primary Contact") }}</p>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Name</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">{{ __("Name") }}</p>
                                     <p class="text-sm font-medium text-slate-900">{{ $company->contact_name }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Job Title</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">{{ __("Job Title") }}</p>
                                     <p class="text-sm font-medium text-slate-900">{{ $company->contact_title ?? '—' }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Email</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">{{ __("Email") }}</p>
                                     <a href="mailto:{{ $company->contact_email }}"
                                         class="text-sm font-medium text-blue-900 hover:underline">{{ $company->contact_email }}</a>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-blue-700 font-medium mb-1">Phone</p>
+                                    <p class="text-xs text-blue-700 font-medium mb-1">{{ __("Phone") }}</p>
                                     <p class="text-sm font-medium text-slate-900">{{ $company->contact_phone ?? '—' }}</p>
                                 </div>
                             </div>
@@ -279,20 +279,20 @@
                                         <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
                                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                 <div>
-                                                    <p class="text-xs text-slate-600 font-medium mb-1">Name</p>
+                                                    <p class="text-xs text-slate-600 font-medium mb-1">{{ __("Name") }}</p>
                                                     <p class="text-sm font-medium text-slate-900">{{ $contact->name }}</p>
                                                 </div>
                                                 <div>
-                                                    <p class="text-xs text-slate-600 font-medium mb-1">Job Title</p>
+                                                    <p class="text-xs text-slate-600 font-medium mb-1">{{ __("Job Title") }}</p>
                                                     <p class="text-sm font-medium text-slate-900">{{ $contact->title ?? '—' }}</p>
                                                 </div>
                                                 <div>
-                                                    <p class="text-xs text-slate-600 font-medium mb-1">Email</p>
+                                                    <p class="text-xs text-slate-600 font-medium mb-1">{{ __("Email") }}</p>
                                                     <a href="mailto:{{ $contact->email }}"
                                                         class="text-sm font-medium text-blue-900 hover:underline">{{ $contact->email }}</a>
                                                 </div>
                                                 <div>
-                                                    <p class="text-xs text-slate-600 font-medium mb-1">Phone</p>
+                                                    <p class="text-xs text-slate-600 font-medium mb-1">{{ __("Phone") }}</p>
                                                     <p class="text-sm font-medium text-slate-900">{{ $contact->phone ?? '—' }}</p>
                                                 </div>
                                             </div>
@@ -314,11 +314,11 @@
                 <!-- Card: Account Status -->
                 <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                     <div class="p-6 border-b border-slate-100">
-                        <h3 class="text-base font-semibold text-slate-900">Account Status</h3>
+                        <h3 class="text-base font-semibold text-slate-900">{{ __("Account Status") }}</h3>
                     </div>
                     <div class="p-6 space-y-4">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Status</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">{{ __("Status") }}</p>
                             @if ($company->is_active)
                                 <span
                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 rounded-full border border-emerald-200">
@@ -334,15 +334,15 @@
                             @endif
                         </div>
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Account Manager</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">{{ __("Account Manager") }}</p>
                             <p class="text-sm font-medium text-slate-900">{{ $company->account_manager ?? '—' }}</p>
                         </div>
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Created</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">{{ __("Created") }}</p>
                             <p class="text-sm font-medium text-slate-900">{{ $company->created_at->format('M d, Y') }}</p>
                         </div>
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Last Updated</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">{{ __("Last Updated") }}</p>
                             <p class="text-sm font-medium text-slate-900">{{ $company->updated_at->format('M d, Y H:i') }}</p>
                         </div>
                     </div>
