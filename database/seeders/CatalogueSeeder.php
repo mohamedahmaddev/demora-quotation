@@ -66,7 +66,7 @@ class CatalogueSeeder extends Seeder
             'price' => 4500, 'stock' => 25, 'width' => 120, 'depth' => 60, 'height' => 75,
             'material' => 'خشب MDF ملامين', 'finish' => 'حواف PVC',
             'description' => "مقاسات: 120 × 60 × 75 سم\nسطح ملامين مقاوم للخدش\nفتحة تنظيم كابلات",
-            'image' => 'staff-desk.jpg',
+            'image' => null,
         ],
         [
             'sku' => 'DEM-DK-103', 'category' => 'desks', 'wood_type' => 'HPL',
@@ -74,7 +74,7 @@ class CatalogueSeeder extends Seeder
             'price' => 19500, 'stock' => 3, 'width' => 240, 'depth' => 120, 'height' => 75,
             'material' => 'ألواح HPL وقواطع أكريليك', 'finish' => 'إطار معدني مطلي',
             'description' => "أربعة مقاعد بقواطع خصوصية\nمقاسات إجمالية: 240 × 120 × 75 سم\nإطار معدني ومسار كابلات مركزي",
-            'image' => 'workstation.jpg',
+            'image' => null,
         ],
         [
             'sku' => 'DEM-MT-104', 'category' => 'meeting-tables', 'wood_type' => 'زان',
@@ -90,7 +90,7 @@ class CatalogueSeeder extends Seeder
             'price' => 11000, 'stock' => 2, 'width' => 200, 'depth' => 70, 'height' => 105,
             'material' => 'خشب MDF وواجهة أكريليك', 'finish' => 'لامينيت عالي الضغط',
             'description' => "مقاسات: 200 × 70 × 105 سم\nواجهة أكريليك مضيئة\nوحدة أدراج داخلية",
-            'image' => 'reception-desk.jpg',
+            'image' => null,
         ],
         [
             'sku' => 'DEM-ST-106', 'category' => 'storage', 'wood_type' => null,

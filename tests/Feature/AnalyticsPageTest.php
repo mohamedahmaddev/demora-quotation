@@ -75,6 +75,6 @@ class AnalyticsPageTest extends TestCase
         }
 
         // Products only carry a photo when it is a clean shot of the item itself.
-        $this->assertGreaterThanOrEqual(7, Product::whereNotNull('image_path')->count());
+        $this->assertGreaterThanOrEqual(4, Product::whereNotNull('image_path')->count());
     }
 }
