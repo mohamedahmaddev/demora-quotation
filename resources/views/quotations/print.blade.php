@@ -5,6 +5,7 @@
         return fmod($n, 1.0) == 0.0 ? number_format($n, 0) : number_format($n, 2);
     };
     $customLogo = \App\Models\Setting::value('company_logo');
+    $coverSrc = $pdf ? public_path('images/quotation-cover.jpg') : asset('images/quotation-cover.jpg');
     $logoSrc = $customLogo ?: ($pdf ? public_path('images/demora-logo.png') : asset('images/demora-logo.png'));
     $itemImage = function ($path) use ($pdf) {
         if (!$path) return null;
@@ -116,6 +117,15 @@
             font-weight: 700;
             font-size: 14px;
         }
+        table.matrix-items { border-collapse: collapse; }
+        table.matrix-items th {
+            background-color: #f8f3ea;
+            color: #4a3220;
+            font-weight: 800;
+            border: 1px solid #b6a68c;
+            text-align: center;
+        }
+        table.matrix-items td { border: 1px solid #b6a68c; vertical-align: top; }
     </style>
     @include('quotations.partials.design-'.$design)
 </head>
@@ -147,6 +157,92 @@
 </div>
 @endunless
 
+@if ($design === 'matrix')
+{{-- Cover page, laid out like Mohamed's own quotations --}}
+<table width="100%" cellpadding="0" cellspacing="0" style="page-break-after:always;">
+    <tr>
+        <td align="center" style="padding:0;">
+            <img src="{{ $coverSrc }}" style="width:100%;" alt="">
+        </td>
+    </tr>
+    <tr>
+        <td align="center" style="padding:24px 0 4px 0;">
+            <img src="{{ $logoSrc }}" style="width:300px;" alt="DEMORA Office Furniture">
+        </td>
+    </tr>
+    <tr>
+        <td align="center">
+            <div style="font-size:40px;font-weight:800;color:{{ $brown }};">عرض سعر</div>
+            <div style="font-size:20px;letter-spacing:8px;color:#8a7a63;margin-top:6px;">QUOTATION</div>
+            <div style="height:3px;width:140px;background-color:{{ $gold }};margin:14px auto 0 auto;"></div>
+        </td>
+    </tr>
+    <tr>
+        <td style="height:46mm;"></td>
+    </tr>
+    <tr>
+        <td style="padding-top:24px;">
+            <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="background-color:{{ $brown }};color:#ffffff;text-align:center;padding:14px;font-weight:800;font-size:16px;">
+                        سرعة في التوريد &nbsp;|&nbsp; خبرة في التنفيذ
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{{-- Quotation content page --}}
+<div dir="ltr" style="font-size:30px;font-weight:800;color:{{ $brown }};border-bottom:3px solid {{ $gold }};padding-bottom:6px;margin-bottom:16px;text-align:left;">Quotation</div>
+
+<table width="100%" cellpadding="4" cellspacing="0" style="margin-bottom:12px;">
+    <tr>
+        <td style="font-weight:700;color:{{ $brownDark }};width:48%;">Company Name: <span style="font-weight:800;">{{ $quotation->company->name }}</span></td>
+        <td style="font-weight:700;color:{{ $brownDark }};">Authorized Person's Name: <span style="font-weight:800;">{{ $quotation->company->contact_name ?: '—' }}</span></td>
+    </tr>
+    <tr>
+        <td style="font-weight:700;color:{{ $brownDark }};">Quotation No.: <span dir="ltr">{{ $quotation->quotation_number }}</span></td>
+        <td style="font-weight:700;color:{{ $brownDark }};">Date: <span dir="ltr">{{ $quotation->issue_date->format('d / m / Y') }}</span> &nbsp;&nbsp; Valid: {{ $quotation->validity_days }} days</td>
+    </tr>
+</table>
+
+<table class="matrix-items" dir="ltr" width="100%" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr>
+            <th width="8%">Item no.</th>
+            <th width="24%">Picture</th>
+            <th width="36%">Description</th>
+            <th width="11%">Quantity</th>
+            <th width="11%">Price per item</th>
+            <th width="10%">Total price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach($quotation->items as $i => $item)
+        <tr>
+            <td align="center" style="font-weight:700;">{{ $i + 1 }}</td>
+            <td align="center">
+                @if($itemImage($item->displayImagePath()))
+                    <img src="{{ $itemImage($item->displayImagePath()) }}" style="max-width:130px;max-height:110px;"@unless($pdf) onerror="this.style.visibility='hidden'"@endunless>
+                @else
+                    <span style="color:#b6a68c;">—</span>
+                @endif
+            </td>
+            <td style="text-align:right;">
+                <div style="font-weight:800;color:{{ $brownDark }};">{{ $item->product_name }}</div>
+                @if($item->specification)
+                    <div style="color:#4a3220;margin-top:2px;line-height:1.7;">{!! nl2br(e($item->specification)) !!}</div>
+                @endif
+            </td>
+            <td align="center" style="font-weight:700;">{{ $item->quantity }}</td>
+            <td align="center">{{ $fmt($item->unit_price) }}</td>
+            <td align="center" style="font-weight:800;">{{ $fmt($item->line_total) }}</td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>
+@else
 {{-- Top gold/brown strip --}}
 <table class="top-strip" width="100%" cellpadding="0" cellspacing="0">
     <tr>
@@ -250,6 +346,8 @@
     </tbody>
 </table>
 
+@endif
+
 {{-- Totals + terms --}}
 <table width="100%" cellpadding="8" cellspacing="0" style="margin-top:18px;">
     <tr>
@@ -292,7 +390,33 @@
     </tr>
 </table>
 
+{{-- Advantages of dealing with the company --}}
+@php
+    $advantages = collect(preg_split('/\r\n|\r|\n/', (string) ($siteSettings['quotation_advantages'] ?? '')))
+        ->map(fn ($line) => trim((string) $line))->filter()->values();
+@endphp
+@if ($advantages->isNotEmpty())
+<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;page-break-inside:avoid;">
+    <tr>
+        <td style="background-color:{{ $brown }};color:#ffffff;font-weight:800;padding:8px 12px;font-size:14px;">
+            مميزات التعامل مع شركة ديمورا للأثاث
+        </td>
+    </tr>
+    <tr>
+        <td style="border:1px solid #e6d9c3;background-color:{{ $cream }};padding:10px 14px;line-height:1.9;">
+            @foreach($advantages as $advantage)
+                <div>- {{ $advantage }}</div>
+            @endforeach
+        </td>
+    </tr>
+</table>
+@endif
+@if (!empty($siteSettings['quotation_closing']))
+    <div style="margin-top:14px;text-align:center;font-weight:800;color:{{ $brownDark }};font-size:15px;">{{ $siteSettings['quotation_closing'] }}</div>
+@endif
+
 {{-- Closing --}}
+
 <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:30px;">
     <tr>
         <td width="45%">

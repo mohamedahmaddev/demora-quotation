@@ -109,6 +109,18 @@
             @error('terms')<span class="text-xs text-red-600">{{ $message }}</span>@enderror
         </section>
 
+        <section class="rounded-2xl p-4 sm:p-6" style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 34px rgba(74,50,32,.10);backdrop-filter:blur(14px)">
+            <h2 class="font-bold mb-1" style="color:#4a3220">مميزات التعامل مع الشركة</h2>
+            <p class="text-xs mb-3" style="color:#8a7a66">سطر لكل ميزة. تُطبع في خانة "مميزات التعامل مع شركة ديمورا للأثاث" أسفل كل عرض سعر.</p>
+            <textarea name="advantages" rows="7" dir="rtl"
+                class="w-full rounded-xl px-3 py-2.5 border text-sm leading-7" style="border-color:#dccbb3;background:rgba(255,255,255,.85)">{{ old('advantages', $settings['quotation_advantages']) }}</textarea>
+            @error('advantages')<span class="text-xs text-red-600">{{ $message }}</span>@enderror
+            <label class="block text-xs mt-4 mb-1" style="color:#8a7a66">السطر الختامي في نهاية العرض</label>
+            <input type="text" name="closing" dir="ltr" value="{{ old('closing', $settings['quotation_closing']) }}"
+                class="w-full rounded-xl px-3 py-2 border text-sm" style="border-color:#dccbb3;background:rgba(255,255,255,.85)">
+            @error('closing')<span class="text-xs text-red-600">{{ $message }}</span>@enderror
+        </section>
+
         <div class="flex items-center gap-3">
             <button class="px-6 py-2.5 rounded-xl text-white text-sm font-semibold shadow" style="background:linear-gradient(135deg,#6d4c2f,#4a3220)">حفظ الإعدادات</button>
             <a href="{{ route('admin.settings.profile.edit') }}" class="text-sm" style="color:#6d4c2f">الشعار والصورة الشخصية &larr;</a>

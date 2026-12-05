@@ -17,7 +17,11 @@ class SettingController extends Controller
         'classic' => 'كلاسيكي - بني وذهبي',
         'elegant' => 'ذهبي أنيق',
         'minimal' => 'بسيط حديث',
+        'matrix' => 'تصميم الشركة (غلاف + جدول)',
     ];
+
+    /** The six advantages printed on Mohamed's own quotations. */
+    public const DEFAULT_ADVANTAGES = "خصم 10% علي أسعار قطع غيار الكراسي الهيدروليكية لعملائنا الدائمين.\nضمان لمدة 6 أشهر ضد عيوب الصناعة.\nالشركة تعمل بنظام الآجل 15 يوم مع الشركات.\nسرعة تنفيذ تبدأ من ثلاثة أيام حتي أسبوع.\nنقدم أفضل المنتجات بأفضل الخامات ولا نعمل في المنتجات الشعبية.\nالشركة مسجلة بأوراق قانونية ولديها حساب بنكي لتسهيل التعاملات المادية مع العملاء.";
 
     public static function defaults(): array
     {
@@ -32,6 +36,8 @@ class SettingController extends Controller
             'validity_days' => '30',
             'quotation_design' => 'classic',
             'quotation_terms' => self::DEFAULT_TERMS,
+            'quotation_advantages' => self::DEFAULT_ADVANTAGES,
+            'quotation_closing' => 'The summit is waiting for DEMORA Furniture.',
         ];
     }
 
@@ -74,10 +80,13 @@ class SettingController extends Controller
             'validity_days' => ['required', 'integer', 'min:1', 'max:365'],
             'quotation_design' => ['required', 'in:'.implode(',', array_keys(self::DESIGNS))],
             'terms' => ['nullable', 'string', 'max:4000'],
+            'advantages' => ['nullable', 'string', 'max:4000'],
+            'closing' => ['nullable', 'string', 'max:200'],
         ]);
 
+        $map = ['terms' => 'quotation_terms', 'advantages' => 'quotation_advantages', 'closing' => 'quotation_closing'];
         foreach ($data as $key => $value) {
-            Setting::put($key === 'terms' ? 'quotation_terms' : $key, trim((string) $value));
+            Setting::put($map[$key] ?? $key, trim((string) $value));
         }
 
         return redirect()
