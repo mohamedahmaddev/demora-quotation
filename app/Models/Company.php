@@ -43,6 +43,11 @@ class Company extends Model
     /**
      * Get the additional contact persons for the company.
      */
+    public function quotations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Quotation::class);
+    }
+
     public function contactPersons(): HasMany
     {
         return $this->hasMany(ContactPerson::class);

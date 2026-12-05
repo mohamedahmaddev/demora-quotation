@@ -171,5 +171,14 @@
   "sub": "فرعي",
   "Authorized Person": "الشخص المفوض",
   "No photo": "بدون صورة",
-  "No lines yet. Pick a product from the catalogue, or tap Add Item for a custom line.": "لا توجد بنود بعد. اختر منتجاً من الكتالوج، أو اضغط «أضف منتجاً» لإضافة بند يدوي."
+  "No lines yet. Pick a product from the catalogue, or tap Add Item for a custom line.": "لا توجد بنود بعد. اختر منتجاً من الكتالوج، أو اضغط «أضف منتجاً» لإضافة بند يدوي.",
+  "quotations": "عرض سعر",
+  "History by month": "السجل الشهري",
+  "What this customer buys": "أكثر ما يشتريه هذا العميل",
+  "Accepted value": "قيمة المقبول",
+  "of :total quoted": "من إجمالي :total معروض",
+  "average :v": "المتوسط :v",
+  "Last quotation": "آخر عرض",
+  "Month": "الشهر",
+  "issued": "صادر"
 }

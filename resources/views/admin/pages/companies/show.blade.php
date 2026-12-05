@@ -2,6 +2,68 @@
 @extends('admin.layouts.app')
 
 @section('content')
+<div class="px-4 md:px-8 pt-6">
+    {{-- Customer analytics: what this customer buys, how much, and when --}}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        @php
+            $money = fn ($v) => number_format((float) $v, 0);
+            $kpis = [
+                ['label' => __('Quotations'), 'value' => number_format($stats['quotes']), 'note' => __('issued')],
+                ['label' => __('Accepted'), 'value' => number_format($stats['accepted']), 'note' => __('quotations')],
+                ['label' => __('Accepted value'), 'value' => $money($stats['acceptedValue']), 'note' => __('of :total quoted', ['total' => $money($stats['value'])])],
+                ['label' => __('Last quotation'), 'value' => $stats['last'] ? $stats['last']->translatedFormat('d M Y') : '—', 'note' => __('average :v', ['v' => $money($stats['average'])])],
+            ];
+        @endphp
+        @foreach ($kpis as $kpi)
+            <div class="rounded-xl p-3" style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px -18px rgba(109,76,47,.5)">
+                <div class="text-[11px] font-semibold" style="color:#8a7a66">{{ $kpi['label'] }}</div>
+                <div class="text-lg font-bold mt-0.5" style="color:#4a3220">{{ $kpi['value'] }}</div>
+                <div class="text-[10px]" style="color:#a08f7b">{{ $kpi['note'] }}</div>
+            </div>
+        @endforeach
+    </div>
+
+    @if ($months->isNotEmpty())
+        <div class="rounded-xl p-4 mb-6" style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85)">
+            <div class="text-sm font-bold mb-2" style="color:#4a3220">{{ __('History by month') }}</div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm min-w-[420px]">
+                    <thead>
+                        <tr class="text-[11px]" style="color:#8a7a66">
+                            <th class="text-start py-1.5 font-semibold">{{ __('Month') }}</th>
+                            <th class="text-start py-1.5 font-semibold">{{ __('Quotations') }}</th>
+                            <th class="text-start py-1.5 font-semibold">{{ __('Total') }}</th>
+                            <th class="text-start py-1.5 font-semibold">{{ __('Accepted') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($months as $month)
+                            <tr style="border-top:1px solid rgba(109,76,47,.08)">
+                                <td class="py-1.5">{{ $month['label'] }}</td>
+                                <td class="py-1.5">{{ $month['count'] }}</td>
+                                <td class="py-1.5">{{ number_format($month['total'], 0) }}</td>
+                                <td class="py-1.5" style="color:#15803d">{{ number_format($month['accepted'], 0) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    @endif
+
+    @if ($topProducts->isNotEmpty())
+        <div class="rounded-xl p-4 mb-6" style="background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85)">
+            <div class="text-sm font-bold mb-2" style="color:#4a3220">{{ __('What this customer buys') }}</div>
+            @foreach ($topProducts as $product)
+                <div class="flex items-center justify-between text-sm py-1.5" style="border-top:1px solid rgba(109,76,47,.08)">
+                    <span>{{ $product->name }}</span>
+                    <span class="text-xs" style="color:#8a7a66">{{ $product->qty }} × · {{ number_format((float) $product->revenue, 0) }}</span>
+                </div>
+            @endforeach
+        </div>
+    @endif
+</div>
+
     <div class="p-6 md:p-10 max-w-[1440px] mx-auto w-full flex flex-col gap-8 flex-grow">
         <!-- Header Section -->
         <section class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">

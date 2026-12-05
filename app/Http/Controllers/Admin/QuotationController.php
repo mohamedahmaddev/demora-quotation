@@ -32,7 +32,8 @@ class QuotationController extends Controller
                     ->orWhereHas('company', fn ($q) => $q->where('name', 'like', "%{$search}%"));
             })
             ->when($request->string('status')->toString(), fn ($query, string $status) => $query->where('status', $status))
-            ->latest()
+            ->orderByDesc('issue_date')
+            ->orderByDesc('id')
             ->paginate(15)
             ->withQueryString();
 

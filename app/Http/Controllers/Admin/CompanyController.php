@@ -73,7 +73,45 @@ class CompanyController extends Controller
     public function show(Company $company)
     {
         $company->load('contactPersons');
-        return view('admin.pages.companies.show', compact('company'));
+
+        $quotations = $company->quotations()
+            ->withCount('items')
+            ->orderByDesc('issue_date')
+            ->orderByDesc('id')
+            ->get();
+
+        $accepted = $quotations->where('status', 'accepted');
+
+        $months = $quotations
+            ->groupBy(fn ($q) => $q->issue_date->format('Y-m'))
+            ->map(fn ($rows) => [
+                'label' => $rows->first()->issue_date->translatedFormat('F Y'),
+                'count' => $rows->count(),
+                'total' => (float) $rows->sum('total'),
+                'accepted' => (float) $rows->where('status', 'accepted')->sum('total'),
+            ])
+            ->take(12);
+
+        $topProducts = \DB::table('quotation_items as qi')
+            ->join('quotations as q', 'q.id', '=', 'qi.quotation_id')
+            ->where('q.company_id', $company->id)
+            ->where('q.status', 'accepted')
+            ->selectRaw('qi.product_name as name, sum(qi.quantity) as qty, sum(qi.line_total) as revenue')
+            ->groupBy('qi.product_name')
+            ->orderByDesc('qty')
+            ->limit(8)
+            ->get();
+
+        $stats = [
+            'quotes' => $quotations->count(),
+            'accepted' => $accepted->count(),
+            'value' => (float) $quotations->sum('total'),
+            'acceptedValue' => (float) $accepted->sum('total'),
+            'last' => $quotations->first()?->issue_date,
+            'average' => $quotations->count() ? (float) $quotations->sum('total') / $quotations->count() : 0.0,
+        ];
+
+        return view('admin.pages.companies.show', compact('company', 'quotations', 'stats', 'months', 'topProducts'));
     }
 
     /**

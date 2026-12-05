@@ -42,7 +42,20 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-                @forelse($quotations as $quotation)
+                @php
+                    $byMonth = $quotations->getCollection()->groupBy(fn ($q) => $q->issue_date->format('Y-m'));
+                @endphp
+                @forelse($byMonth as $monthKey => $monthRows)
+                <tr class="bg-[#f7f1e7]">
+                    <td colspan="4" class="px-5 py-2.5 text-xs font-bold" style="color:#6d4c2f">
+                        {{ $monthRows->first()->issue_date->translatedFormat('F Y') }}
+                        <span class="font-normal" style="color:#8a7a66">· {{ $monthRows->count() }} {{ __('quotations') }}</span>
+                    </td>
+                    <td colspan="3" class="px-5 py-2.5 text-xs font-bold text-end" style="color:#6d4c2f">
+                        {{ __('Total') }}: {{ number_format((float) $monthRows->sum('total'), 2) }}
+                    </td>
+                </tr>
+                @foreach($monthRows as $quotation)
                 <tr class="hover:bg-slate-50/60">
                     <td class="px-5 py-3.5 font-semibold text-primary">
                         <a href="{{ route('admin.quotations.show', $quotation) }}" class="hover:underline">{{ $quotation->quotation_number }}</a>
@@ -75,6 +88,7 @@
                         </div>
                     </td>
                 </tr>
+                @endforeach
                 @empty
                 <tr>
                     <td colspan="7" class="px-5 py-12 text-center text-slate-400">
