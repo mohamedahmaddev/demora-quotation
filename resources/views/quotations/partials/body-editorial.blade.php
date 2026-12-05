@@ -1,4 +1,5 @@
 @php
+    $coverLandscape = public_path('images/quotation-cover.jpg');
     $items = $quotation->items;
     $advText = trim((string) ($siteSettings['quotation_advantages'] ?? ''));
     $advLines = $advText === '' ? [] : array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $advText))));
@@ -8,12 +9,12 @@
     $money = fn ($n) => number_format((float) $n, 0);
     $ink = '#241a13';
 @endphp
-<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;page-break-after:always;">
+<table width="186mm" cellpadding="0" cellspacing="0" style="width:186mm;page-break-after:always;">
     <tr>
-        <td width="100%" style="width:100%;height:118mm;background-image:url('{{ $coverSrc }}');background-image-resize:5;background-repeat:no-repeat;background-position:center center;padding:0;">
+        <td width="186mm" style="width:186mm;height:104mm;background-image:url('{{ $coverLandscape }}');background-image-resize:5;background-repeat:no-repeat;background-position:center center;padding:0;">
             <table width="100%" cellpadding="0" cellspacing="0">
                 <tr><td style="padding:9mm 10mm 0 10mm;"><img src="{{ $whiteLogo }}" style="width:58mm;"></td></tr>
-                <tr><td style="padding:14mm 10mm 0 10mm;">
+                <tr><td style="padding:26mm 10mm 0 10mm;">
                     <div style="font-size:58px;font-weight:800;color:#ffffff;line-height:1;">عرض سعر</div>
                     <div style="font-size:13px;letter-spacing:9px;color:#f3e7d2;margin-top:4mm;">QUOTATION</div>
                 </td></tr>

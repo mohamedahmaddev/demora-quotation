@@ -12,7 +12,7 @@
 {{-- Premium dark cover --}}
 <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;page-break-after:always;">
     <tr>
-        <td align="center" valign="middle" style="height:258mm;background-color:{{ $ink }};padding:0;">
+        <td align="center" valign="middle" style="height:272mm;background-color:{{ $ink }};padding:0;">
             <table width="94%" cellpadding="0" cellspacing="0" style="width:94%;border:1px solid {{ $goldLine }};">
               <tr><td align="center" style="padding:16mm 8mm;">
                 <img src="{{ $creamLogo }}" style="width:74mm;" alt="DEMORA">
@@ -74,12 +74,12 @@
 <table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:12px;">
     <thead>
         <tr style="background-color:{{ $ink }};color:#f3e7d2;">
-            <th style="padding:9px 6px;font-size:11px;font-weight:700;width:7%;">#</th>
-            <th style="padding:9px 6px;font-size:11px;font-weight:700;width:14%;">صورة</th>
-            <th style="padding:9px 6px;font-size:11px;font-weight:700;text-align:right;">البيان</th>
-            <th style="padding:9px 6px;font-size:11px;font-weight:700;width:9%;">الكمية</th>
-            <th style="padding:9px 6px;font-size:11px;font-weight:700;width:16%;">سعر الوحدة</th>
-            <th style="padding:9px 6px;font-size:11px;font-weight:700;width:16%;">الإجمالي</th>
+            <th style="padding:9px 6px;font-size:11px;font-weight:700;color:#f3e7d2;width:7%;">#</th>
+            <th style="padding:9px 6px;font-size:11px;font-weight:700;color:#f3e7d2;width:14%;">صورة</th>
+            <th style="padding:9px 6px;font-size:11px;font-weight:700;color:#f3e7d2;text-align:right;">البيان</th>
+            <th style="padding:9px 6px;font-size:11px;font-weight:700;color:#f3e7d2;width:9%;">الكمية</th>
+            <th style="padding:9px 6px;font-size:11px;font-weight:700;color:#f3e7d2;width:16%;">سعر الوحدة</th>
+            <th style="padding:9px 6px;font-size:11px;font-weight:700;color:#f3e7d2;width:16%;">الإجمالي</th>
         </tr>
     </thead>
     <tbody>
