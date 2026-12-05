@@ -253,7 +253,7 @@ function addRow(item = {}) {
 }
 
 function wireRow(tr) {
-    tr.querySelector('.product-select').addEventListener('change', function () {
+    tr.querySelector('.product-select')?.addEventListener('change', function () {
         const p = PRODUCTS.find(x => String(x.id) === this.value);
         tr.querySelector('.product-id').value = p ? p.id : '';
         if (p) {
@@ -386,8 +386,10 @@ function productRow(item) {
 
 function renderProducts() {
     if (!prodBox) return;
+    // "All" reads the product list itself, so a product filed under a sub-category
+    // is not listed twice through its parent.
     const items = activeCat === 'all'
-        ? CATALOG.flatMap(c => c.products).concat(UNCATEGORISED)
+        ? PRODUCTS.map(p => ({ id: p.id, name: p.name, price: p.price, image: p.image }))
         : (CATALOG.find(c => String(c.id) === String(activeCat))?.products || []);
     if (!items.length) {
         prodBox.innerHTML = `<p class="text-xs text-slate-400 col-span-full">{{ __("No products in this category yet.") }}</p>`;
