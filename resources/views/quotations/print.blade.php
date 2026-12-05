@@ -6,7 +6,12 @@
     $logoSrc = $pdf ? public_path('images/demora-logo.png') : asset('images/demora-logo.png');
     $itemImage = function ($path) use ($pdf) {
         if (!$path) return null;
-        return $pdf ? public_path('storage/'.$path) : asset('storage/'.$path);
+        if ($pdf) {
+            // Local file only: a missing file must never trigger a remote fetch inside mPDF.
+            $file = storage_path('app/public/'.$path);
+            return is_file($file) ? $file : null;
+        }
+        return asset('storage/'.$path);
     };
     $brown = '#6d4c2f';
     $brownDark = '#5a3d24';

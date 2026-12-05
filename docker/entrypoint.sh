@@ -60,7 +60,8 @@ if [ "${SEED_DEMO:-false}" = "true" ]; then
     php artisan db:seed --class=DemoDataSeeder --force
 fi
 php artisan optimize --quiet 2>/dev/null || true
-php artisan storage:link 2>/dev/null || true
+rm -rf public/storage
+php artisan storage:link --force 2>/dev/null || true
 
 ( while true; do
     PHP_CLI_SERVER_WORKERS=4 php artisan serve --host=127.0.0.1 --port=8000 || true

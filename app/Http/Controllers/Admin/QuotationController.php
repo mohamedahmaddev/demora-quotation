@@ -117,7 +117,9 @@ class QuotationController extends Controller
             'autoScriptToLang' => true,
             'autoLangToFont' => true,
             'tempDir' => $tempDir,
+            'curlTimeout' => 5,
         ]);
+        $mpdf->showImageErrors = false;
         $mpdf->SetDirectionality('rtl');
         $mpdf->WriteHTML($html);
 
