@@ -39,7 +39,7 @@ class AdminAuthController extends Controller
             ->withErrors([
                 'email' => 'Invalid email or password.',
             ])
-            ->onlyInput('email');
+            ->withInput($request->only('email'));
     }
 
     public function logout(Request $request)
