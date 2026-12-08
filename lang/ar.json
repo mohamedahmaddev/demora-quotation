@@ -489,5 +489,20 @@
     "PDF downloaded. WhatsApp Web is open: choose the customer and attach the file.": "اتحمّل الـPDF وفتحنا واتساب ويب: اختار العميل وارفق الملف.",
     "Could not prepare the PDF. Try again.": "مقدرناش نجهّز الـPDF. جرّب تاني.",
     "Create and send on WhatsApp": "إنشاء وإرسال على واتساب",
-    "The quotation is saved. Tap \"Send on WhatsApp\" to attach the PDF and pick the customer.": "تم حفظ عرض السعر. اضغط «ابعت على واتساب» عشان يتجهز الـPDF وتختار العميل."
+    "The quotation is saved. Tap \"Send on WhatsApp\" to attach the PDF and pick the customer.": "تم حفظ عرض السعر. اضغط «ابعت على واتساب» عشان يتجهز الـPDF وتختار العميل.",
+    "Type a name or pick a saved customer...": "اكتب اسم العميل أو اختر من العملاء المحفوظين...",
+    "Pick a saved customer, or type a new company name and it will be added as a customer.": "اختر عميلاً محفوظاً، أو اكتب اسم شركة جديدة وسيُضاف إلى قائمة العملاء.",
+    "Saved customer": "عميل محفوظ",
+    "New customer, it will be saved with this quotation.": "عميل جديد، سيُحفظ مع عرض السعر.",
+    "Type or pick the customer first.": "اكتب اسم العميل أو اختره أولاً.",
+    "Add as a new customer": "إضافة كعميل جديد",
+    "No saved customer matches": "لا يوجد عميل محفوظ بهذا الاسم",
+    "Choose a customer or type a new company name.": "اختر عميلاً أو اكتب اسم شركة جديدة.",
+    "Quick add": "إضافة سريعة",
+    "Add a customer": "إضافة عميل",
+    "Only the name is required. The rest can be completed later.": "الاسم بس المطلوب، والباقي تقدر تكمله بعدين.",
+    "Company name": "اسم الشركة",
+    "Save customer": "حفظ العميل",
+    "Could not save the customer.": "مقدرناش نحفظ العميل. جرّب تاني.",
+    "Close": "إغلاق"
 }
