@@ -14,7 +14,9 @@ class StoreQuotationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'company_id' => ['required', 'exists:companies,id'],
+            // Either a saved customer (company_id) or a name typed into the form.
+            'company_id' => ['nullable', 'integer', 'exists:companies,id'],
+            'company_name' => ['required_without:company_id', 'nullable', 'string', 'max:255'],
             'project_name' => ['nullable', 'string', 'max:160'],
             'contact_person' => ['nullable', 'string', 'max:120'],
             'contact_phone' => ['nullable', 'string', 'max:60'],
@@ -38,6 +40,7 @@ class StoreQuotationRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'company_name.required_without' => __('Choose a customer or type a new company name.'),
             'items.required' => 'Add at least one item to the quotation.',
             'items.min' => 'Add at least one item to the quotation.',
             'items.*.product_name.required' => 'Every item needs a product name.',
