@@ -40,6 +40,9 @@ Route::middleware('auth')->as('admin.')->group(function () {
     Route::post('/logout', [AdminAuthController::class, 'logout'])
         ->name('logout');
 
+    // Quick add from the reusable customer modal, before the resource routes.
+    Route::post('/companies/quick', [CompanyController::class, 'quickStore'])->name('companies.quick-store');
+
     Route::resource('/companies', CompanyController::class)->names('companies');
     Route::resource('/products', ProductController::class)->names('products');
     Route::resource('/categories', CategoryController::class)->names('categories');
@@ -62,4 +65,3 @@ Route::middleware('auth')->as('admin.')->group(function () {
     Route::get('/settings/terms', [SettingController::class, 'edit'])->name('settings.terms.edit');
     Route::put('/settings/terms', [SettingController::class, 'update'])->name('settings.terms.update');
 });
-
