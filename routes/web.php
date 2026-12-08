@@ -11,7 +11,10 @@ use App\Http\Controllers\Admin\QuotationController;
 use App\Http\Controllers\Admin\SettingController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('login'));
+// Opening the site lands on a new quotation; only a signed-out visitor sees the login.
+Route::get('/', fn () => auth()->check()
+    ? redirect()->route('admin.quotations.create')
+    : redirect()->route('login'));
 
 Route::get('/locale/{locale}', function (string $locale) {
     abort_unless(in_array($locale, ['ar', 'en'], true), 404);
