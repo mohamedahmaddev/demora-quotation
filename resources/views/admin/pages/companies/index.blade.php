@@ -98,7 +98,7 @@
                                         @else
                                             <div
                                                 class="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center text-xs font-semibold text-slate-600">
-                                                {{ substr($company->name, 0, 2) }}
+                                                {{ mb_substr($company->name, 0, 2) }}
                                             </div>
                                         @endif
                                         <div>
@@ -115,7 +115,7 @@
                                 </td>
                                 <td data-label="{{ __('Location') }}" class="px-6 py-4">
                                     <div class="text-sm text-slate-600">
-                                        <p>{{ $company->city }}, {{ $company->state }}</p>
+                                        <p>{{ trim($company->city.($company->city && $company->state ? ', ' : '').$company->state) ?: '—' }}</p>
                                         <p class="text-xs text-slate-500">{{ $company->country }}</p>
                                     </div>
                                 </td>
