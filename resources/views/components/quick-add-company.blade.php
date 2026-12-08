@@ -36,23 +36,23 @@
                 </div>
 
                 <div class="px-4 py-4" data-quick-add-form>
-                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                    <input type="hidden" data-quick-token value="{{ csrf_token() }}">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">{{ __('Company name') }} <span class="text-red-500">*</span></label>
-                            <input type="text" name="name" required maxlength="255" autocomplete="off" class="{{ $field }}">
+                            <input type="text" data-quick-field="name" maxlength="255" autocomplete="off" class="{{ $field }}">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">{{ __('Contact Person') }}</label>
-                            <input type="text" name="contact_name" maxlength="255" class="{{ $field }}">
+                            <input type="text" data-quick-field="contact_name" maxlength="255" class="{{ $field }}">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">{{ __('Phone') }}</label>
-                            <input type="tel" name="contact_phone" dir="ltr" maxlength="60" class="{{ $field }}">
+                            <input type="tel" data-quick-field="contact_phone" dir="ltr" maxlength="60" class="{{ $field }}">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[11px] font-semibold text-slate-500 mb-1">{{ __('Email') }}</label>
-                            <input type="email" name="contact_email" dir="ltr" maxlength="255" class="{{ $field }}">
+                            <input type="email" data-quick-field="contact_email" dir="ltr" maxlength="255" class="{{ $field }}">
                         </div>
                     </div>
                     <p class="hidden text-xs text-red-600 mt-2" data-quick-add-error></p>
@@ -73,7 +73,7 @@
         var panel = modal.querySelector('[data-quick-add-panel]');
         var box = modal.querySelector('[data-quick-add-form]');
         var error = modal.querySelector('[data-quick-add-error]');
-        var nameInput = box.querySelector('[name="name"]');
+        var nameInput = box.querySelector('[data-quick-field="name"]');
         var saveButton = modal.querySelector('[data-quick-add-save]');
         var url = @json(route('admin.companies.quick-store'));
         var lastAdded = null;
@@ -101,12 +101,18 @@
         }
 
         function save() {
+            if (!nameInput.value.trim()) {
+                showError(@json(__('Type the customer name first.')));
+                nameInput.focus();
+                return;
+            }
             var body = new FormData();
-            box.querySelectorAll('input[name]').forEach(function (input) { body.append(input.name, input.value); });
+            box.querySelectorAll('[data-quick-field]').forEach(function (input) { body.append(input.dataset.quickField, input.value); });
+            body.append('_token', box.querySelector('[data-quick-token]').value);
             saveButton.disabled = true;
             fetch(url, {
                 method: 'POST',
-                headers: { 'X-CSRF-TOKEN': box.querySelector('[name="_token"]').value, 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                headers: { 'X-CSRF-TOKEN': box.querySelector('[data-quick-token]').value, 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
                 body: body
             }).then(function (response) {
                 return response.json().catch(function () { return {}; }).then(function (payload) {
@@ -118,7 +124,7 @@
                 });
             }).then(function (payload) {
                 lastAdded = payload;
-                box.querySelectorAll('input[name]:not([name="_token"])').forEach(function (input) { input.value = ''; });
+                box.querySelectorAll('[data-quick-field]').forEach(function (input) { input.value = ''; });
                 close();
                 document.dispatchEvent(new CustomEvent('company:added', { detail: payload }));
             }).catch(function (problem) {
@@ -135,7 +141,7 @@
             element.addEventListener('click', close);
         });
         saveButton.addEventListener('click', save);
-        box.querySelectorAll('input[name="name"]').forEach(function (input) {
+        box.querySelectorAll('[data-quick-field="name"]').forEach(function (input) {
             input.addEventListener('keydown', function (event) {
                 if (event.key === 'Enter') { event.preventDefault(); save(); }
             });
