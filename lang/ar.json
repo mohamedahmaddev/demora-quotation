@@ -504,5 +504,6 @@
     "Company name": "اسم الشركة",
     "Save customer": "حفظ العميل",
     "Could not save the customer.": "مقدرناش نحفظ العميل. جرّب تاني.",
-    "Close": "إغلاق"
+    "Close": "إغلاق",
+    "Type the customer name first.": "اكتب اسم العميل الأول."
 }
