@@ -4,6 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DEMORA Quotations - Sign in</title>
+    @php($ogImage = asset('images/og-demora.jpg') . '?v=20261208')
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DEMORA Office Furniture" />
+    <meta property="og:title" content="DEMORA | نظام عروض الأسعار" />
+    <meta property="og:description" content="اختر المنتجات من كتالوج ديمورا، تُحسب الضريبة تلقائياً، واطبع عرض السعر أو أرسله على واتساب." />
+    <meta property="og:url" content="{{ url('/') }}" />
+    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta property="og:image:secure_url" content="{{ $ogImage }}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DEMORA Office Furniture - نظام عروض الأسعار" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DEMORA | نظام عروض الأسعار" />
+    <meta name="twitter:description" content="اختر المنتجات من كتالوج ديمورا، تُحسب الضريبة تلقائياً، واطبع عرض السعر أو أرسله على واتساب." />
+    <meta name="twitter:image" content="{{ $ogImage }}" />
     <link rel="icon" type="image/png" href="{{ asset('icons/web-icon.png') }}">
     <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
