@@ -7,6 +7,7 @@ use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
 use App\Models\Company;
 use App\Models\ContactPerson;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -65,6 +66,32 @@ class CompanyController extends Controller
         } catch (\Exception $e) {
             return back()->withInput()->with('error', 'Failed to create company: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Quick add from the reusable modal: a customer name is enough.
+     * Answers the modal with the saved customer so the page can select it.
+     */
+    public function quickStore(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'contact_name' => ['nullable', 'string', 'max:255'],
+            'contact_phone' => ['nullable', 'string', 'max:60'],
+            'contact_email' => ['nullable', 'email', 'max:255'],
+        ]);
+
+        $company = Company::findOrCreateByName($data['name'], [
+            'contact_name' => (string) ($data['contact_name'] ?? ''),
+            'contact_phone' => (string) ($data['contact_phone'] ?? ''),
+            'contact_email' => (string) ($data['contact_email'] ?? ''),
+        ]);
+
+        return response()->json([
+            'id' => $company->id,
+            'name' => $company->name,
+            'created' => $company->wasRecentlyCreated,
+        ], $company->wasRecentlyCreated ? 201 : 200);
     }
 
     /**
@@ -207,4 +234,3 @@ class CompanyController extends Controller
         }
     }
 }
-
