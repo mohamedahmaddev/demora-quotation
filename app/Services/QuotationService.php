@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Company;
 use App\Models\Product;
 use App\Models\Quotation;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +33,9 @@ class QuotationService
             $items = $data['items'];
             unset($data['items']);
 
+            $data['company_id'] = $this->resolveCompany($data);
+            unset($data['company_name']);
+
             $issueYear = (int) date('Y', strtotime($data['issue_date']));
             $data['quotation_number'] = $this->nextNumber($issueYear);
             $data['status'] = $data['status'] ?? 'draft';
@@ -54,6 +58,9 @@ class QuotationService
             $items = $data['items'];
             unset($data['items']);
 
+            $data['company_id'] = $this->resolveCompany($data);
+            unset($data['company_name']);
+
             $quotation->fill($data);
             $this->applyTotals($quotation, $items);
             $quotation->save();
@@ -63,6 +70,27 @@ class QuotationService
 
             return $quotation->load('items', 'company');
         });
+    }
+
+    /**
+     * The quotation form accepts a saved customer or a name the user typed.
+     * A name that is not a customer yet becomes one, so every quotation keeps
+     * a real company behind it (print, exports, statistics, the customers list).
+     */
+    protected function resolveCompany(array $data): int
+    {
+        $id = $data['company_id'] ?? null;
+
+        if ($id && ($company = Company::find($id))) {
+            return $company->id;
+        }
+
+        // Only the name is known at this point; the rest of the customer file
+        // can be completed later from the companies page.
+        return Company::findOrCreateByName((string) ($data['company_name'] ?? ''), [
+            'contact_name' => (string) ($data['contact_person'] ?? ''),
+            'contact_phone' => (string) ($data['contact_phone'] ?? ''),
+        ])->id;
     }
 
     /**
