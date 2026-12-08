@@ -10,6 +10,11 @@ class AdminAuthController extends Controller
 {
     public function login()
     {
+        // Already signed in: no reason to show the login form again, go to the quotation form.
+        if (Auth::check()) {
+            return redirect()->route('admin.quotations.create');
+        }
+
         return view('admin/auth/login');
     }
 
@@ -26,7 +31,7 @@ class AdminAuthController extends Controller
             ],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
 
             $request->session()->regenerate();
 
