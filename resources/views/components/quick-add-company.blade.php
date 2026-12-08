@@ -70,6 +70,10 @@
         var modal = document.querySelector('[data-quick-add-company-modal]');
         if (!modal || window.QuickAddCompany) return;
 
+        // A parent with a backdrop filter or transform would trap the fixed panel,
+        // so the modal always lives directly on the body.
+        if (modal.parentElement !== document.body) document.body.appendChild(modal);
+
         var panel = modal.querySelector('[data-quick-add-panel]');
         var box = modal.querySelector('[data-quick-add-form]');
         var error = modal.querySelector('[data-quick-add-error]');
