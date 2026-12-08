@@ -29,12 +29,6 @@
         <p class="text-sm text-slate-500 mt-1" style="text-wrap:balance;max-width:38rem">{{ __('Pick a customer, add products, set the discount. :vat is applied automatically.', ['vat' => rtrim(rtrim(number_format($vatDefault, 2), '0'), '.').'%']) }}</p>
     </div>
 
-    @if($companies->isEmpty())
-        <div class="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-5 py-4 text-sm">
-            {{ __("You need at least one company before creating a quotation.") }}
-            <a href="{{ route('admin.companies.create') }}" class="font-semibold underline">{{ __("Add a company") }}</a>.
-        </div>
-    @else
     <form method="POST" action="{{ $editing ? route('admin.quotations.update', $quotation) : route('admin.quotations.store') }}" id="quotation-form">
         @csrf
         @if($editing) @method('PUT') @endif
@@ -43,14 +37,23 @@
         <div class="rounded-2xl p-4 mb-4" style="background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(74,50,32,.08);backdrop-filter:blur(12px)">
             <div class="quote-band grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div class="col-span-2">
-                    <label class="{{ $labelClass }}">{{ __("Customer (Company)") }} <span class="text-red-500">*</span></label>
-                    <select name="company_id" required class="{{ $inputClass }}">
-                        <option value="">{{ __("Select a company...") }}</option>
-                        @foreach($companies as $company)
-                            <option value="{{ $company->id }}" @selected((string) old('company_id', $editing ? $quotation->company_id : '') === (string) $company->id)>{{ $company->name }}</option>
-                        @endforeach
-                    </select>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <label class="block text-[11px] font-semibold text-slate-500">{{ __("Customer (Company)") }} <span class="text-red-500">*</span></label>
+                        <x-quick-add-company :button-class="'inline-flex items-center gap-1 text-[11px] font-semibold text-[#6d4c2f] hover:underline'" />
+                    </div>
+                    <div class="relative" id="company-combo">
+                        <input type="text" id="company-input" name="company_name" autocomplete="off" maxlength="255"
+                            placeholder="{{ __('Type a name or pick a saved customer...') }}"
+                            value="{{ old('company_name', $editing ? ($quotation->company?->name ?? '') : '') }}"
+                            class="{{ $inputClass }}" style="padding-inline-start:2.25rem">
+                        <input type="hidden" name="company_id" id="company-id"
+                            value="{{ old('company_id', $editing ? $quotation->company_id : '') }}">
+                        <span class="material-symbols-outlined absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none">search</span>
+                        <div id="company-results" class="hidden absolute z-50 mt-1 w-full max-h-64 overflow-auto rounded-xl bg-white shadow-xl border border-slate-100"></div>
+                    </div>
+                    <p id="company-hint" class="text-[11px] text-slate-400 mt-1">{{ __('Pick a saved customer, or type a new company name and it will be added as a customer.') }}</p>
                     @error('company_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                    @error('company_name') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label class="{{ $labelClass }}">{{ __("Project / Site") }}</label>
@@ -207,8 +210,6 @@
             </div>
         </div>
     </form>
-
-    @endif
 </div>
 
 @section('scripts')
@@ -511,6 +512,164 @@ if (vatToggle) {
 if (itemsBody) {
     INITIAL_ITEMS.forEach(item => addRow(item));
     syncEmptyState();
+}
+
+/* Customer field: search the saved customers as he types, or keep the new name he typed. */
+const COMPANIES = @json($companies);
+const companyInput = document.getElementById('company-input');
+const companyIdField = document.getElementById('company-id');
+const companyResults = document.getElementById('company-results');
+const companyHint = document.getElementById('company-hint');
+const COMPANY_HINTS = {
+    idle: @json(__('Pick a saved customer, or type a new company name and it will be added as a customer.')),
+    saved: @json(__('Saved customer')),
+    fresh: @json(__('New customer, it will be saved with this quotation.')),
+    missing: @json(__('Type or pick the customer first.')),
+    addNew: @json(__('Add as a new customer')),
+    none: @json(__('No saved customer matches')),
+};
+let companyActive = -1;
+
+/* Arabic-friendly matching: hamza forms, taa marbuta, diacritics and tatweel are ignored. */
+const foldName = s => (s || '').toString().toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\s+/g, ' ')
+    .trim();
+const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+
+function setCompanyHint(kind) {
+    if (!companyHint) return;
+    const prefix = kind === 'saved' ? '\u2713 ' : (kind === 'fresh' ? '\u002B ' : '');
+    companyHint.textContent = prefix + (COMPANY_HINTS[kind] || COMPANY_HINTS.idle);
+    companyHint.className = kind === 'missing'
+        ? 'text-[11px] text-red-600 mt-1'
+        : (kind === 'saved' || kind === 'fresh' ? 'text-[11px] font-semibold text-[#8a6a3d] mt-1' : 'text-[11px] text-slate-400 mt-1');
+}
+
+function companyRows() {
+    return [...companyResults.querySelectorAll('[data-cid],[data-new]')];
+}
+
+function renderCompanyResults() {
+    if (!companyResults || !companyInput) return;
+    const typed = companyInput.value.trim();
+    const query = foldName(typed);
+    const matches = COMPANIES.filter(c => !query || foldName(c.name).includes(query));
+    const exact = typed !== '' && COMPANIES.some(c => foldName(c.name) === query);
+
+    let html = matches.slice(0, 50).map(c => `
+        <button type="button" data-cid="${c.id}" data-name="${escapeHtml(c.name)}"
+            class="flex w-full items-center gap-2 px-3 py-2 text-start hover:bg-amber-50 border-b border-slate-50 last:border-0">
+            <span class="material-symbols-outlined text-base text-[#b8893b]">storefront</span>
+            <span class="flex-1 text-sm text-slate-700">${escapeHtml(c.name)}</span>
+        </button>`).join('');
+
+    if (typed && !exact) {
+        html += `<button type="button" data-new="1"
+            class="flex w-full items-center gap-2 px-3 py-2 text-start bg-amber-50/50 hover:bg-amber-50 border-t border-slate-100">
+            <span class="material-symbols-outlined text-base text-[#6d4c2f]">add_circle</span>
+            <span class="flex-1 text-sm text-slate-700">${COMPANY_HINTS.addNew}: <b class="font-semibold">${escapeHtml(typed)}</b></span>
+        </button>`;
+    }
+    if (!html) {
+        html = `<div class="px-3 py-3 text-xs text-slate-400">${COMPANY_HINTS.none}</div>`;
+    }
+
+    companyResults.innerHTML = html;
+    companyResults.classList.remove('hidden');
+    companyActive = -1;
+}
+
+function closeCompanyResults() {
+    if (!companyResults) return;
+    companyResults.classList.add('hidden');
+    companyActive = -1;
+}
+
+if (companyInput && companyResults) {
+    companyInput.addEventListener('focus', renderCompanyResults);
+
+    companyInput.addEventListener('input', () => {
+        // Typing means "this is the name I want", not the customer picked before.
+        companyIdField.value = '';
+        setCompanyHint(companyInput.value.trim() ? 'fresh' : 'idle');
+        renderCompanyResults();
+    });
+
+    companyInput.addEventListener('keydown', (event) => {
+        if (companyResults.classList.contains('hidden')) {
+            if (event.key === 'ArrowDown') renderCompanyResults();
+            return;
+        }
+        const rows = companyRows();
+        if (!rows.length) return;
+
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            companyActive = event.key === 'ArrowDown'
+                ? (companyActive + 1) % rows.length
+                : (companyActive - 1 + rows.length) % rows.length;
+            rows.forEach((row, i) => row.classList.toggle('bg-amber-50', i === companyActive));
+            rows[companyActive].scrollIntoView({ block: 'nearest' });
+        } else if (event.key === 'Enter') {
+            if (companyActive >= 0) {
+                event.preventDefault();
+                rows[companyActive].click();
+            } else {
+                closeCompanyResults();
+            }
+        } else if (event.key === 'Escape') {
+            closeCompanyResults();
+        }
+    });
+
+    // mousedown, so the pick lands before the input loses focus.
+    companyResults.addEventListener('mousedown', (event) => {
+        const picked = event.target.closest('[data-cid],[data-new]');
+        if (!picked) return;
+        event.preventDefault();
+        if (picked.dataset.cid) {
+            companyInput.value = picked.dataset.name;
+            companyIdField.value = picked.dataset.cid;
+            setCompanyHint('saved');
+        } else {
+            companyIdField.value = '';
+            setCompanyHint('fresh');
+        }
+        closeCompanyResults();
+        companyInput.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!companyResults.contains(event.target) && event.target !== companyInput) closeCompanyResults();
+    });
+
+    document.getElementById('quotation-form')?.addEventListener('submit', (event) => {
+        if (!companyInput.value.trim()) {
+            event.preventDefault();
+            setCompanyHint('missing');
+            companyInput.focus();
+            companyInput.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+    });
+
+    setCompanyHint(companyIdField.value ? 'saved' : (companyInput.value.trim() ? 'fresh' : 'idle'));
+
+    // A customer added from the quick-add modal becomes the one on this quotation.
+    document.addEventListener('company:added', (event) => {
+        const company = event.detail || {};
+        if (!company.id || !company.name) return;
+        if (!COMPANIES.some(c => String(c.id) === String(company.id))) {
+            COMPANIES.push({ id: company.id, name: company.name });
+        }
+        companyInput.value = company.name;
+        companyIdField.value = company.id;
+        setCompanyHint('saved');
+        closeCompanyResults();
+    });
 }
 </script>
 @endsection
