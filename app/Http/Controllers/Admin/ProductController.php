@@ -27,6 +27,7 @@ class ProductController extends Controller
     {
         return view('admin.pages.products.create', [
             'categories' => $this->products->categories(),
+            'woodOptions' => $this->woodOptions(),
         ]);
     }
 
@@ -35,6 +36,12 @@ class ProductController extends Controller
         $product = $this->products->create($request->validated());
 
         return redirect()->route('admin.products.show', $product)->with('success', 'Product created successfully.');
+    }
+
+    /** The wood types already used, offered as suggestions when typing a new one. */
+    private function woodOptions()
+    {
+        return Product::query()->whereNotNull('wood_type')->distinct()->orderBy('wood_type')->pluck('wood_type');
     }
 
     public function show(Product $product): View
@@ -51,6 +58,7 @@ class ProductController extends Controller
         return view('admin.pages.products.edit', [
             'product' => $product,
             'categories' => $this->products->categories(),
+            'woodOptions' => $this->woodOptions(),
         ]);
     }
 
