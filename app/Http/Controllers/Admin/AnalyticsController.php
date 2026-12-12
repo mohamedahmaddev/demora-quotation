@@ -18,7 +18,7 @@ class AnalyticsController extends Controller
     {
         $from = $request->filled('from')
             ? Carbon::parse($request->input('from'))->startOfDay()
-            : now()->startOfMonth();
+            : now()->subMonths(5)->startOfMonth();
         $to = $request->filled('to')
             ? Carbon::parse($request->input('to'))->endOfDay()
             : now()->endOfDay();
@@ -35,6 +35,8 @@ class AnalyticsController extends Controller
             'category' => $request->integer('category') ?: null,
             'wood' => $request->input('wood') ?: null,
             'company' => $request->integer('company') ?: null,
+            'brand' => $request->input('brand') ?: null,
+            'product' => $request->integer('product') ?: null,
         ];
 
         $lines = function (Carbon $start, Carbon $end) use ($filters) {
@@ -47,7 +49,9 @@ class AnalyticsController extends Controller
                 ->whereDate('q.issue_date', '<=', $end->toDateString())
                 ->when($filters['category'], fn ($q, $v) => $q->where('p.category_id', $v))
                 ->when($filters['wood'], fn ($q, $v) => $q->where('p.wood_type', $v))
-                ->when($filters['company'], fn ($q, $v) => $q->where('q.company_id', $v));
+                ->when($filters['company'], fn ($q, $v) => $q->where('q.company_id', $v))
+                ->when($filters['brand'], fn ($q, $v) => $q->where('p.brand', $v))
+                ->when($filters['product'], fn ($q, $v) => $q->where('qi.product_id', $v));
         };
 
         $summary = function (Carbon $start, Carbon $end) use ($lines): array {
@@ -144,6 +148,43 @@ class AnalyticsController extends Controller
             ];
         });
 
+        $topBrands = $lines($from, $to)
+            ->selectRaw("coalesce(p.brand, 'غير محدد') as name, coalesce(sum(qi.quantity), 0) as qty, coalesce(sum(qi.line_total), 0) as revenue, count(distinct q.id) as quotes")
+            ->groupByRaw("coalesce(p.brand, 'غير محدد')")
+            ->orderByDesc('revenue')
+            ->get();
+
+        // Which section each wood type ends up in most: the reverse of the wood ranking.
+        $woodSections = $lines($from, $to)
+            ->selectRaw("coalesce(p.wood_type, 'غير محدد') as wood, coalesce(c.name, 'غير مصنف') as section, coalesce(sum(qi.quantity), 0) as qty")
+            ->groupByRaw("coalesce(p.wood_type, 'غير محدد'), coalesce(c.name, 'غير مصنف')")
+            ->orderByDesc('qty')
+            ->get()
+            ->groupBy('wood')
+            ->map(fn ($rows) => $rows->first());
+
+        $topQuotations = DB::table('quotations as q')
+            ->join('companies as co', 'co.id', '=', 'q.company_id')
+            ->where('q.status', 'accepted')
+            ->whereDate('q.issue_date', '>=', $from->toDateString())
+            ->whereDate('q.issue_date', '<=', $to->toDateString())
+            ->when($filters['company'], fn ($q, $v) => $q->where('q.company_id', $v))
+            ->when($filters['category'] || $filters['wood'] || $filters['brand'] || $filters['product'], function ($q) use ($filters) {
+                $q->whereIn('q.id', function ($sub) use ($filters) {
+                    $sub->select('qi.quotation_id')
+                        ->from('quotation_items as qi')
+                        ->leftJoin('products as p', 'p.id', '=', 'qi.product_id')
+                        ->when($filters['category'], fn ($x, $v) => $x->where('p.category_id', $v))
+                        ->when($filters['wood'], fn ($x, $v) => $x->where('p.wood_type', $v))
+                        ->when($filters['brand'], fn ($x, $v) => $x->where('p.brand', $v))
+                        ->when($filters['product'], fn ($x, $v) => $x->where('qi.product_id', $v));
+                });
+            })
+            ->selectRaw('q.id, q.quotation_number, q.issue_date, q.total, co.name as company')
+            ->orderByDesc('q.total')
+            ->limit(10)
+            ->get();
+
         return view('admin.pages.analytics.index', [
             'from' => $from,
             'to' => $to,
@@ -169,6 +210,11 @@ class AnalyticsController extends Controller
             'categories' => Category::query()->orderBy('name')->get(['id', 'name']),
             'companies' => Company::query()->orderBy('name')->get(['id', 'name']),
             'woodOptions' => Product::query()->whereNotNull('wood_type')->distinct()->orderBy('wood_type')->pluck('wood_type'),
+            'topBrands' => $topBrands,
+            'woodSections' => $woodSections,
+            'topQuotations' => $topQuotations,
+            'brandOptions' => Product::query()->whereNotNull('brand')->distinct()->orderBy('brand')->pluck('brand'),
+            'productOptions' => Product::query()->orderBy('name')->get(['id', 'name']),
             'filters' => $filters,
             'demoCounts' => \App\Support\DemoData::counts(),
         ]);
