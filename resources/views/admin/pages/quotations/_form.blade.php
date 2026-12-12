@@ -21,12 +21,14 @@
 <style>
     /* ── Quotation screen: lines on one side, catalogue cards on the other ── */
     .pos-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-    @media (min-width: 1024px) {
-        .pos-grid { grid-template-columns: minmax(0, 1fr) 400px; }
+    /* Two columns only once there is room for the lines and the cards side by side;
+       a laptop at 1280 still leaves ~200px for the product name. */
+    @media (min-width: 1280px) {
+        .pos-grid { grid-template-columns: minmax(0, 1fr) 360px; }
         .pos-panel { grid-column: 2; grid-row: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
         .pos-main { grid-column: 1; grid-row: 1; }
     }
-    @media (min-width: 1536px) { .pos-grid { grid-template-columns: minmax(0, 1fr) 470px; } }
+    @media (min-width: 1600px) { .pos-grid { grid-template-columns: minmax(0, 1fr) 420px; } }
 
     .pos-shell { border-radius: 18px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 12px 34px rgba(74,50,32,.09); backdrop-filter: blur(12px); }
 
@@ -69,7 +71,7 @@
 
     /* The lines: a grid, so the same markup works as a wide table on a
        desktop and as a stacked card on a phone. */
-    .pos-head, .pos-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 128px 116px 106px 40px; gap: 6px; align-items: start; }
+    .pos-head, .pos-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 112px 104px 96px 34px; gap: 5px; align-items: start; }
     .pos-head { padding: 8px 6px; border-bottom: 1px solid rgba(184,137,59,.22); }
     .pos-head span { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #85735f; }
     .pos-row { position: relative; padding: 8px 6px; border-bottom: 1px solid rgba(184,137,59,.12); }
