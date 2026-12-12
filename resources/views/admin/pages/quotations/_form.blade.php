@@ -463,13 +463,13 @@ function revealSpec(tr) {
 
 function autoGrow(el, cap) {
     if (!el) return;
-    const limit = cap || 46;           // two lines by default, more while it has focus
+    const limit = cap || 28;           // two lines by default, more while it has focus
     el.style.height = 'auto';
     const full = el.scrollHeight;
     el.style.height = Math.min(full, limit) + 'px';
     el.style.overflowY = full > limit ? 'auto' : 'hidden';
 }
-const descCap = el => (document.activeElement === el ? 150 : 46);
+const descCap = el => (document.activeElement === el ? 150 : 28);
 
 function wireRow(tr) {
     const qty = tr.querySelector('.item-qty');
@@ -493,7 +493,7 @@ function wireRow(tr) {
     [desc, spec].forEach(el => {
         if (!el) return;
         el.addEventListener('focus', () => autoGrow(el, 150));
-        el.addEventListener('blur', () => autoGrow(el, 46));
+        el.addEventListener('blur', () => autoGrow(el, 28));
     });
     tr.querySelector('.spec-toggle')?.addEventListener('click', () => revealSpec(tr));
     tr.querySelector('.remove-row')?.addEventListener('click', () => {
