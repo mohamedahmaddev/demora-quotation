@@ -8,6 +8,12 @@
             onclick="document.body.classList.add('nav-open');document.getElementById('nav-backdrop').classList.remove('hidden')">
             <span class="material-symbols-outlined">menu</span>
         </button>
+        <button id="nav-collapse" type="button" aria-controls="sidebar" aria-expanded="true"
+            aria-label="{{ __('Show or hide the sidebar') }}" title="{{ __('Show or hide the sidebar') }}"
+            class="hidden md:inline-flex items-center justify-center p-2 -ms-1 rounded-lg text-primary hover:bg-white/60 shrink-0">
+            <span class="material-symbols-outlined nav-icon-open">menu_open</span>
+            <span class="material-symbols-outlined nav-icon-collapsed">menu</span>
+        </button>
         <div class="hidden md:block font-semibold text-primary truncate min-w-0 text-sm md:text-base">@yield('title')</div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
