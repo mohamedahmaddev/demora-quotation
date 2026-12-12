@@ -170,6 +170,7 @@ class AnalyticsController extends Controller
             'companies' => Company::query()->orderBy('name')->get(['id', 'name']),
             'woodOptions' => Product::query()->whereNotNull('wood_type')->distinct()->orderBy('wood_type')->pluck('wood_type'),
             'filters' => $filters,
+            'demoCounts' => \App\Support\DemoData::counts(),
         ]);
     }
 }
