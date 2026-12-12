@@ -8,6 +8,12 @@
         <div>
             <div class="flex items-center gap-3">
                 <h1 class="font-headline-md text-headline-md text-primary">{{ $quotation->quotation_number }}</h1>
+    @if ($quotation->is_demo)
+        <div class="mb-3 rounded-xl px-4 py-2 text-sm font-bold" style="background:#fde68a;color:#7c2d12;border:1px solid #d97706">
+            {{ __('Demo data: this quotation is a sample, not a real offer.') }}
+        </div>
+    @endif
+
                 @php
                     $badge = match($quotation->status) {
                         'accepted' => 'bg-emerald-50 text-emerald-700',
