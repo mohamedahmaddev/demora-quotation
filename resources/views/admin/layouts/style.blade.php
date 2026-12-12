@@ -69,6 +69,18 @@
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: #d3c4ac; border-radius: 4px; }
 
+    /* Folded sidebar: the screen takes the whole width, and the button in the
+       header flips between the two states. Desktop only; the phone already has
+       an off-canvas drawer. */
+    .nav-icon-collapsed { display: none; }
+    body.nav-collapsed .nav-icon-open { display: none; }
+    body.nav-collapsed .nav-icon-collapsed { display: inline-block; }
+    @media (min-width: 768px) {
+        body.nav-collapsed #sidebar { transform: translateX(-110%); }
+        html[dir="rtl"] body.nav-collapsed #sidebar { transform: translateX(110%); }
+        body.nav-collapsed main { margin-left: 0 !important; margin-right: 0 !important; }
+    }
+
     /* Arabic (RTL): mirror the shell so the sidebar sits on the right. */
     html[dir="rtl"] #sidebar { left: auto; right: 0; border-radius: 24px 0 0 24px; }
     html[dir="rtl"] main { margin-left: 0; margin-right: 16rem; }
