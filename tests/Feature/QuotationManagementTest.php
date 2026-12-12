@@ -156,4 +156,37 @@ class QuotationManagementTest extends TestCase
             'items' => [],
         ])->assertSessionHasErrors('items');
     }
+
+    public function test_line_description_is_saved_and_printed_with_the_line(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->post(route('admin.quotations.store'), [
+            'company_id' => $this->company()->id,
+            'issue_date' => '2026-12-12',
+            'validity_days' => 30,
+            'discount' => 0,
+            'vat_rate' => 14,
+            'status' => 'draft',
+            'items' => [
+                [
+                    'product_name' => 'مكتب مدير تنفيذي',
+                    'description' => "خشب MDF عالي الجودة\nحواف PVC",
+                    'specification' => 'الخامة: MDF',
+                    'quantity' => 2,
+                    'unit_price' => 12000,
+                ],
+            ],
+        ])->assertRedirect();
+
+        $quotation = Quotation::firstOrFail();
+        $item = $quotation->items->first();
+
+        $this->assertSame("خشب MDF عالي الجودة\nحواف PVC", $item->description);
+        $this->assertSame('الخامة: MDF', $item->specification);
+
+        $this->get('/quotations/'.$quotation->id.'/print')
+            ->assertOk()
+            ->assertSee('خشب MDF عالي الجودة', false);
+    }
 }
