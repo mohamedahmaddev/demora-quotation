@@ -101,6 +101,9 @@
                     </td>
                     <td class="px-5 py-3.5">
                         <div class="font-semibold text-slate-800">{{ $item->product_name }}</div>
+                        @if($item->description)
+                            <div class="text-xs text-slate-600 mt-0.5">{!! nl2br(e($item->description)) !!}</div>
+                        @endif
                         @if($item->specification)
                             <div class="text-xs text-slate-500 mt-0.5">{!! nl2br(e($item->specification)) !!}</div>
                         @endif
