@@ -94,6 +94,17 @@ class QuotationExportService
             $section->getStyle()->setBidi(true);
         }
 
+        if ($quotation->is_demo) {
+            $banner = $section->addTable(['borderSize' => 0, 'cellMargin' => 60]);
+            $banner->addRow();
+            $cell = $banner->addCell(9000, ['bgColor' => 'FDE68A']);
+            $cell->addText(
+                'بيانات تجريبية — عرض سعر للعرض فقط، وليس عرضًا حقيقيًا · Demo data: sample quotation, not a real offer',
+                ['bold' => true, 'size' => 11, 'color' => '7C2D12'],
+                ['alignment' => 'center']
+            );
+        }
+
         $this->wordHeader($section, $data);
         $this->wordMeta($section, $data);
         $this->wordItems($section, $data);
@@ -150,6 +161,22 @@ class QuotationExportService
             $advantages = $deck->createSlide();
             $this->slideChrome($advantages, $data, $totalSlides, $totalSlides);
             $this->slideAdvantages($advantages, $data);
+        }
+
+        if ($quotation->is_demo) {
+            foreach ($deck->getAllSlides() as $slide) {
+                $strip = $slide->createRichTextShape()->setWidth(960)->setHeight(26)->setOffsetX(0)->setOffsetY(60);
+                $strip->getFill()->setFillType(Fill::FILL_SOLID)->setStartColor($this->color('FDE68A'));
+                $this->line(
+                    $strip,
+                    'بيانات تجريبية — عرض سعر تجريبي · Demo data: sample quotation',
+                    11,
+                    true,
+                    '7C2D12',
+                    SlideAlignment::HORIZONTAL_CENTER,
+                    SlideAlignment::VERTICAL_CENTER
+                );
+            }
         }
 
         $writer = PresentationIO::createWriter($deck, 'PowerPoint2007');
