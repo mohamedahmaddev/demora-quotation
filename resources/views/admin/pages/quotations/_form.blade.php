@@ -79,7 +79,7 @@
     .pos-head, .pos-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 112px 104px 96px 34px; gap: 5px; align-items: start; }
     .pos-head { padding: 8px 6px; border-bottom: 1px solid rgba(184,137,59,.22); }
     .pos-head span { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #85735f; }
-    .pos-row { position: relative; padding: 8px 6px; border-bottom: 1px solid rgba(184,137,59,.12); }
+    .pos-row { position: relative; padding: 6px 6px; border-bottom: 1px solid rgba(184,137,59,.12); }
     .pos-row:hover { background: rgba(184,137,59,.045); }
     .pos-row.is-flash { animation: posFlash .9s ease; }
     @keyframes posFlash { 0% { background: rgba(184,137,59,.38); } 100% { background: transparent; } }
@@ -105,6 +105,34 @@
     .pos-spec-toggle { display: inline-flex; align-items: center; gap: 3px; margin-top: 3px; font-size: 10.5px; font-weight: 600; color: #a8977f; background: none; border: 0; cursor: pointer; }
     .pos-spec-toggle:hover { color: #6d4c2f; }
     .pos-spec-toggle .material-symbols-outlined { font-size: 14px; }
+
+    /* The picked lines scroll inside their card once there are more than a few. */
+    .pos-lines-body { max-height: min(62vh, 620px); overflow-y: auto; }
+    .pos-row .item-name { padding-top: 4px; padding-bottom: 4px; }
+    .pos-lines-body .pos-head { position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); }
+
+    /* Totals and the two buttons ride at the bottom of the screen, the way the
+       till page pins its action bar, so they never scroll out of reach. */
+    .pos-actionbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 45;
+        background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(184,137,59,.28); box-shadow: 0 -10px 30px rgba(74,50,32,.12);
+        padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); }
+    .pos-actionbar-inner { max-width: 1500px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
+    .pos-actionbar-totals { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+    .pos-actionbar .pos-total-row { width: auto; display: inline-flex; align-items: baseline; gap: 5px; font-size: 12px; color: #85735f; }
+    .pos-actionbar .pos-total-row > span:last-child { font-weight: 700; color: #2a1d12; }
+    .pos-actionbar-grand { display: inline-flex; align-items: baseline; gap: 6px; padding-inline-start: 12px; border-inline-start: 1px solid rgba(184,137,59,.3); font-size: 12px; color: #85735f; }
+    .pos-actionbar-grand #t-total { font-size: 17px; font-weight: 800; color: #6d4c2f; }
+    .pos-actionbar-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }
+    /* Room so the pinned bar never covers the last line. */
+    .pos-form { padding-bottom: 96px; }
+    @media (max-width: 767px) {
+        .pos-actionbar-totals { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; }
+        .pos-actionbar-totals > .pos-total-row { display: none; }
+        .pos-actionbar-grand { border: 0; padding: 0; font-size: 12px; }
+        .pos-actionbar-buttons { width: 100%; }
+        .pos-form { padding-bottom: 168px; }
+    }
 
     /* Phones: one line per card, the product name never scrolls out of view */
     @media (max-width: 767px) {
@@ -144,7 +172,7 @@
         </a>
     </div>
 
-    <form method="POST" action="{{ $editing ? route('admin.quotations.update', $quotation) : route('admin.quotations.store') }}" id="quotation-form">
+    <form method="POST" action="{{ $editing ? route('admin.quotations.update', $quotation) : route('admin.quotations.store') }}" id="quotation-form" class="pos-form">
         @csrf
         @if($editing) @method('PUT') @endif
 
@@ -271,6 +299,7 @@
                         </button>
                     </div>
                     @error('items') <p class="text-xs text-red-600 mb-2">{{ $message }}</p> @enderror
+                    <div class="pos-lines-body">
                     <div class="pos-table">
                         <div class="pos-head">
                             <span>#</span>
@@ -283,32 +312,36 @@
                         <div id="items-body"></div>
                     </div>
                     <p id="items-empty" class="text-xs text-slate-400 text-center py-6">{{ __("No lines yet. Pick a product from the catalogue, or tap Add Item for a custom line.") }}</p>
+                    </div>
                 </div>
 
-                {{-- Totals --}}
-                <div class="pos-shell p-3 mt-3">
-                    <div class="flex flex-col items-end gap-1.5 text-sm">
-                        <div class="pos-total-row"><span class="text-slate-500">{{ __("Items") }}</span><span id="t-items" class="font-semibold">0</span></div>
-                        <div class="pos-total-row"><span class="text-slate-500">{{ __("Subtotal") }}</span><span id="t-subtotal" class="font-semibold">0.00</span></div>
-                        <div class="pos-total-row"><span class="text-slate-500">{{ __("Discount") }}</span><span id="t-discount" class="font-semibold">0.00</span></div>
-                        <div id="vat-row" class="pos-total-row"><span class="text-slate-500">{{ __("VAT") }} (<span id="t-vat-rate">14</span>%)</span><span id="t-vat" class="font-semibold">0.00</span></div>
-                        <label class="flex items-center gap-2 w-full sm:w-80 justify-end text-[11px] text-slate-500 cursor-pointer select-none">
-                            <input type="checkbox" id="vat-toggle" class="rounded border-slate-300 text-[#6d4c2f] focus:ring-amber-100" @checked((float) old('vat_rate', $editing ? (float) $quotation->vat_rate : $vatDefault) > 0)>
-                            {{ __("Apply VAT") }}
-                        </label>
-                        <div class="flex justify-between w-full sm:w-80 border-t border-slate-200 pt-2 mt-1"><span class="font-bold text-slate-800">{{ __("Grand Total") }} <bdi>({{ $currency }})</bdi></span><span id="t-total" class="font-bold text-primary text-base">0.00</span></div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-end gap-2 mt-3">
-                        <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary px-3 py-2 order-3 basis-full text-center md:order-none md:basis-auto">{{ __("Cancel") }}</a>
-                        <button type="submit" class="flex-1 md:flex-none whitespace-nowrap bg-[#6d4c2f] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#5a3d24] transition-colors shadow-sm">
-                            {{ $editing ? __("Save Changes") : __("Create Quotation") }}
-                        </button>
-                        @unless($editing)
-                        <button type="submit" name="then" value="whatsapp" class="flex-1 md:flex-none whitespace-nowrap bg-[#25D366] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#1ebe5a] transition-colors shadow-sm">
-                            {{ __("Create and send on WhatsApp") }}
-                        </button>
-                        @endunless
-                    </div>
+            </div>
+        </div>
+
+        {{-- Totals and the two buttons, pinned to the bottom of the screen the way the till page does it --}}
+        <div class="pos-actionbar">
+            <div class="pos-actionbar-inner">
+                <div class="pos-actionbar-totals">
+                    <div class="pos-total-row"><span>{{ __("Items") }}</span><span id="t-items">0</span></div>
+                    <div class="pos-total-row"><span>{{ __("Subtotal") }}</span><span id="t-subtotal">0.00</span></div>
+                    <div class="pos-total-row"><span>{{ __("Discount") }}</span><span id="t-discount">0.00</span></div>
+                    <div id="vat-row" class="pos-total-row"><span>{{ __("VAT") }} (<span id="t-vat-rate">14</span>%)</span><span id="t-vat">0.00</span></div>
+                    <label class="flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer select-none">
+                        <input type="checkbox" id="vat-toggle" class="rounded border-slate-300 text-[#6d4c2f] focus:ring-amber-100" @checked((float) old('vat_rate', $editing ? (float) $quotation->vat_rate : $vatDefault) > 0)>
+                        {{ __("Apply VAT") }}
+                    </label>
+                    <div class="pos-actionbar-grand"><span>{{ __("Grand Total") }} <bdi>({{ $currency }})</bdi></span><span id="t-total">0.00</span></div>
+                </div>
+                <div class="pos-actionbar-buttons">
+                    <a href="{{ $editing ? route('admin.quotations.show', $quotation) : route('admin.quotations.index') }}" class="text-sm text-slate-500 hover:text-primary px-3 py-2">{{ __("Cancel") }}</a>
+                    <button type="submit" class="whitespace-nowrap bg-[#6d4c2f] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#5a3d24] transition-colors shadow-sm">
+                        {{ $editing ? __("Save Changes") : __("Create Quotation") }}
+                    </button>
+                    @unless($editing)
+                    <button type="submit" name="then" value="whatsapp" class="whitespace-nowrap bg-[#25D366] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#1ebe5a] transition-colors shadow-sm">
+                        {{ __("Create and send on WhatsApp") }}
+                    </button>
+                    @endunless
                 </div>
             </div>
         </div>
@@ -428,11 +461,15 @@ function revealSpec(tr) {
     tr.querySelector('.spec-toggle')?.classList.add('hidden');
 }
 
-function autoGrow(el) {
+function autoGrow(el, cap) {
     if (!el) return;
+    const limit = cap || 46;           // two lines by default, more while it has focus
     el.style.height = 'auto';
-    el.style.height = el.scrollHeight + 'px';
+    const full = el.scrollHeight;
+    el.style.height = Math.min(full, limit) + 'px';
+    el.style.overflowY = full > limit ? 'auto' : 'hidden';
 }
+const descCap = el => (document.activeElement === el ? 150 : 46);
 
 function wireRow(tr) {
     const qty = tr.querySelector('.item-qty');
@@ -451,8 +488,13 @@ function wireRow(tr) {
     });
     qty?.addEventListener('input', recalc);
     price?.addEventListener('input', recalc);
-    desc?.addEventListener('input', () => autoGrow(desc));
-    spec?.addEventListener('input', () => autoGrow(spec));
+    desc?.addEventListener('input', () => autoGrow(desc, descCap(desc)));
+    spec?.addEventListener('input', () => autoGrow(spec, descCap(spec)));
+    [desc, spec].forEach(el => {
+        if (!el) return;
+        el.addEventListener('focus', () => autoGrow(el, 150));
+        el.addEventListener('blur', () => autoGrow(el, 46));
+    });
     tr.querySelector('.spec-toggle')?.addEventListener('click', () => revealSpec(tr));
     tr.querySelector('.remove-row')?.addEventListener('click', () => {
         tr.remove();
