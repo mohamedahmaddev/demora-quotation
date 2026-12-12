@@ -520,5 +520,19 @@
     "Line description, printed on the quotation (optional)": "وصف البند اللي يظهر في عرض السعر (اختياري)",
     "Specification": "المواصفات",
     "Piece": "قطعة",
-    "Delete line": "حذف البند"
+    "Delete line": "حذف البند",
+    "Demo data": "بيانات تجريبية",
+    "Load demo data": "تحميل بيانات تجريبية",
+    "Clear demo data": "مسح البيانات التجريبية",
+    "Demo data is already loaded.": "البيانات التجريبية محمّلة بالفعل.",
+    "There is no demo data to remove.": "لا توجد بيانات تجريبية لمسحها.",
+    "Demo data loaded: :q quotations, :p products, :c companies.": "تم تحميل البيانات التجريبية: :q عرض سعر، :p منتج، :c شركة.",
+    "Demo data removed: :q quotations, :p products, :c companies.": "تم مسح البيانات التجريبية: :q عرض سعر، :p منتج، :c شركة.",
+    ":q quotations, :p products, :c companies are marked as demo.": ":q عرض سعر و:p منتج و:c شركة معلّمة كبيانات تجريبية.",
+    "Brand": "الماركة",
+    "Best-selling brands": "أكثر الماركات مبيعًا",
+    "Which section each wood type goes into most": "كل نوع خشب بيدخل أكتر في أي قسم",
+    "Top section": "أكثر قسم",
+    "Top accepted quotations": "أعلى عروض الأسعار المقبولة",
+    "Quotation": "عرض سعر"
 }
