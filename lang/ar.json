@@ -535,5 +535,9 @@
     "Top section": "أكثر قسم",
     "Top accepted quotations": "أعلى عروض الأسعار المقبولة",
     "Quotation": "عرض سعر",
-    "Oak, beech, MDF...": "زان، بلوط، MDF..."
+    "Oak, beech, MDF...": "زان، بلوط، MDF...",
+    "Demo": "تجريبي",
+    "Demo data: this quotation is a sample, not a real offer.": "بيانات تجريبية: عرض السعر ده نموذج للعرض فقط ومش عرض حقيقي.",
+    "Demo data: the figures below include sample records, not real sales.": "بيانات تجريبية: الأرقام اللي تحت فيها سجلات نموذجية ومش مبيعات حقيقية.",
+    ":q of the :total quotations in this period are marked as demo, out of :p products and :c companies loaded.": ":q عرض سعر من إجمالي :total في الفترة معلّم كتجريبي، من :p منتج و:c شركة محمّلين."
 }
