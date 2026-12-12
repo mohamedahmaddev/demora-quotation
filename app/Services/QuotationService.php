@@ -136,6 +136,7 @@ class QuotationService
             $quotation->items()->create([
                 'product_id' => $product?->id,
                 'product_name' => $item['product_name'],
+                'description' => $item['description'] ?? null,
                 'specification' => $item['specification'] ?? null,
                 'image_path' => $imagePath,
                 'quantity' => (int) $item['quantity'],
