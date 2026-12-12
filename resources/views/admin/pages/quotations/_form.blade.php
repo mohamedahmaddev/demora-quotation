@@ -23,12 +23,14 @@
     .pos-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
     /* Two columns only once there is room for the lines and the cards side by side;
        a laptop at 1280 still leaves ~200px for the product name. */
+    /* The catalogue takes the side the lines used to hold, and the lines move to
+       the other side; on a phone the catalogue still comes first. */
     @media (min-width: 1280px) {
-        .pos-grid { grid-template-columns: minmax(0, 1fr) 360px; }
-        .pos-panel { grid-column: 2; grid-row: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
-        .pos-main { grid-column: 1; grid-row: 1; }
+        .pos-grid { grid-template-columns: 360px minmax(0, 1fr); }
+        .pos-panel { grid-column: 1; grid-row: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+        .pos-main { grid-column: 2; grid-row: 1; }
     }
-    @media (min-width: 1600px) { .pos-grid { grid-template-columns: minmax(0, 1fr) 420px; } }
+    @media (min-width: 1600px) { .pos-grid { grid-template-columns: 420px minmax(0, 1fr); } }
 
     .pos-shell { border-radius: 18px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 12px 34px rgba(74,50,32,.09); backdrop-filter: blur(12px); }
 
