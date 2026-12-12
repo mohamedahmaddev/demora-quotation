@@ -124,6 +124,9 @@ class QuotationController extends Controller
         ]);
         $mpdf->showImageErrors = false;
         $mpdf->SetDirectionality('rtl');
+        if ($quotation->is_demo) {
+            $mpdf->SetHTMLFooter('<div style="text-align:center;font-size:9px;color:#b45309;">بيانات تجريبية — عرض سعر تجريبي</div>');
+        }
         $mpdf->WriteHTML($html);
 
         return response($mpdf->Output('', 'S'), 200, [
