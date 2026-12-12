@@ -505,5 +505,20 @@
     "Save customer": "حفظ العميل",
     "Could not save the customer.": "مقدرناش نحفظ العميل. جرّب تاني.",
     "Close": "إغلاق",
-    "Type the customer name first.": "اكتب اسم العميل الأول."
+    "Type the customer name first.": "اكتب اسم العميل الأول.",
+    "Pick the products from the catalogue on the side, they drop into the lines here. :vat is applied automatically.": "اختار المنتجات من الكتالوج اللي في الجنب، وتنزل بنود هنا على طول. الضريبة :vat بتتحسب تلقائي.",
+    "All quotations": "كل عروض الأسعار",
+    "Search by name, code or brand...": "ابحث بالاسم أو الكود أو الماركة...",
+    "Quantity": "الكمية",
+    "All categories": "كل الأقسام",
+    "All brands": "كل الماركات",
+    "Brands": "الماركات",
+    "Most quoted": "الأكثر طلباً",
+    "No brands yet. Add a brand to a product and it shows up here.": "لسه مفيش ماركات. ضيف الماركة على المنتج وبتظهر هنا.",
+    "No quotations yet. The products you quote most will show up here.": "لسه مفيش عروض أسعار. المنتجات اللي بتتكرر في عروضك هتظهر هنا.",
+    "Nothing matches your search.": "مفيش حاجة مطابقة لبحثك.",
+    "Line description, printed on the quotation (optional)": "وصف البند اللي يظهر في عرض السعر (اختياري)",
+    "Specification": "المواصفات",
+    "Piece": "قطعة",
+    "Delete line": "حذف البند"
 }
