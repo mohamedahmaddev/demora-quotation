@@ -31,6 +31,7 @@ class StoreQuotationRequest extends FormRequest
             'items' => ['required', 'array', 'min:1'],
             'items.*.product_id' => ['nullable', 'exists:products,id'],
             'items.*.product_name' => ['required', 'string', 'max:255'],
+            'items.*.description' => ['nullable', 'string', 'max:2000'],
             'items.*.specification' => ['nullable', 'string', 'max:1000'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
             'items.*.unit_price' => ['required', 'numeric', 'min:0'],
