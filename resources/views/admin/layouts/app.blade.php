@@ -42,6 +42,11 @@
 </head>
 
 <body class="text-on-background min-h-screen antialiased selection:bg-amber-100">
+    {{-- The sidebar can be folded away to give the screen its full width; the
+         choice is remembered so it does not spring back on the next page. --}}
+    <script>
+        try { if (localStorage.getItem('demora-nav') === 'collapsed') document.body.classList.add('nav-collapsed'); } catch (e) {}
+    </script>
     @include('admin.layouts.aside')
     <div id="nav-backdrop" class="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm hidden md:hidden" onclick="document.body.classList.remove('nav-open');this.classList.add('hidden')"></div>
 
@@ -52,6 +57,14 @@
         @yield('content')
         @yield('scripts')
     </main>
+
+    <script>
+        document.getElementById('nav-collapse')?.addEventListener('click', function () {
+            const collapsed = document.body.classList.toggle('nav-collapsed');
+            try { localStorage.setItem('demora-nav', collapsed ? 'collapsed' : 'open'); } catch (e) {}
+            this.setAttribute('aria-expanded', String(!collapsed));
+        });
+    </script>
 </body>
 
 </html>
