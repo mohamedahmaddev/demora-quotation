@@ -91,6 +91,9 @@
                 <tr class="hover:bg-slate-50/60">
                     <td data-label="{{ __('Number') }}" class="px-5 py-3.5 font-semibold text-primary">
                         <a href="{{ route('admin.quotations.show', $quotation) }}" class="hover:underline">{{ $quotation->quotation_number }}</a>
+                        @if ($quotation->is_demo)
+                            <span class="ms-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="background:#fde68a;color:#7c2d12">{{ __('Demo') }}</span>
+                        @endif
                     </td>
                     <td data-label="{{ __('Company') }}" class="px-5 py-3.5">{{ $quotation->company->name }}</td>
                     <td data-label="{{ __('Issue Date') }}" class="px-5 py-3.5 text-slate-600">{{ $quotation->issue_date->translatedFormat('j F Y') }}</td>
