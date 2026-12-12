@@ -146,6 +146,13 @@
                                         class="w-full p-3 border border-outline-variant rounded text-body-md font-body-md input-focus-glow"
                                             type="text" value="{{ old('material') }}" />
                                 </div>
+                            <div><label class="font-label-md text-label-md text-on-surface-variant block mb-stack-sm">{{ __('Wood type') }}</label>
+                                <input name="wood_type" list="wood-type-options" maxlength="255" value="{{ old('wood_type') }}"
+                                    class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-2 font-body-md" placeholder="{{ __('Oak, beech, MDF...') }}">
+                                <datalist id="wood-type-options">
+                                    @foreach (($woodOptions ?? []) as $wood)<option value="{{ $wood }}"></option>@endforeach
+                                </datalist>
+                            </div>
                                 <div>
                                     <label
                                         class="block font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">{{ __('Color / Finish') }}</label>
