@@ -11,6 +11,7 @@ class QuotationItem extends Model
         'quotation_id',
         'product_id',
         'product_name',
+        'description',
         'specification',
         'image_path',
         'quantity',
