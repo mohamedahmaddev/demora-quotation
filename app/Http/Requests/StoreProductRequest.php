@@ -21,6 +21,8 @@ class StoreProductRequest extends FormRequest
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'supplier' => ['nullable', 'string', 'max:255'],
             'brand' => ['nullable', 'string', 'max:255'],
+            'name_en' => ['nullable', 'string', 'max:255'],
+            'wood_type' => ['nullable', 'string', 'max:255'],
             'lead_time' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:5000'],
             'price' => ['required', 'numeric', 'min:0', 'decimal:0,2'],
