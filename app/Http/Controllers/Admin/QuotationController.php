@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateQuotationRequest;
 use App\Models\Company;
 use App\Models\Product;
 use App\Models\Quotation;
+use App\Models\QuotationItem;
 use App\Models\Setting;
 use App\Services\QuotationService;
 use Illuminate\Http\RedirectResponse;
@@ -170,6 +171,9 @@ class QuotationController extends Controller
     {
         $companies = Company::orderBy('name')->get(['id', 'name']);
 
+        // One payload for the whole picker: the catalogue cards, the search and
+        // the line rows all read from it, so a card and a search hit fill a line
+        // the same way.
         $productsPayload = Product::with('images')
             ->where('is_active', true)
             ->orderBy('name')
@@ -178,22 +182,27 @@ class QuotationController extends Controller
                 'id' => $p->id,
                 'name' => $p->name,
                 'sku' => $p->sku,
+                'brand' => trim((string) $p->brand) ?: null,
+                'stock' => $p->stock_quantity,
                 'category_id' => $p->category_id,
                 'category' => $p->category_name,
                 'price' => (float) $p->price,
                 'image' => $p->image_path
                     ? asset('storage/'.$p->image_path)
                     : ($p->images->first() ? asset('storage/'.$p->images->first()->path) : null),
-                'spec' => trim(Str::limit((string) $p->description, 400).($p->attribute_rows
-                    ? "\n".collect($p->attribute_rows)->map(fn ($row) => $row['label'].': '.$row['value'])->implode("\n")
-                    : '')),
+                // The description is the line's own text; the specification is the
+                // attribute list copied under it, so the two never repeat each other.
+                'description' => trim((string) $p->description),
+                'spec' => collect($p->attribute_rows)
+                    ->map(fn ($row) => $row['label'].': '.$row['value'])
+                    ->implode("\n"),
             ])
             ->values();
 
-        // Catalogue for the side panel: categories in tree order, each with its products.
+        // Catalogue tabs: categories in tree order, each with the products filed
+        // under it or under any of its children.
         $categoryTree = app(\App\Services\CategoryService::class)->tree();
 
-        // A parent category carries the products of everything under it.
         $descendantIds = function ($category) use ($categoryTree, &$descendantIds) {
             $ids = [$category->id];
             foreach ($categoryTree as $candidate) {
@@ -205,23 +214,36 @@ class QuotationController extends Controller
             return $ids;
         };
 
-        $catalog = $categoryTree
+        $categories = $categoryTree
             ->map(fn ($category) => [
                 'id' => $category->id,
                 'name' => $category->name,
                 'name_en' => $category->name_en,
                 'depth' => $category->depth ?? 0,
-                'products' => $productsPayload
-                    ->whereIn('category_id', $descendantIds($category))
-                    ->map(fn ($p) => ['id' => $p['id'], 'name' => $p['name'], 'price' => $p['price'], 'image' => $p['image']])
-                    ->values(),
+                'parent_id' => $category->parent_id,
+                'product_ids' => $productsPayload->whereIn('category_id', $descendantIds($category))->pluck('id')->values(),
             ])
             ->values();
 
-        $uncategorised = $productsPayload->whereNull('category_id')
-            ->map(fn ($p) => ['id' => $p['id'], 'name' => $p['name'], 'price' => $p['price'], 'image' => $p['image']])
+        $brands = $productsPayload
+            ->filter(fn ($p) => $p['brand'])
+            ->groupBy(fn ($p) => $p['brand'])
+            ->map(fn ($group, $name) => ['name' => $name, 'product_ids' => $group->pluck('id')->values()])
+            ->sortKeys()
             ->values();
 
-        return compact('companies', 'productsPayload', 'catalog', 'uncategorised');
+        // Most quoted products, taken from the quotations themselves rather than
+        // a flag someone has to keep up to date.
+        $featured = QuotationItem::query()
+            ->whereNotNull('product_id')
+            ->selectRaw('product_id, count(*) as uses')
+            ->groupBy('product_id')
+            ->orderByDesc('uses')
+            ->limit(18)
+            ->pluck('product_id')
+            ->filter(fn ($id) => $productsPayload->contains('id', $id))
+            ->values();
+
+        return compact('companies', 'productsPayload', 'categories', 'brands', 'featured');
     }
 }
