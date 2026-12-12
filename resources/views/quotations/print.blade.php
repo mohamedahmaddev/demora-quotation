@@ -136,6 +136,11 @@
     @includeIf('quotations.partials.design-'.$design)
 </head>
 <body>
+@if ($quotation->is_demo)
+<div style="background:#fde68a;color:#7c2d12;border-bottom:2px solid #d97706;padding:8px 14px;text-align:center;font-weight:800;font-size:13px;">
+    بيانات تجريبية — عرض سعر للعرض فقط، وليس عرضًا حقيقيًا · Demo data: sample quotation, not a real offer
+</div>
+@endif
 @unless($pdf)
 <div class="no-print" style="position:sticky;top:0;background:#4a3220;color:#fff;padding:10px 16px;direction:ltr;display:flex;gap:10px;align-items:center;font-family:sans-serif;">
     <button onclick="window.print()" style="background:#c49a5c;border:none;color:#fff;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:700;">طباعة / Print</button>
