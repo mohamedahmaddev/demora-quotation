@@ -331,7 +331,9 @@ class QuotationExportService
             $specLimit = $rowHeight >= 56 ? 2 : 1;
             $put($cells[5], (string) ($startIndex + $index + 1), 10, false, $pal['muted'], SlideAlignment::HORIZONTAL_CENTER, true);
             $put($cells[3], $name, 10, true, $pal['ink'], SlideAlignment::HORIZONTAL_RIGHT, true);
-            $specLines = collect(preg_split('/\r\n|\r|\n/', (string) $item->specification))
+            // The line description is what the customer reads, so it comes first
+            // when a slide row only has space for one or two lines.
+            $specLines = collect(preg_split('/\r\n|\r|\n/', trim((string) $item->description."\n".(string) $item->specification)))
                 ->map(function ($line) {
                     $line = trim((string) $line);
 
@@ -641,7 +643,7 @@ class QuotationExportService
 
             $nameCell = $table->addCell(3200);
             $nameCell->addText((string) $item->product_name, ['bold' => true, 'size' => 10], ['alignment' => Jc::RIGHT]);
-            foreach (preg_split('/\r\n|\r|\n/', (string) $item->specification) as $line) {
+            foreach (preg_split('/\r\n|\r|\n/', trim((string) $item->description."\n".(string) $item->specification)) as $line) {
                 if (trim((string) $line) !== '') {
                     $nameCell->addText(trim((string) $line), ['size' => 8, 'color' => '6B5B4A'], ['alignment' => Jc::RIGHT]);
                 }
