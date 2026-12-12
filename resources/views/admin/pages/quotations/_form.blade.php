@@ -49,26 +49,29 @@
     .pos-chip.is-active { background: #b8893b; border-color: #b8893b; color: #fff; }
     .pos-chip .pos-chip-count { opacity: .65; font-size: 10px; }
 
-    .pos-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 8px 8px; align-content: start; }
-    @media (min-width: 1536px) { .pos-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* Three cards to a row from tablet width up: the photos are small thumbs, the
+       name, code, stock and price carry the card. */
+    .pos-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 0 8px 8px; align-content: start; }
+    @media (min-width: 640px) { .pos-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 1023px) { .pos-cards { max-height: 320px; overflow-y: auto; } }
 
     .pos-card { position: relative; display: flex; flex-direction: column; width: 100%; text-align: start; background: #fff; border: 1px solid rgba(184,137,59,.18); border-radius: 12px; overflow: hidden; cursor: pointer; transition: box-shadow .15s, border-color .15s, transform .15s; }
     .pos-card:hover { border-color: #b8893b; box-shadow: 0 10px 22px rgba(109,76,47,.16); transform: translateY(-1px); }
     .pos-card:active { transform: scale(.985); }
     .pos-card.is-in-cart { border-color: #b8893b; box-shadow: inset 0 0 0 1px #b8893b; }
-    .pos-card-thumb { display: flex; align-items: center; justify-content: center; height: 74px; background: #f7f3ec; overflow: hidden; }
+    .pos-card-thumb { display: flex; align-items: center; justify-content: center; height: 54px; background: #f7f3ec; overflow: hidden; }
     .pos-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pos-card-noimg { color: rgba(184,137,59,.5); font-size: 26px; }
-    .pos-card-body { display: flex; flex-direction: column; gap: 2px; padding: 6px 7px 7px; }
-    .pos-card-name { font-size: 11.5px; line-height: 1.35; font-weight: 700; color: #2a1d12; height: 2.7em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .pos-card-meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 10.5px; color: #85735f; }
-    .pos-card-code { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #a8977f; }
-    .pos-card-stock { font-weight: 700; color: #6b5a49; }
+    .pos-card-noimg { color: rgba(184,137,59,.5); font-size: 20px; }
+    .pos-card-body { display: flex; flex-direction: column; gap: 1px; padding: 5px 6px 6px; }
+    .pos-card-name { font-size: 10.5px; line-height: 1.3; font-weight: 700; color: #2a1d12; height: 2.6em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .pos-card-bottom { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; margin-top: 1px; }
+    .pos-card-bottom > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pos-card-code { display: block; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #a8977f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pos-card-stock { font-size: 9.5px; font-weight: 700; color: #6b5a49; }
     .pos-card-stock.is-out { color: #ba1a1a; }
     .pos-card-stock.is-low { color: #b8893b; }
-    .pos-card-price { font-size: 11px; font-weight: 800; color: #6d4c2f; }
-    .pos-card-count { position: absolute; top: 6px; inset-inline-end: 6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #6d4c2f; color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(74,50,32,.35); }
+    .pos-card-price { font-size: 10px; font-weight: 800; color: #6d4c2f; }
+    .pos-card-count { position: absolute; top: 4px; inset-inline-end: 4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #6d4c2f; color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(74,50,32,.35); }
     .pos-empty { padding: 18px 12px; text-align: center; font-size: 12px; color: #a8977f; }
 
     /* The lines: a grid, so the same markup works as a wide table on a
@@ -349,6 +352,12 @@ const T = {
 const itemsBody = document.getElementById('items-body');
 const byId = id => PRODUCTS.find(p => String(p.id) === String(id));
 const fmt = n => (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const shortMoney = n => {
+    const v = Number(n) || 0;
+    return v.toLocaleString('en-US', Number.isInteger(v)
+        ? { maximumFractionDigits: 0 }
+        : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
 /* ── Lines ───────────────────────────────────────────────────────────── */
@@ -635,11 +644,11 @@ function renderCards() {
             </span>
             <span class="pos-card-body">
                 <span class="pos-card-name">${esc(p.name)}</span>
-                <span class="pos-card-meta">
-                    <span class="pos-card-code" dir="ltr">${esc(p.sku || '')}</span>
-                    ${stock ? `<span>·</span><span class="pos-card-stock ${Number(p.stock) <= 0 ? 'is-out' : (low ? 'is-low' : '')}">${esc(stock)}</span>` : ''}
+                <span class="pos-card-code" dir="ltr">${esc(p.sku || '')}</span>
+                <span class="pos-card-bottom">
+                    <span class="pos-card-stock ${Number(p.stock) <= 0 ? 'is-out' : (low ? 'is-low' : '')}">${esc(stock)}</span>
+                    <span class="pos-card-price">${shortMoney(p.price)}</span>
                 </span>
-                <span class="pos-card-price">${fmt(p.price)} <span style="font-weight:600;opacity:.7">${esc(CURRENCY)}</span></span>
             </span>
             ${inCart ? `<span class="pos-card-count">${inCart}</span>` : ''}
         </button>`;
