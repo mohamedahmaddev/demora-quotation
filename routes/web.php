@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\AnalyticsController;
+use App\Http\Controllers\Admin\DemoDataController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProfileController;
@@ -39,6 +40,10 @@ Route::middleware('auth')->as('admin.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+
+    // Demo catalogue: fill the showroom, or wipe it in one go.
+    Route::post('/demo-data', [DemoDataController::class, 'seed'])->name('demo-data.seed');
+    Route::delete('/demo-data', [DemoDataController::class, 'clear'])->name('demo-data.clear');
 
     Route::post('/logout', [AdminAuthController::class, 'logout'])
         ->name('logout');
