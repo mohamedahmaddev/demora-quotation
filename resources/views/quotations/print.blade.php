@@ -231,6 +231,9 @@
             </td>
             <td style="text-align:right;">
                 <div style="font-weight:800;color:{{ $brownDark }};">{{ $item->product_name }}</div>
+                @if($item->description)
+                    <div style="color:#4a3220;margin-top:2px;line-height:1.7;">{!! nl2br(e($item->description)) !!}</div>
+                @endif
                 @if($item->specification)
                     <div style="color:#4a3220;margin-top:2px;line-height:1.7;">{!! nl2br(e($item->specification)) !!}</div>
                 @endif
@@ -358,6 +361,9 @@
             </td>
             <td>
                 <div style="font-weight:800;color:{{ $brownDark }};">{{ $item->product_name }}</div>
+                @if($item->description)
+                    <div style="color:#6b5a44;margin-top:2px;text-align:right;line-height:1.6;">{!! nl2br(e($item->description)) !!}</div>
+                @endif
                 @if($item->specification)
                     <div style="color:#6b5a44;margin-top:2px;text-align:right;line-height:1.6;">{!! nl2br(e($item->specification)) !!}</div>
                 @endif
