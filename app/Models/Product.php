@@ -15,6 +15,8 @@ class Product extends Model
 
     protected $fillable = [
         'name',
+        'name_en',
+        'wood_type',
         'sku',
         'upc',
         'category',
