@@ -107,6 +107,24 @@
                 @endforeach
             </select>
         </label>
+        <label class="text-xs font-semibold" style="color:#6d4c2f">
+            {{ __('Brand') }}
+            <select name="brand" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+                <option value="">{{ __('All') }}</option>
+                @foreach ($brandOptions as $brand)
+                    <option value="{{ $brand }}" @selected($filters['brand'] === $brand)>{{ $brand }}</option>
+                @endforeach
+            </select>
+        </label>
+        <label class="text-xs font-semibold" style="color:#6d4c2f">
+            {{ __('Product') }}
+            <select name="product" class="block mt-1 rounded-lg px-3 py-2 text-sm" style="border:1px solid #dccbb3;background:rgba(255,255,255,.9)">
+                <option value="">{{ __('All') }}</option>
+                @foreach ($productOptions as $product)
+                    <option value="{{ $product->id }}" @selected((int) $filters['product'] === $product->id)>{{ $product->name }}</option>
+                @endforeach
+            </select>
+        </label>
         <button class="self-end text-sm font-semibold px-4 py-2 rounded-lg text-white" style="background:#6d4c2f">{{ __('Apply') }}</button>
         <a href="{{ route('admin.analytics.index') }}" class="self-end text-sm px-3 py-2 rounded-lg" style="color:#6d4c2f;border:1px solid #dccbb3">{{ __('Reset') }}</a>
     </form>
@@ -292,6 +310,63 @@
                 </tbody>
             </table>
         </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <div class="p-4" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Best-selling brands') }}</div>
+            <table class="w-full">
+                <thead><tr><th style="{{ $th }}">{{ __('Brand') }}</th><th style="{{ $th }}">{{ __('Units') }}</th><th style="{{ $th }}">{{ __('Revenue') }}</th></tr></thead>
+                <tbody>
+                    @forelse ($topBrands as $row)
+                        <tr>
+                            <td style="{{ $td }} font-semibold">{{ $row->name }}</td>
+                            <td style="{{ $td }}">{{ number_format((int) $row->qty) }}</td>
+                            <td style="{{ $td }}">{{ $money($row->revenue) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" style="{{ $td }}">—</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-4" style="{{ $card }}">
+            <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Which section each wood type goes into most') }}</div>
+            <table class="w-full">
+                <thead><tr><th style="{{ $th }}">{{ __('Wood type') }}</th><th style="{{ $th }}">{{ __('Top section') }}</th><th style="{{ $th }}">{{ __('Units') }}</th></tr></thead>
+                <tbody>
+                    @forelse ($woodSections as $wood => $row)
+                        <tr>
+                            <td style="{{ $td }} font-semibold">{{ $wood }}</td>
+                            <td style="{{ $td }}">{{ $row->section }}</td>
+                            <td style="{{ $td }}">{{ number_format((int) $row->qty) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3" style="{{ $td }}">—</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="p-4 mb-6" style="{{ $card }}">
+        <div class="text-sm font-bold mb-3" style="color:#4a3220">{{ __('Top accepted quotations') }}</div>
+        <table class="w-full">
+            <thead><tr><th style="{{ $th }}">{{ __('Quotation') }}</th><th style="{{ $th }}">{{ __('Company') }}</th><th style="{{ $th }}">{{ __('Date') }}</th><th style="{{ $th }}">{{ __('Total') }}</th></tr></thead>
+            <tbody>
+                @forelse ($topQuotations as $row)
+                    <tr>
+                        <td style="{{ $td }} font-semibold">{{ $row->quotation_number }}</td>
+                        <td style="{{ $td }}">{{ $row->company }}</td>
+                        <td style="{{ $td }}">{{ \Illuminate\Support\Carbon::parse($row->issue_date)->translatedFormat('d M Y') }}</td>
+                        <td style="{{ $td }} font-bold">{{ $money($row->total) }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4" style="{{ $td }}">—</td></tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
 
     <div class="p-4" style="{{ $card }}">
