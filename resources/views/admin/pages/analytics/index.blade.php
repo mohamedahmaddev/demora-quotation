@@ -44,12 +44,18 @@
         </div>
     @endif
 
+    @if ($demoCounts['quotations'] > 0)
+        <div class="mb-4 rounded-xl px-4 py-3 text-sm font-bold" style="background:#fde68a;color:#7c2d12;border:1px solid #d97706">
+            {{ __('Demo data: the figures below include sample records, not real sales.') }}
+        </div>
+    @endif
+
     {{-- Demo catalogue: the numbers on this page come from these rows, never from the code --}}
     <div class="flex flex-wrap items-center gap-3 mb-6 p-4" style="{{ $card }}">
         <div class="text-xs leading-relaxed" style="color:#6d4c2f">
             <span class="font-semibold">{{ __('Demo data') }}</span>
             <span class="block" style="color:#8a7a66">
-                {{ __(':q quotations, :p products, :c companies are marked as demo.', ['q' => $demoCounts['quotations'], 'p' => $demoCounts['products'], 'c' => $demoCounts['companies']]) }}
+                {{ __(':q of the :total quotations in this period are marked as demo, out of :p products and :c companies loaded.', ['q' => $demoInRange, 'total' => $totalInRange, 'p' => $demoCounts['products'], 'c' => $demoCounts['companies']]) }}
             </span>
         </div>
         <div class="flex flex-wrap gap-2 ms-auto">
