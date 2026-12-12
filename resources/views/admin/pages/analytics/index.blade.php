@@ -38,6 +38,37 @@
         </div>
     </div>
 
+    @if (session('status'))
+        <div class="mb-4 rounded-xl px-4 py-3 text-sm" style="background:rgba(21,128,61,.08);color:#15803d;border:1px solid rgba(21,128,61,.2)">
+            {{ session('status') }}
+        </div>
+    @endif
+
+    {{-- Demo catalogue: the numbers on this page come from these rows, never from the code --}}
+    <div class="flex flex-wrap items-center gap-3 mb-6 p-4" style="{{ $card }}">
+        <div class="text-xs leading-relaxed" style="color:#6d4c2f">
+            <span class="font-semibold">{{ __('Demo data') }}</span>
+            <span class="block" style="color:#8a7a66">
+                {{ __(':q quotations, :p products, :c companies are marked as demo.', ['q' => $demoCounts['quotations'], 'p' => $demoCounts['products'], 'c' => $demoCounts['companies']]) }}
+            </span>
+        </div>
+        <div class="flex flex-wrap gap-2 ms-auto">
+            <form method="POST" action="{{ route('admin.demo-data.seed') }}">
+                @csrf
+                <button type="submit" class="text-sm font-semibold px-4 py-2 rounded-xl" style="background:#6d4c2f;color:#fff">
+                    {{ __('Load demo data') }}
+                </button>
+            </form>
+            <form method="POST" action="{{ route('admin.demo-data.clear') }}">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="text-sm font-semibold px-4 py-2 rounded-xl" style="background:rgba(186,26,26,.08);color:#ba1a1a;border:1px solid rgba(186,26,26,.2)">
+                    {{ __('Clear demo data') }}
+                </button>
+            </form>
+        </div>
+    </div>
+
     <form method="GET" class="flex flex-wrap gap-3 mb-6 p-4" style="{{ $card }}">
         <label class="text-xs font-semibold" style="color:#6d4c2f">
             {{ __('From') }}
