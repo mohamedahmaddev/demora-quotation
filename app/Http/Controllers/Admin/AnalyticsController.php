@@ -217,6 +217,14 @@ class AnalyticsController extends Controller
             'productOptions' => Product::query()->orderBy('name')->get(['id', 'name']),
             'filters' => $filters,
             'demoCounts' => \App\Support\DemoData::counts(),
+            'demoInRange' => DB::table('quotations')->where('is_demo', true)
+                ->whereDate('issue_date', '>=', $from->toDateString())
+                ->whereDate('issue_date', '<=', $to->toDateString())
+                ->count(),
+            'totalInRange' => DB::table('quotations')
+                ->whereDate('issue_date', '>=', $from->toDateString())
+                ->whereDate('issue_date', '<=', $to->toDateString())
+                ->count(),
         ]);
     }
 }
