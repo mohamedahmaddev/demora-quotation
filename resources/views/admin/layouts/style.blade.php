@@ -65,34 +65,7 @@
         main .flex-row.justify-between, main .lg\:flex-row { flex-wrap: wrap; }
     }
 
-    /* Quotation builder: item rows become stacked cards on phones */
-    @media (max-width: 767px) {
-        main table:has(#items-body) { min-width: 0 !important; }
-        main table:has(#items-body) thead { display: none; }
-        #items-body, #items-body tr, #items-body td { display: block; }
-        #items-body tr { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: 1rem; margin-bottom: .9rem;
-            background: rgba(255,255,255,.6); border: 1px solid rgba(184,137,59,.25); border-radius: 1rem; position: relative; }
-        #items-body td { padding: 0 !important; }
-        #items-body td:nth-child(1), #items-body .cell-product { display: none; }
-        #items-body td:nth-child(2) { display: block; position: absolute; top: .6rem; width: 52px; height: 52px; padding: 0 !important; }
-        #items-body td:nth-child(2) { left: .7rem !important; right: auto !important; }
-        #items-body td:nth-child(2) > div { width: 52px !important; height: 52px !important; border-radius: 12px; }
-        #items-body .cell-name { grid-column: 1 / -1; grid-row: 1; padding-top: 2.6rem !important; }
-        #items-body .cell-qty { grid-column: 1; grid-row: 2; }
-        #items-body .cell-price { grid-column: 2; grid-row: 2; }
-        #items-body .cell-total { grid-column: 1 / -1; grid-row: 3; text-align: start; font-size: 1rem; color:#4a3220; }
-        #items-body .cell-qty::before { content: 'Qty'; display:block; font-size:.7rem; color:#8c7a66; margin-bottom:.15rem; }
-        #items-body .cell-price::before { content: 'Unit price'; display:block; font-size:.7rem; color:#8c7a66; margin-bottom:.15rem; }
-        #items-body .cell-total::before { content: 'Line total: '; font-weight: 400; color:#8c7a66; font-size:.8rem; }
-        html[dir="rtl"] #items-body .cell-qty::before { content: 'الكمية'; }
-        html[dir="rtl"] #items-body .cell-price::before { content: 'سعر الوحدة'; }
-        html[dir="rtl"] #items-body .cell-total::before { content: 'إجمالي البند: '; }
-        #items-body td:nth-child(8) { position: absolute; top: .3rem; }
-        #items-body td:nth-child(8) { right: .3rem !important; left: auto !important; }
-        html[dir="rtl"] #items-body td:nth-child(5)::before { content: 'الكمية'; }
-        html[dir="rtl"] #items-body td:nth-child(6)::before { content: 'سعر الوحدة'; }
-        html[dir="rtl"] #items-body td:nth-child(7)::before { content: 'إجمالي البند: '; }
-    }
+    /* The quotation builder's own responsive rules live in its view now. */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-thumb { background: #d3c4ac; border-radius: 4px; }
 
