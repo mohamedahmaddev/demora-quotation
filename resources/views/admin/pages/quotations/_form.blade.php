@@ -76,7 +76,7 @@
 
     /* The lines: a grid, so the same markup works as a wide table on a
        desktop and as a stacked card on a phone. */
-    .pos-head, .pos-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 112px 104px 96px 34px; gap: 5px; align-items: start; }
+    .pos-head, .pos-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 116px 116px 110px 34px; gap: 5px; align-items: start; }
     .pos-head { padding: 8px 6px; border-bottom: 1px solid rgba(184,137,59,.22); }
     .pos-head span { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #85735f; }
     .pos-row { position: relative; padding: 6px 6px; border-bottom: 1px solid rgba(184,137,59,.12); }
@@ -87,9 +87,9 @@
     .cell-total { padding-top: 6px; }
     .cell-label { display: none; }
 
-    .pos-thumb { width: 42px; height: 42px; border-radius: 10px; background: #f7f3ec; border: 1px solid rgba(184,137,59,.18); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: 0 0 auto; }
+    .pos-thumb { width: 56px; height: 56px; border-radius: 12px; background: #f7f3ec; border: 1px solid rgba(184,137,59,.18); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: 0 0 auto; }
     .pos-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .pos-thumb .material-symbols-outlined { font-size: 18px; color: rgba(184,137,59,.5); }
+    .pos-thumb .material-symbols-outlined { font-size: 22px; color: rgba(184,137,59,.5); }
 
     .qty-stepper { display: inline-flex; align-items: center; border: 1px solid rgba(184,137,59,.35); border-radius: 10px; overflow: hidden; background: #fff; }
     .qty-stepper button { width: 26px; height: 30px; display: flex; align-items: center; justify-content: center; border: 0; background: #fbf8f2; color: #6d4c2f; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; }
@@ -109,6 +109,7 @@
     /* The picked lines scroll inside their card once there are more than a few. */
     .pos-lines-body { max-height: min(62vh, 620px); overflow-y: auto; }
     .pos-row .item-name { padding-top: 4px; padding-bottom: 4px; }
+    .pos-row .item-desc, .pos-row .item-spec { padding-top: 3px; padding-bottom: 3px; font-size: 11px; line-height: 1.35; }
     .pos-lines-body .pos-head { position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); }
 
     /* Totals and the two buttons ride at the bottom of the screen, the way the
@@ -413,14 +414,14 @@ function addRow(item = {}) {
                     <input type="hidden" class="product-id" name="items[${idx}][product_id]" value="${item.product_id ?? ''}">
                     <input type="text" name="items[${idx}][product_name]" required maxlength="255" placeholder="${T.productName}"
                         value="${esc(item.product_name ?? '')}"
-                        class="item-name w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-semibold">
+                        class="item-name w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-[13px] font-semibold">
                     <textarea name="items[${idx}][description]" rows="1" maxlength="2000" placeholder="${T.descriptionPlaceholder}"
-                        class="item-desc w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 resize-none overflow-hidden mt-1">${esc(item.description ?? '')}</textarea>
+                        class="item-desc w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-[11px] text-slate-600 resize-none overflow-hidden mt-0.5">${esc(item.description ?? '')}</textarea>
                     <button type="button" class="pos-spec-toggle spec-toggle">
                         <span class="material-symbols-outlined">notes</span> ${T.specification}
                     </button>
-                    <textarea name="items[${idx}][specification]" rows="2" maxlength="1000" placeholder="${T.specPlaceholder}"
-                        class="item-spec hidden w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600 resize-none overflow-hidden mt-1">${esc(spec)}</textarea>
+                    <textarea name="items[${idx}][specification]" rows="1" maxlength="1000" placeholder="${T.specPlaceholder}"
+                        class="item-spec hidden w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-[11px] text-slate-600 resize-none overflow-hidden mt-0.5">${esc(spec)}</textarea>
                 </div>
             </div>
         </div>
@@ -463,7 +464,7 @@ function revealSpec(tr) {
 
 function autoGrow(el, cap) {
     if (!el) return;
-    const limit = cap || 28;           // two lines by default, more while it has focus
+    const limit = cap || 22;           // a line and a half by default, more while it has focus
     el.style.height = 'auto';
     const full = el.scrollHeight;
     el.style.height = Math.min(full, limit) + 'px';
