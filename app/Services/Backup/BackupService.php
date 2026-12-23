@@ -105,9 +105,9 @@ class BackupService
             // hosted database.
             $selects = [];
 
-            foreach ($tables as $index => $table) {
+            foreach ($tables as $table) {
                 $quoted = '"'.str_replace('"', '""', $table).'"';
-                $selects[] = "(select count(*) from {$quoted}) as c{$index}";
+                $selects[] = "(select count(*) from {$quoted})";
             }
 
             $row = $pdo->query('select '.implode(' + ', $selects).' as total')->fetch(\PDO::FETCH_ASSOC);
