@@ -100,9 +100,18 @@ class BackupService
         $driver = (string) $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME);
         $rows = 0;
 
-        foreach ($tables as $table) {
-            $quoted = '"'.str_replace('"', '""', $table).'"';
-            $rows += (int) $pdo->query("select count(*) from {$quoted}")->fetchColumn();
+        if ($tables !== []) {
+            // One round trip for every count: a query per table is slow against a
+            // hosted database.
+            $selects = [];
+
+            foreach ($tables as $index => $table) {
+                $quoted = '"'.str_replace('"', '""', $table).'"';
+                $selects[] = "(select count(*) from {$quoted}) as c{$index}";
+            }
+
+            $row = $pdo->query('select '.implode(' + ', $selects).' as total')->fetch(\PDO::FETCH_ASSOC);
+            $rows = (int) ($row['total'] ?? 0);
         }
 
         $uploads = $this->collectUploads();

@@ -61,11 +61,29 @@ class DatabaseDumper
      */
     private function dumpPostgres(PDO $pdo, $handle): array
     {
-        $tables = $pdo->query(
-            "select table_name from information_schema.tables
-             where table_schema = 'public' and table_type = 'BASE TABLE'
-             order by table_name"
-        )->fetchAll(PDO::FETCH_COLUMN);
+        // One round trip for the whole schema: on a hosted database a query per
+        // table would dominate the download time.
+        $columnRows = $pdo->query(
+            "select table_name, column_name, data_type from information_schema.columns
+             where table_schema = 'public' order by table_name, ordinal_position"
+        )->fetchAll(PDO::FETCH_ASSOC);
+
+        $columnsByTable = [];
+        foreach ($columnRows as $column) {
+            $columnsByTable[(string) $column['table_name']][] = $column;
+        }
+
+        $sequenceRows = $pdo->query(
+            "select table_name, column_name from information_schema.columns
+             where table_schema = 'public' and (is_identity = 'YES' or column_default like 'nextval%')"
+        )->fetchAll(PDO::FETCH_ASSOC);
+
+        $sequencesByTable = [];
+        foreach ($sequenceRows as $sequence) {
+            $sequencesByTable[(string) $sequence['table_name']][] = (string) $sequence['column_name'];
+        }
+
+        $tables = array_keys($columnsByTable);
 
         fwrite($handle, "SET client_encoding = 'UTF8';\nSET standard_conforming_strings = on;\nBEGIN;\n\n");
 
@@ -73,13 +91,7 @@ class DatabaseDumper
         $rowCount = 0;
 
         foreach ($tables as $table) {
-            $columns = $pdo->prepare(
-                "select column_name, data_type from information_schema.columns
-                 where table_schema = 'public' and table_name = ?
-                 order by ordinal_position"
-            );
-            $columns->execute([$table]);
-            $definition = $columns->fetchAll(PDO::FETCH_ASSOC);
+            $definition = $columnsByTable[$table] ?? [];
 
             if ($definition === []) {
                 continue;
@@ -110,14 +122,7 @@ class DatabaseDumper
                 fwrite($handle, "INSERT INTO {$quotedTable} ({$columnList}) VALUES (".implode(', ', $values).");\n");
             }
 
-            $sequences = $pdo->prepare(
-                "select column_name from information_schema.columns
-                 where table_schema = 'public' and table_name = ?
-                 and (is_identity = 'YES' or column_default like 'nextval%')"
-            );
-            $sequences->execute([$table]);
-
-            foreach ($sequences->fetchAll(PDO::FETCH_COLUMN) as $column) {
+            foreach ($sequencesByTable[$table] ?? [] as $column) {
                 $quotedColumn = $this->identifier((string) $column);
                 $sequence = str_replace("'", "''", "public.{$quotedTable}");
                 fwrite(
