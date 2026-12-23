@@ -57,8 +57,8 @@
                 <thead>
                     <tr style="background-color:{{ $brown }};color:#ffffff;">
                         <th style="padding:7px 5px;font-size:10px;width:6%;">#</th>
-                        <th style="padding:7px 5px;font-size:10px;width:13%;">صورة</th>
-                        <th style="padding:7px 5px;font-size:10px;text-align:right;">البيان</th>
+                        <th style="padding:7px 5px;font-size:10px;width:17%;">صورة</th>
+                        <th style="padding:7px 5px;font-size:10px;text-align:right;width:32%;">البيان</th>
                         <th style="padding:7px 5px;font-size:10px;width:8%;">الكمية</th>
                         <th style="padding:7px 5px;font-size:10px;width:15%;">سعر الوحدة</th>
                         <th style="padding:7px 5px;font-size:10px;width:15%;">الإجمالي</th>
@@ -68,13 +68,13 @@
                 @foreach ($items as $i => $item)
                     <tr style="background-color:{{ $i % 2 === 0 ? '#ffffff' : '#f7f1e7' }};border-bottom:1px solid #e8dcc6;">
                         <td style="padding:6px 5px;font-size:10px;text-align:center;color:#8a7a63;">{{ $i + 1 }}</td>
-                        <td style="padding:4px;text-align:center;">
+                        <td style="padding:2px;text-align:center;">
                             @php $img = $itemImage($item->image_path); @endphp
-                            @if ($img)<img src="{{ $img }}" style="width:18mm;height:auto;">@else<span style="color:#cbbda6;">—</span>@endif
+                            @if ($img)<img src="{{ $img }}" style="width:24mm;height:auto;">@else<span style="color:#cbbda6;">—</span>@endif
                         </td>
-                        <td style="padding:6px 5px;font-size:11px;color:{{ $ink }};">
+                        <td style="padding:4px 5px;font-size:10px;line-height:1.35;color:{{ $ink }};">
                             <span style="font-weight:700;">{{ $item->product_name }}</span>
-                            @if ($item->specification)<div style="font-size:9px;color:#6b5b4a;margin-top:1px;">{{ $item->specification }}</div>@endif
+                            @if ($item->specification)<div style="font-size:8px;line-height:1.3;color:#6b5b4a;margin-top:1px;">{{ $item->specification }}</div>@endif
                         </td>
                         <td style="padding:6px 5px;font-size:10px;text-align:center;">{{ $item->quantity }}</td>
                         <td style="padding:6px 5px;font-size:10px;text-align:center;">{{ $money($item->unit_price) }}</td>
