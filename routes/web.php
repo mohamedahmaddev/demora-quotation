@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\AnalyticsController;
@@ -60,6 +61,12 @@ Route::middleware('auth')->as('admin.')->group(function () {
     Route::get('/quotations/{quotation}/word', [QuotationController::class, 'word'])->name('quotations.word');
     Route::get('/quotations/{quotation}/powerpoint', [QuotationController::class, 'powerpoint'])->name('quotations.powerpoint');
     Route::resource('/quotations', QuotationController::class)->names('quotations');
+
+    // Backup: one click, the database plus the uploaded files in a single ZIP.
+    Route::get('/settings/backup', [BackupController::class, 'index'])->name('settings.backup.edit');
+    Route::get('/settings/backup/download', [BackupController::class, 'download'])
+        ->middleware('throttle:10,1')
+        ->name('settings.backup.download');
 
     Route::get('/settings/profile', [ProfileController::class, 'edit'])->name('settings.profile.edit');
     Route::put('/settings/profile', [ProfileController::class, 'updateProfile'])->name('settings.profile.update');

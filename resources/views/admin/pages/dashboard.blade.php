@@ -45,6 +45,21 @@
         </a>
     </div>
 
+    {{-- Manual backup: the whole database plus the uploaded files, in one ZIP --}}
+    <div class="flex flex-wrap items-center justify-between gap-3 p-4 mb-5" style="{{ $card }}">
+        <div class="min-w-0">
+            <div class="text-sm font-bold" style="{{ $ink }}">{{ __('Backup') }}</div>
+            <p class="text-[11px] mt-1" style="{{ $muted }}">{{ __('Download the whole database and the uploaded files in one ZIP. The automatic backup covers the database only; this one is yours to keep.') }}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <a href="{{ route('admin.settings.backup.edit') }}" class="text-[11px] font-semibold px-3 py-2 rounded-xl" style="background:rgba(255,255,255,.8);color:#6d4c2f;border:1px solid rgba(109,76,47,.18)">{{ __('Details') }}</a>
+            <a href="{{ route('admin.settings.backup.download') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-xl text-white" style="background:#6d4c2f">
+                <span class="material-symbols-outlined text-base">download</span>
+                {{ __('Download backup') }}
+            </a>
+        </div>
+    </div>
+
     @if ($figures['quotes'] === 0 && $figures['products'] === 0)
         <div class="p-6 text-center" style="{{ $card }}">
             <div class="font-semibold text-lg" style="color:#4a3220">{{ __('The dashboard fills up with your first quotation') }}</div>

@@ -539,5 +539,9 @@
     "Demo": "تجريبي",
     "Demo data: this quotation is a sample, not a real offer.": "بيانات تجريبية: عرض السعر ده نموذج للعرض فقط ومش عرض حقيقي.",
     "Demo data: the figures below include sample records, not real sales.": "بيانات تجريبية: الأرقام اللي تحت فيها سجلات نموذجية ومش مبيعات حقيقية.",
-    ":q of the :total quotations in this period are marked as demo, out of :p products and :c companies loaded.": ":q عرض سعر من إجمالي :total في الفترة معلّم كتجريبي، من :p منتج و:c شركة محمّلين."
+    ":q of the :total quotations in this period are marked as demo, out of :p products and :c companies loaded.": ":q عرض سعر من إجمالي :total في الفترة معلّم كتجريبي، من :p منتج و:c شركة محمّلين.",
+    "Backup": "النسخ الاحتياطي",
+    "Download backup": "نزّل نسخة احتياطية",
+    "Details": "التفاصيل",
+    "Download the whole database and the uploaded files in one ZIP. The automatic backup covers the database only; this one is yours to keep.": "نزّل قاعدة البيانات والملفات المرفوعة في ملف واحد. النسخ التلقائية بتغطي الداتا بس، ودي بتفضل عندك."
 }

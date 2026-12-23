@@ -11,6 +11,7 @@
         ['admin.companies.*', 'admin.companies.index', 'business', __('Companies')],
         ['admin.settings.profile.*', 'admin.settings.profile.edit', 'account_circle', __('Profile & Logo')],
         ['admin.settings.site.*', 'admin.settings.site.edit', 'tune', __('Site settings')],
+        ['admin.settings.backup.*', 'admin.settings.backup.edit', 'backup', __('Backup')],
         ['admin.settings.terms.*', 'admin.settings.terms.edit', 'gavel', __('Terms & Conditions')],
     ];
 @endphp
