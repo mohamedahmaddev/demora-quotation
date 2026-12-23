@@ -213,7 +213,7 @@ class BackupService
         2. نزّل نفس إصدار الكود من GitHub ثم:
            php artisan migrate --force
         3. حمّل البيانات:
-           psql "$DB_URL" -f database.sql
+           psql "\$DB_URL" -f database.sql
         4. انسخ محتويات files/public إلى storage/app/public ثم:
            php artisan storage:link
 
