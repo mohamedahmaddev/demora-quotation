@@ -71,11 +71,11 @@
         <thead>
             <tr style="background-color:{{ $brownInk }};color:{{ $beige }};">
                 <th class="legacy-serif" style="width:7%;font-size:10px;font-weight:800;text-align:center;">Item no.</th>
-                <th class="legacy-serif" style="width:27%;font-size:10px;font-weight:800;text-align:center;">Picture</th>
-                <th class="legacy-serif" style="width:33%;font-size:10px;font-weight:800;text-align:center;">Description</th>
-                <th class="legacy-serif" style="width:9%;font-size:10px;font-weight:800;text-align:center;">Quantity</th>
-                <th class="legacy-serif" style="width:11%;font-size:10px;font-weight:800;text-align:center;">Price per item</th>
-                <th class="legacy-serif" style="width:13%;font-size:10px;font-weight:800;text-align:center;">Total price</th>
+                <th class="legacy-serif" style="width:36%;font-size:10px;font-weight:800;text-align:center;">Picture</th>
+                <th class="legacy-serif" style="width:34%;font-size:10px;font-weight:800;text-align:center;">Description</th>
+                <th class="legacy-serif" style="width:6%;font-size:10px;font-weight:800;text-align:center;">Quantity</th>
+                <th class="legacy-serif" style="width:8%;font-size:10px;font-weight:800;text-align:center;">Price per item</th>
+                <th class="legacy-serif" style="width:9%;font-size:10px;font-weight:800;text-align:center;">Total price</th>
             </tr>
         </thead>
         <tbody>
@@ -85,7 +85,7 @@
                 <td style="text-align:center;vertical-align:middle;padding:2mm;">
                     @php $img = $itemImage($item->image_path); @endphp
                     @if ($img)
-                        <img src="{{ $img }}" style="width:42mm;height:auto;">
+                        <img src="{{ $img }}" style="width:46mm;height:auto;">
                     @else
                         <span style="color:{{ $brownInk }};">—</span>
                     @endif
