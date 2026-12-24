@@ -132,7 +132,6 @@
             text-align: center;
         }
         table.matrix-items td { border: 1px solid #b6a68c; vertical-align: top; }
-    </style>
     @unless ($pdf)
     /* Preview chrome: one clean bar on top, the sheet below it as paper. */
     .qv-bar { position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid #ece1cd; box-shadow: 0 8px 26px -22px rgba(74,50,32,.7); font-family: 'Cairo', sans-serif; }
@@ -168,6 +167,7 @@
         .qv-bar { display: none !important; }
         #quotation-sheet { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
     }
+    </style>
     @if ($pdf)
         @includeIf('quotations.partials.design-'.$design)
     @endif
