@@ -149,11 +149,12 @@
     .qv-btn-primary:hover { background: #5a2109; border-color: #5a2109; }
     .qv-designs { display: flex; align-items: center; gap: 12px; padding: 0 18px 12px; max-width: 1120px; margin: 0 auto; }
     .qv-label { font-size: 12px; font-weight: 800; color: #6d4c2f; flex: 0 0 auto; }
-    .qv-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; flex: 1 1 auto; }
-    .qv-chip { height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #e8dcc6; background: #fff; color: #6b5b4a; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s, color .15s, border-color .15s; }
-    .qv-chip:hover { border-color: #b8893b; color: #4a3220; }
-    .qv-chip.is-active { background: #431601; border-color: #431601; color: #f3e6d2; }
-    .qv-chips.is-loading { opacity: .55; pointer-events: none; }
+    .qv-select { position: relative; min-width: 280px; max-width: 420px; flex: 0 1 360px; }
+    .qv-select select { width: 100%; height: 36px; padding: 0 34px 0 12px; border-radius: 10px; border: 1px solid #e8dcc6; background: #fff; color: #431601; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none; }
+    .qv-select select:hover { border-color: #b8893b; }
+    .qv-select select:focus { outline: 2px solid rgba(67,22,1,.15); border-color: #b8893b; }
+    .qv-select svg { position: absolute; inset-inline-end: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; fill: none; stroke: #8a7a63; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+    .qv-designs.is-loading { opacity: .55; pointer-events: none; }
     .qv-hint { font-size: 11px; color: #a18b6d; flex: 0 0 auto; }
     #quotation-sheet { max-width: 900px; margin: 22px auto 60px; background: #fff; border-radius: 16px; box-shadow: 0 24px 60px -34px rgba(74,50,32,.55); overflow: hidden; }
     @media (max-width: 760px) {
@@ -224,11 +225,14 @@
         </div>
     </div>
     <div class="qv-designs">
-        <span class="qv-label">التصميم</span>
-        <div class="qv-chips" id="design-chips">
-            @foreach(\App\Http\Controllers\Admin\SettingController::DESIGNS as $key => $label)
-                <button type="button" class="qv-chip {{ $design === $key ? 'is-active' : '' }}" data-design="{{ $key }}">{{ $label }}</button>
-            @endforeach
+        <label class="qv-label" for="design-select">التصميم</label>
+        <div class="qv-select">
+            <select id="design-select">
+                @foreach(\App\Http\Controllers\Admin\SettingController::DESIGNS as $key => $label)
+                    <option value="{{ $key }}" @selected($design === $key)>{{ $label }}</option>
+                @endforeach
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <span class="qv-hint">يتغيّر من غير إعادة تحميل</span>
     </div>

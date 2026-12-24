@@ -1,23 +1,18 @@
 {{-- Design switcher: swaps the sheet in place, no page reload, and remembers the pick. --}}
 <script>
 (function () {
-    var chips = document.getElementById('design-chips');
+    var select = document.getElementById('design-select');
+    var row = document.querySelector('.qv-designs');
     var sheet = document.getElementById('quotation-sheet');
     var styleSlot = document.getElementById('design-style');
-    if (!chips || !sheet) return;
+    if (!select || !sheet) return;
 
     var base = @json(route('admin.quotations.print', $quotation));
     var storageKey = 'demora-design-{{ $quotation->id }}';
     var current = @json($design);
 
-    function setActive(key) {
-        Array.prototype.forEach.call(chips.querySelectorAll('.qv-chip'), function (chip) {
-            chip.classList.toggle('is-active', chip.getAttribute('data-design') === key);
-        });
-    }
-
     function apply(key, updateUrl) {
-        chips.classList.add('is-loading');
+        if (row) row.classList.add('is-loading');
 
         fetch(base + '?design=' + encodeURIComponent(key), {
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
@@ -35,7 +30,7 @@
 
                 sheet.innerHTML = nextSheet.innerHTML;
                 if (nextStyle && styleSlot) styleSlot.innerHTML = nextStyle.innerHTML;
-                setActive(key);
+                select.value = key;
                 current = key;
 
                 try { localStorage.setItem(storageKey, key); } catch (e) {}
@@ -47,20 +42,19 @@
                 window.location.href = base + '?design=' + encodeURIComponent(key);
             })
             .then(function () {
-                chips.classList.remove('is-loading');
+                if (row) row.classList.remove('is-loading');
             });
     }
 
-    chips.addEventListener('click', function (event) {
-        var chip = event.target.closest('.qv-chip');
-        if (!chip || chip.classList.contains('is-active')) return;
-        apply(chip.getAttribute('data-design'), true);
+    select.addEventListener('change', function () {
+        if (select.value !== current) apply(select.value, true);
     });
 
     // The design picked last for this quotation wins over the one in the link.
     try {
         var saved = localStorage.getItem(storageKey);
-        if (saved && saved !== current && chips.querySelector('.qv-chip[data-design="' + saved + '"]')) {
+        if (saved && saved !== current && select.querySelector('option[value="' + saved + '"]')) {
+            select.value = saved;
             apply(saved, true);
         }
     } catch (e) {}
