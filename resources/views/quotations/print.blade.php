@@ -133,7 +133,44 @@
         }
         table.matrix-items td { border: 1px solid #b6a68c; vertical-align: top; }
     </style>
-    @includeIf('quotations.partials.design-'.$design)
+    @unless ($pdf)
+    /* Preview chrome: one clean bar on top, the sheet below it as paper. */
+    .qv-bar { position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid #ece1cd; box-shadow: 0 8px 26px -22px rgba(74,50,32,.7); font-family: 'Cairo', sans-serif; }
+    .qv-top { display: flex; align-items: center; gap: 14px; padding: 10px 18px; max-width: 1120px; margin: 0 auto; }
+    .qv-back { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #e8dcc6; color: #6d4c2f; background: #fff; flex: 0 0 auto; }
+    .qv-back:hover { background: #f7f1e7; }
+    .qv-back svg, .qv-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .qv-title { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .qv-kicker { font-size: 11px; font-weight: 700; color: #a18b6d; }
+    .qv-number { font-size: 14px; font-weight: 800; color: #4a3220; }
+    .qv-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+    .qv-btn { height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #e8dcc6; background: #fff; color: #5a3d24; font-family: inherit; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .qv-btn:hover { background: #f9f4ec; border-color: #d9c9ae; }
+    .qv-btn-primary { background: #431601; border-color: #431601; color: #f3e6d2; }
+    .qv-btn-primary:hover { background: #5a2109; border-color: #5a2109; }
+    .qv-designs { display: flex; align-items: center; gap: 12px; padding: 0 18px 12px; max-width: 1120px; margin: 0 auto; }
+    .qv-label { font-size: 12px; font-weight: 800; color: #6d4c2f; flex: 0 0 auto; }
+    .qv-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; flex: 1 1 auto; }
+    .qv-chip { height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #e8dcc6; background: #fff; color: #6b5b4a; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .15s, color .15s, border-color .15s; }
+    .qv-chip:hover { border-color: #b8893b; color: #4a3220; }
+    .qv-chip.is-active { background: #431601; border-color: #431601; color: #f3e6d2; }
+    .qv-chips.is-loading { opacity: .55; pointer-events: none; }
+    .qv-hint { font-size: 11px; color: #a18b6d; flex: 0 0 auto; }
+    #quotation-sheet { max-width: 900px; margin: 22px auto 60px; background: #fff; border-radius: 16px; box-shadow: 0 24px 60px -34px rgba(74,50,32,.55); overflow: hidden; }
+    @media (max-width: 760px) {
+        .qv-top { flex-wrap: wrap; }
+        .qv-actions { margin-inline-start: 0; width: 100%; flex-wrap: wrap; }
+        .qv-designs { flex-wrap: wrap; }
+        .qv-hint { display: none; }
+    }
+    @endunless
+    @media print {
+        .qv-bar { display: none !important; }
+        #quotation-sheet { max-width: none; margin: 0; box-shadow: none; border-radius: 0; }
+    }
+    @if ($pdf)
+        @includeIf('quotations.partials.design-'.$design)
+    @endif
 </head>
 <body>
 @if ($quotation->is_demo)
@@ -142,32 +179,65 @@
 </div>
 @endif
 @unless($pdf)
-<div class="no-print" style="position:sticky;top:0;background:#4a3220;color:#fff;padding:10px 16px;direction:ltr;display:flex;gap:10px;align-items:center;font-family:sans-serif;">
-    <button onclick="window.print()" style="background:#c49a5c;border:none;color:#fff;padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:700;">طباعة / Print</button>
-    @if ($public && $quotation->isExpired())
-        <div style="width:100%;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:6px 14px;font-size:12px;font-weight:700;text-align:center;">
-            انتهت صلاحية هذا العرض — يرجى التواصل معنا لتحديث الأسعار قبل الطلب.
+@if ($public)
+<div class="no-print qv-bar" dir="rtl">
+    <div class="qv-top">
+        <div class="qv-title">
+            <span class="qv-kicker">عرض سعر</span>
+            <span class="qv-number" dir="ltr">{{ $quotation->quotation_number }}</span>
         </div>
-    @endif
-    @if ($public)
-        <a href="{{ route('quotations.public.pdf', $quotation->public_token) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
-        <a href="{{ route('quotations.public.word', $quotation->public_token) }}" style="background:#8a6a45;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل Word</a>
-        <a href="{{ route('quotations.public.powerpoint', $quotation->public_token) }}" style="background:#a9762f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PowerPoint</a>
-        <span style="margin-left:auto;color:#e8dcc6;font-size:12px;">{{ $siteSettings['company_name'] }}</span>
-    @else
-        <a href="{{ route('admin.quotations.pdf', $quotation) }}" style="background:#6d4c2f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PDF</a>
-        <a href="{{ route('admin.quotations.word', $quotation) }}" style="background:#8a6a45;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل Word</a>
-        <a href="{{ route('admin.quotations.powerpoint', $quotation) }}" style="background:#a9762f;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:700;">تحميل PowerPoint</a>
-        <span style="color:#c9b48d;font-size:12px;">التصميم:</span>
-        @foreach(\App\Http\Controllers\Admin\SettingController::DESIGNS as $key => $label)
-            <a href="{{ route('admin.quotations.print', $quotation) }}?design={{ $key }}"
-               style="font-size:12px;padding:4px 10px;border-radius:999px;text-decoration:none;{{ $design === $key ? 'background:#c49a5c;color:#fff;font-weight:700;' : 'color:#e8dcc6;border:1px solid rgba(255,255,255,.25);' }}">{{ $label }}</a>
-        @endforeach
-        <a href="{{ route('admin.quotations.show', $quotation) }}" style="color:#cbd5e1;text-decoration:none;margin-left:auto;">&larr; Back to quotation</a>
-    @endif
+        <div class="qv-actions">
+            <button type="button" class="qv-btn qv-btn-primary" onclick="window.print()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+                طباعة
+            </button>
+            <a class="qv-btn" href="{{ route('quotations.public.pdf', $quotation->public_token) }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                PDF
+            </a>
+            <a class="qv-btn" href="{{ route('quotations.public.word', $quotation->public_token) }}">Word</a>
+            <a class="qv-btn" href="{{ route('quotations.public.powerpoint', $quotation->public_token) }}">PowerPoint</a>
+        </div>
+    </div>
 </div>
+@else
+<div class="no-print qv-bar" dir="rtl">
+    <div class="qv-top">
+        <a class="qv-back" href="{{ route('admin.quotations.show', $quotation) }}" title="رجوع للعرض">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+        </a>
+        <div class="qv-title">
+            <span class="qv-kicker">معاينة عرض السعر</span>
+            <span class="qv-number" dir="ltr">{{ $quotation->quotation_number }}</span>
+        </div>
+        <div class="qv-actions">
+            <button type="button" class="qv-btn qv-btn-primary" onclick="window.print()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+                طباعة
+            </button>
+            <a class="qv-btn" href="{{ route('admin.quotations.pdf', $quotation) }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                PDF
+            </a>
+            <a class="qv-btn" href="{{ route('admin.quotations.word', $quotation) }}">Word</a>
+            <a class="qv-btn" href="{{ route('admin.quotations.powerpoint', $quotation) }}">PowerPoint</a>
+        </div>
+    </div>
+    <div class="qv-designs">
+        <span class="qv-label">التصميم</span>
+        <div class="qv-chips" id="design-chips">
+            @foreach(\App\Http\Controllers\Admin\SettingController::DESIGNS as $key => $label)
+                <button type="button" class="qv-chip {{ $design === $key ? 'is-active' : '' }}" data-design="{{ $key }}">{{ $label }}</button>
+            @endforeach
+        </div>
+        <span class="qv-hint">يتغيّر من غير إعادة تحميل</span>
+    </div>
+</div>
+@endif
 @endunless
 
+<div id="design-style">@unless ($pdf)@includeIf('quotations.partials.design-'.$design)@endunless</div>
+<div id="quotation-sheet">
 @php $customBody = in_array($design, ['premium', 'editorial', 'invoice', 'legacy'], true); @endphp
 @if ($customBody)
     @include('quotations.partials.body-'.$design)
@@ -480,6 +550,12 @@
     </tr>
 </table>
 
+@endunless
+</div>
+@unless ($pdf)
+@unless ($public)
+@include('quotations.partials.design-switcher', ['quotation' => $quotation, 'design' => $design])
+@endunless
 @endunless
 </body>
 </html>
