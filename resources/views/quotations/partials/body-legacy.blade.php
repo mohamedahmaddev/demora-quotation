@@ -70,12 +70,12 @@
     <table class="legacy-table" cellpadding="6" cellspacing="0" dir="ltr">
         <thead>
             <tr style="background-color:{{ $brownInk }};color:{{ $beige }};">
-                <th class="legacy-serif" style="width:7%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Item no.</th>
-                <th class="legacy-serif" style="width:36%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Picture</th>
-                <th class="legacy-serif" style="width:34%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Description</th>
-                <th class="legacy-serif" style="width:6%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Quantity</th>
-                <th class="legacy-serif" style="width:8%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Price per item</th>
-                <th class="legacy-serif" style="width:9%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Total price</th>
+                <th class="legacy-serif" style="width:6%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Item no.</th>
+                <th class="legacy-serif" style="width:35%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Picture</th>
+                <th class="legacy-serif" style="width:33%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Description</th>
+                <th class="legacy-serif" style="width:7%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Quantity</th>
+                <th class="legacy-serif" style="width:9%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Price per item</th>
+                <th class="legacy-serif" style="width:10%;font-size:10.5px;font-weight:800;text-align:center;color:{{ $beige }};">Total price</th>
             </tr>
         </thead>
         <tbody>
