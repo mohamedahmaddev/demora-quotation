@@ -45,11 +45,11 @@
 </table>
 
 <div class="legacy-sheet" style="padding:2mm 0;">
-    <div class="legacy-serif" style="text-align:center;font-size:30px;color:{{ $brownInk }};margin:4mm 0 10mm 0;">
+    <div class="legacy-serif" style="text-align:center;font-size:26px;color:{{ $brownInk }};margin:2mm 0 6mm 0;">
         <span style="border-bottom:2px solid {{ $brownInk }};padding:0 6px 3px 6px;">Quotation</span>
     </div>
 
-    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8mm;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:5mm;">
         <tr>
             <td class="legacy-serif" style="font-size:13px;color:#000000;padding:2mm 0;">
                 - Company Name: {{ $quotation->company->name }}
@@ -70,22 +70,22 @@
     <table class="legacy-table" cellpadding="6" cellspacing="0" dir="ltr">
         <thead>
             <tr style="background-color:{{ $brownInk }};color:{{ $beige }};">
-                <th class="legacy-serif" style="width:7%;font-size:10px;font-weight:800;text-align:center;">Item no.</th>
-                <th class="legacy-serif" style="width:36%;font-size:10px;font-weight:800;text-align:center;">Picture</th>
-                <th class="legacy-serif" style="width:34%;font-size:10px;font-weight:800;text-align:center;">Description</th>
-                <th class="legacy-serif" style="width:6%;font-size:10px;font-weight:800;text-align:center;">Quantity</th>
-                <th class="legacy-serif" style="width:8%;font-size:10px;font-weight:800;text-align:center;">Price per item</th>
-                <th class="legacy-serif" style="width:9%;font-size:10px;font-weight:800;text-align:center;">Total price</th>
+                <th class="legacy-serif" style="width:7%;font-size:10.5px;font-weight:800;text-align:center;">Item no.</th>
+                <th class="legacy-serif" style="width:36%;font-size:10.5px;font-weight:800;text-align:center;">Picture</th>
+                <th class="legacy-serif" style="width:34%;font-size:10.5px;font-weight:800;text-align:center;">Description</th>
+                <th class="legacy-serif" style="width:6%;font-size:10.5px;font-weight:800;text-align:center;">Quantity</th>
+                <th class="legacy-serif" style="width:8%;font-size:10.5px;font-weight:800;text-align:center;">Price per item</th>
+                <th class="legacy-serif" style="width:9%;font-size:10.5px;font-weight:800;text-align:center;">Total price</th>
             </tr>
         </thead>
         <tbody>
         @foreach ($items as $i => $item)
             <tr style="background-color:{{ $beige }};">
                 <td class="legacy-serif" style="font-size:11px;color:#000000;text-align:center;vertical-align:middle;">{{ $i + 1 }}</td>
-                <td style="text-align:center;vertical-align:middle;padding:2mm;">
+                <td style="text-align:center;vertical-align:middle;padding:1.2mm;">
                     @php $img = $itemImage($item->image_path); @endphp
                     @if ($img)
-                        <img src="{{ $img }}" style="width:46mm;height:auto;">
+                        <img src="{{ $img }}" style="width:34mm;height:auto;">
                     @else
                         <span style="color:{{ $brownInk }};">—</span>
                     @endif
@@ -104,26 +104,26 @@
         </tbody>
     </table>
 
-    <div style="margin-top:10mm;">
-        <div class="legacy-serif" style="font-size:15px;color:{{ $brownInk }};margin-bottom:2mm;">Total</div>
+    <div style="margin-top:6mm;">
+        <div class="legacy-serif" style="font-size:14px;color:{{ $brownInk }};margin-bottom:2mm;">Total</div>
         <div class="legacy-serif" style="border:1px solid {{ $brownInk }};padding:3mm;font-size:18px;font-weight:800;color:#000000;">{{ $money($net) }}</div>
 
-        <div class="legacy-serif" style="font-size:15px;color:{{ $brownInk }};margin:8mm 0 2mm 0;">Total after value added {{ $vatRate }}%</div>
+        <div class="legacy-serif" style="font-size:14px;color:{{ $brownInk }};margin:5mm 0 1.5mm 0;">Total after value added {{ $vatRate }}%</div>
         <div class="legacy-serif" style="border:1px solid {{ $brownInk }};padding:3mm;font-size:18px;font-weight:800;color:#000000;">{{ $money($quotation->total) }} {{ $cur }}</div>
     </div>
 
     @if ($advLines !== [])
-        <div style="margin-top:10mm;">
-            <div style="text-align:center;font-size:13px;font-weight:800;color:{{ $brownInk }};margin-bottom:3mm;">
+        <div style="margin-top:6mm;">
+            <div style="text-align:center;font-size:12px;font-weight:800;color:{{ $brownInk }};margin-bottom:3mm;">
                 <span style="border-bottom:1.5px solid {{ $brownInk }};padding:0 4px 2px 4px;">مميزات التعامل مع شركة ديمورا للأثاث</span>
             </div>
             @foreach ($advLines as $line)
-                <div style="font-size:10.5px;color:#000000;line-height:1.7;text-align:right;">- &nbsp;{{ $line }}</div>
+                <div style="font-size:9.5px;color:#000000;line-height:1.55;text-align:right;">- &nbsp;{{ $line }}</div>
             @endforeach
         </div>
     @endif
 
     @if ($closingLine !== '')
-        <div class="legacy-serif" style="margin-top:8mm;font-size:12px;color:{{ $brownInk }};font-style:italic;">{{ $closingLine }}</div>
+        <div class="legacy-serif" style="margin-top:5mm;font-size:11px;color:{{ $brownInk }};font-style:italic;">{{ $closingLine }}</div>
     @endif
 </div>
