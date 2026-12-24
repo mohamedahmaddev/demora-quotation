@@ -85,7 +85,7 @@
                 <td style="text-align:center;vertical-align:middle;padding:1.2mm;">
                     @php $img = $itemImage($item->image_path); @endphp
                     @if ($img)
-                        <img src="{{ $img }}" style="width:34mm;height:auto;">
+                        <img src="{{ $img }}" style="width:42mm;height:auto;">
                     @else
                         <span style="color:{{ $brownInk }};">—</span>
                     @endif
