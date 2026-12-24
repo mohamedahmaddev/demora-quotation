@@ -543,5 +543,9 @@
     "Backup": "النسخ الاحتياطي",
     "Download backup": "نزّل نسخة احتياطية",
     "Details": "التفاصيل",
-    "Download the whole database and the uploaded files in one ZIP. The automatic backup covers the database only; this one is yours to keep.": "نزّل قاعدة البيانات والملفات المرفوعة في ملف واحد. النسخ التلقائية بتغطي الداتا بس، ودي بتفضل عندك."
+    "Download the whole database and the uploaded files in one ZIP. The automatic backup covers the database only; this one is yours to keep.": "نزّل قاعدة البيانات والملفات المرفوعة في ملف واحد. النسخ التلقائية بتغطي الداتا بس، ودي بتفضل عندك.",
+    "Overview": "نظرة عامة",
+    "Catalog": "الكتالوج",
+    "Settings": "الإعدادات",
+    "Sign out": "تسجيل الخروج"
 }
