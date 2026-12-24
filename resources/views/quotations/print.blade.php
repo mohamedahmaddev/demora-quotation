@@ -216,12 +216,12 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
                 طباعة
             </button>
-            <a class="qv-btn" href="{{ route('admin.quotations.pdf', $quotation) }}">
+            <a class="qv-btn" data-export href="{{ route('admin.quotations.pdf', $quotation) }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                 PDF
             </a>
-            <a class="qv-btn" href="{{ route('admin.quotations.word', $quotation) }}">Word</a>
-            <a class="qv-btn" href="{{ route('admin.quotations.powerpoint', $quotation) }}">PowerPoint</a>
+            <a class="qv-btn" data-export href="{{ route('admin.quotations.word', $quotation) }}">Word</a>
+            <a class="qv-btn" data-export href="{{ route('admin.quotations.powerpoint', $quotation) }}">PowerPoint</a>
         </div>
     </div>
     <div class="qv-designs">

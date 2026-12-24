@@ -26,6 +26,16 @@ class QuotationExportService
     private const GOLD = 'C49A5C';
     private const CREAM = 'F8F3EA';
 
+    /** Design picked in the preview, so exports match what the admin sees. */
+    private ?string $designOverride = null;
+
+    public function useDesign(?string $design): static
+    {
+        $this->designOverride = $design;
+
+        return $this;
+    }
+
     /** The quotation as a PDF (mPDF), matching the print screen. */
     public function pdf(Quotation $quotation): string
     {
@@ -531,7 +541,7 @@ class QuotationExportService
                 return $formatted.' '.$currency;
             },
             'terms' => $terms,
-            'design' => \App\Http\Controllers\Admin\SettingController::design(),
+            'design' => $this->designOverride ?: \App\Http\Controllers\Admin\SettingController::design(),
             'advantages' => collect(preg_split('/\r\n|\r|\n/', (string) ($settings['quotation_advantages'] ?? '')))
                 ->map(fn ($line) => trim((string) $line))->filter()->values(),
             'closing' => trim((string) ($settings['quotation_closing'] ?? '')),

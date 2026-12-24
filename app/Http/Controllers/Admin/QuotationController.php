@@ -137,7 +137,7 @@ class QuotationController extends Controller
 
     public function word(Quotation $quotation, \App\Services\QuotationExportService $exports)
     {
-        [$content, $filename] = $exports->word($quotation);
+        [$content, $filename] = $exports->useDesign($this->previewDesign())->word($quotation);
 
         return response($content, 200, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -147,12 +147,20 @@ class QuotationController extends Controller
 
     public function powerpoint(Quotation $quotation, \App\Services\QuotationExportService $exports)
     {
-        [$content, $filename] = $exports->powerpoint($quotation);
+        [$content, $filename] = $exports->useDesign($this->previewDesign())->powerpoint($quotation);
 
         return response($content, 200, [
             'Content-Type' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
             'Content-Disposition' => 'attachment; filename="'.$filename.'"',
         ]);
+    }
+
+    /** The design asked for in the URL, when it is one we ship. */
+    protected function previewDesign(): ?string
+    {
+        $design = (string) request('design');
+
+        return array_key_exists($design, \App\Http\Controllers\Admin\SettingController::DESIGNS) ? $design : null;
     }
 
     protected function printData(Quotation $quotation): array
