@@ -22,6 +22,7 @@ class SettingController extends Controller
         'premium' => 'بريميوم - غلاف داكن وذهبي',
         'editorial' => 'تحريري حديث - صورة كاملة وبطاقات',
         'invoice' => 'فاتورة كلاسيكية - شريط جانبي',
+        'legacy' => 'نموذج عرض السعر القديم - بني وبيج',
     ];
 
     /** The six advantages printed on Mohamed's own quotations. */

@@ -168,7 +168,7 @@
 </div>
 @endunless
 
-@php $customBody = in_array($design, ['premium', 'editorial', 'invoice'], true); @endphp
+@php $customBody = in_array($design, ['premium', 'editorial', 'invoice', 'legacy'], true); @endphp
 @if ($customBody)
     @include('quotations.partials.body-'.$design)
 @endif
